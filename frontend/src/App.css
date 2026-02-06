@@ -536,6 +536,15 @@ body {
   border-color: var(--border-color);
 }
 
+.activity-item.clickable {
+  cursor: pointer;
+}
+
+.activity-item.clickable:hover {
+  border-color: var(--accent-cyan);
+  background: var(--bg-card);
+}
+
 .activity-user {
   font-weight: 600;
   color: var(--accent-cyan);
