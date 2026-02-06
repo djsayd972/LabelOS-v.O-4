@@ -111,8 +111,8 @@ body {
 }
 
 .nav-item.active {
-  background: linear-gradient(135deg, rgba(212, 165, 116, 0.15), rgba(212, 165, 116, 0.05));
-  color: var(--accent-gold);
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.15), rgba(56, 189, 248, 0.05));
+  color: var(--accent-cyan);
 }
 
 .nav-arrow {
