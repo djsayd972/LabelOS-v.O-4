@@ -399,7 +399,7 @@ body {
 
 .item-card:hover {
   transform: translateY(-2px);
-  border-color: var(--accent-gold);
+  border-color: var(--accent-cyan);
 }
 
 .item-header {
