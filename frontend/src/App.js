@@ -1,12 +1,12 @@
 import { useState, useEffect, useCallback } from "react";
 import "@/App.css";
-import { BrowserRouter, Routes, Route, NavLink, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, NavLink, useLocation, useNavigate, useParams, Link } from "react-router-dom";
 import axios from "axios";
 import { 
   Music, Users, FolderKanban, Handshake, FileText, 
   LayoutDashboard, Plus, RefreshCw, ChevronRight, ChevronDown,
   Activity, Clock, Database, Search, Bell, Settings,
-  Home, TrendingUp, Eye, Download, MoreHorizontal
+  Home, TrendingUp, Eye, Edit, Trash2, X, ArrowLeft
 } from "lucide-react";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
@@ -15,9 +15,15 @@ const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 const api = {
   getDashboardStats: () => axios.get(`${API}/dashboard/stats`),
   getArtists: () => axios.get(`${API}/artists`),
+  getArtist: (id) => axios.get(`${API}/artists/${id}`),
   createArtist: (data) => axios.post(`${API}/artists`, data),
+  updateArtist: (id, data) => axios.patch(`${API}/artists/${id}`, data),
+  deleteArtist: (id) => axios.delete(`${API}/artists/${id}`),
   getProjects: () => axios.get(`${API}/projects`),
+  getProject: (id) => axios.get(`${API}/projects/${id}`),
   createProject: (data) => axios.post(`${API}/projects`, data),
+  updateProject: (id, data) => axios.patch(`${API}/projects/${id}`, data),
+  deleteProject: (id) => axios.delete(`${API}/projects/${id}`),
   getPartners: () => axios.get(`${API}/partners`),
   createPartner: (data) => axios.post(`${API}/partners`, data),
   getDocuments: () => axios.get(`${API}/documents`),
@@ -25,26 +31,49 @@ const api = {
   testDb: () => axios.get(`${API}/db/test`),
 };
 
-// ============== HEADER ==============
+// ============== HEADER WITH NAVIGATION ==============
 const Header = () => {
+  const navigate = useNavigate();
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const handleSearch = (e) => {
+    e.preventDefault();
+    if (searchQuery.trim()) {
+      navigate(`/search?q=${encodeURIComponent(searchQuery.trim())}`);
+    }
+  };
+
   return (
     <header className="main-header" data-testid="header">
-      <div className="search-container">
+      <form onSubmit={handleSearch} className="search-container">
         <Search size={18} className="search-icon" />
-        <input type="text" placeholder="Search..." className="search-input" data-testid="search-input" />
-      </div>
+        <input 
+          type="text" 
+          placeholder="Search..." 
+          className="search-input" 
+          data-testid="search-input"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+        />
+      </form>
       <div className="header-right">
         <div className="db-indicator" data-testid="db-indicator">
           <span className="db-dot"></span>
           <span>Database Online</span>
         </div>
-        <button className="header-btn">
+        <button className="header-btn" onClick={() => navigate('/notifications')} data-testid="notifications-btn">
           <Bell size={18} />
         </button>
-        <button className="header-btn">
+        <button className="header-btn" onClick={() => navigate('/settings')} data-testid="settings-btn">
           <Settings size={18} />
         </button>
-        <div className="user-profile" data-testid="user-profile">
+        <div 
+          className="user-profile" 
+          data-testid="user-profile"
+          onClick={() => navigate('/profile')}
+          role="button"
+          tabIndex={0}
+        >
           <div className="user-avatar">
             <span>DS</span>
           </div>
@@ -56,11 +85,10 @@ const Header = () => {
   );
 };
 
-// ============== SIDEBAR ==============
+// ============== SIDEBAR WITH NAVLINK ==============
 const Sidebar = () => {
-  const location = useLocation();
   const navItems = [
-    { path: "/", icon: Home, label: "Label Os" },
+    { path: "/", icon: Home, label: "Label Os", end: true },
     { path: "/artists", icon: Music, label: "Artists" },
     { path: "/projects", icon: FolderKanban, label: "Projects" },
     { path: "/partners", icon: Handshake, label: "Partners" },
@@ -70,16 +98,17 @@ const Sidebar = () => {
   return (
     <aside className="sidebar" data-testid="sidebar">
       <div className="sidebar-header">
-        <div className="logo-container">
+        <Link to="/" className="logo-container" data-testid="logo-link">
           <img src="/labelos-logo.png" alt="LabelOS" className="logo-image" />
           <span className="logo-text">LABEL OS</span>
-        </div>
+        </Link>
       </div>
       <nav className="sidebar-nav">
         {navItems.map((item) => (
           <NavLink
             key={item.path}
             to={item.path}
+            end={item.end}
             className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}
             data-testid={`nav-${item.label.toLowerCase().replace(' ', '-')}`}
           >
@@ -95,46 +124,83 @@ const Sidebar = () => {
   );
 };
 
-// ============== CYBER STAT CARD ==============
-const CyberStatCard = ({ icon: Icon, label, value, variant = "default" }) => (
-  <div className={`cyber-stat-card ${variant}`} data-testid={`stat-${label.toLowerCase().replace(/\s/g, '-')}`}>
-    <div className="cyber-card-inner">
-      <div className="cyber-icon-box">
-        <Icon size={28} />
-      </div>
-      <div className="cyber-stat-value">{value}</div>
-      <div className="cyber-stat-label">{label}</div>
-    </div>
-    <div className="cyber-card-glow"></div>
-    <div className="cyber-card-border"></div>
-  </div>
-);
+// ============== CLICKABLE CYBER STAT CARD ==============
+const CyberStatCard = ({ icon: Icon, label, value, variant = "default", to }) => {
+  const navigate = useNavigate();
+  
+  const handleClick = () => {
+    if (to) {
+      navigate(to);
+    }
+  };
 
-// ============== ACTIVITY FEED ==============
-const ActivityFeed = ({ activities }) => (
-  <div className="cyber-card activity-feed" data-testid="activity-feed">
-    <div className="cyber-card-header">
-      <h3><Clock size={16} /> Recent Activity</h3>
-      <button className="cyber-link">SEE EARLIER <ChevronRight size={14} /></button>
-    </div>
-    <div className="activity-list">
-      {activities?.length > 0 ? activities.map((item, i) => (
-        <div key={i} className="activity-item">
-          <span className="activity-user">DJ Sayd</span>
-          <span className="activity-action">
-            {item.action === 'created' ? 'Created' : item.action} {item.type}:
-          </span>
-          <span className="activity-target">{item.name}</span>
-          <span className="activity-time">Past Hour</span>
+  return (
+    <div 
+      className={`cyber-stat-card ${variant} ${to ? 'clickable' : ''}`} 
+      data-testid={`stat-${label.toLowerCase().replace(/\s/g, '-')}`}
+      onClick={handleClick}
+      role={to ? "button" : undefined}
+      tabIndex={to ? 0 : undefined}
+    >
+      <div className="cyber-card-inner">
+        <div className="cyber-icon-box">
+          <Icon size={28} />
         </div>
-      )) : (
-        <div className="activity-item empty">
-          <span>No recent activity</span>
-        </div>
-      )}
+        <div className="cyber-stat-value">{value}</div>
+        <div className="cyber-stat-label">{label}</div>
+      </div>
+      <div className="cyber-card-glow"></div>
+      <div className="cyber-card-border"></div>
     </div>
-  </div>
-);
+  );
+};
+
+// ============== ACTIVITY FEED WITH NAVIGATION ==============
+const ActivityFeed = ({ activities }) => {
+  const navigate = useNavigate();
+
+  const getActivityLink = (item) => {
+    if (item.type === 'artist') return '/artists';
+    if (item.type === 'project') return '/projects';
+    if (item.type === 'partner') return '/partners';
+    if (item.type === 'document') return '/documents';
+    return '/';
+  };
+
+  return (
+    <div className="cyber-card activity-feed" data-testid="activity-feed">
+      <div className="cyber-card-header">
+        <h3><Clock size={16} /> Recent Activity</h3>
+        <Link to="/activity" className="cyber-link" data-testid="see-earlier-link">
+          SEE EARLIER <ChevronRight size={14} />
+        </Link>
+      </div>
+      <div className="activity-list">
+        {activities?.length > 0 ? activities.map((item, i) => (
+          <div 
+            key={i} 
+            className="activity-item clickable"
+            onClick={() => navigate(getActivityLink(item))}
+            role="button"
+            tabIndex={0}
+            data-testid={`activity-item-${i}`}
+          >
+            <span className="activity-user">DJ Sayd</span>
+            <span className="activity-action">
+              {item.action === 'created' ? 'Created' : item.action} {item.type}:
+            </span>
+            <span className="activity-target">{item.name}</span>
+            <span className="activity-time">Past Hour</span>
+          </div>
+        )) : (
+          <div className="activity-item empty">
+            <span>No recent activity</span>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
 
 // ============== DATABASE STATUS ==============
 const DatabaseStatus = ({ connected }) => {
@@ -180,36 +246,47 @@ const DatabaseStatus = ({ connected }) => {
   );
 };
 
-// ============== MINI TABLE ==============
-const MiniTable = ({ title, icon: Icon, data, columns, link }) => (
-  <div className="cyber-card mini-table" data-testid={`table-${title.toLowerCase()}`}>
-    <div className="cyber-card-header">
-      <h3><Icon size={16} /> {title}</h3>
-      <button className="cyber-link">SEE MORE <ChevronRight size={14} /></button>
-    </div>
-    <table>
-      <thead>
-        <tr>
-          {columns.map((col, i) => (
-            <th key={i}>{col.label}</th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {data?.slice(0, 3).map((item, i) => (
-          <tr key={i}>
-            {columns.map((col, j) => (
-              <td key={j}>{item[col.key] || '-'}</td>
+// ============== MINI TABLE WITH NAVIGATION ==============
+const MiniTable = ({ title, icon: Icon, data, columns, linkTo }) => {
+  const navigate = useNavigate();
+
+  return (
+    <div className="cyber-card mini-table" data-testid={`table-${title.toLowerCase()}`}>
+      <div className="cyber-card-header">
+        <h3><Icon size={16} /> {title}</h3>
+        <Link to={linkTo} className="cyber-link" data-testid={`see-more-${title.toLowerCase()}`}>
+          SEE MORE <ChevronRight size={14} />
+        </Link>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            {columns.map((col, i) => (
+              <th key={i}>{col.label}</th>
             ))}
           </tr>
-        ))}
-        {(!data || data.length === 0) && (
-          <tr><td colSpan={columns.length} className="empty-row">No data</td></tr>
-        )}
-      </tbody>
-    </table>
-  </div>
-);
+        </thead>
+        <tbody>
+          {data?.slice(0, 3).map((item, i) => (
+            <tr 
+              key={i} 
+              className="clickable-row"
+              onClick={() => navigate(`${linkTo}/${item.id}`)}
+              data-testid={`mini-row-${item.id}`}
+            >
+              {columns.map((col, j) => (
+                <td key={j}>{item[col.key] || '-'}</td>
+              ))}
+            </tr>
+          ))}
+          {(!data || data.length === 0) && (
+            <tr><td colSpan={columns.length} className="empty-row">No data</td></tr>
+          )}
+        </tbody>
+      </table>
+    </div>
+  );
+};
 
 // ============== DASHBOARD ==============
 const Dashboard = () => {
@@ -261,12 +338,12 @@ const Dashboard = () => {
         <h1>Dashboard</h1>
       </div>
 
-      {/* Stats Row */}
+      {/* Stats Row - All Clickable */}
       <div className="stats-row">
-        <CyberStatCard icon={Music} label="Total Artists" value={stats?.total_artists || 0} variant="cyan" />
-        <CyberStatCard icon={FolderKanban} label="Total Projects" value={stats?.total_projects || 0} variant="cyan" />
-        <CyberStatCard icon={Handshake} label="Total Partners" value={stats?.total_partners || 0} variant="cyan" />
-        <CyberStatCard icon={FileText} label="Total Documents" value={stats?.total_documents || 0} variant="cyan" />
+        <CyberStatCard icon={Music} label="Total Artists" value={stats?.total_artists || 0} variant="cyan" to="/artists" />
+        <CyberStatCard icon={FolderKanban} label="Total Projects" value={stats?.total_projects || 0} variant="cyan" to="/projects" />
+        <CyberStatCard icon={Handshake} label="Total Partners" value={stats?.total_partners || 0} variant="cyan" to="/partners" />
+        <CyberStatCard icon={FileText} label="Total Documents" value={stats?.total_documents || 0} variant="cyan" to="/documents" />
         <div className="cyber-stat-card status-card">
           <div className="cyber-card-inner">
             <Database size={24} />
@@ -284,42 +361,46 @@ const Dashboard = () => {
         <DatabaseStatus connected={dbConnected} />
       </div>
 
-      {/* Bottom Row - Tables */}
+      {/* Bottom Row - Tables with Navigation */}
       <div className="bottom-row">
         <MiniTable 
           title="Artists" 
           icon={Music} 
           data={artists}
           columns={[
-            { key: 'stage_name', label: 'Database' },
-            { key: 'main_genre', label: 'Shortcut Chain' }
+            { key: 'stage_name', label: 'Name' },
+            { key: 'main_genre', label: 'Genre' }
           ]}
+          linkTo="/artists"
         />
         <MiniTable 
           title="Projects" 
           icon={FolderKanban} 
           data={projects}
           columns={[
-            { key: 'title', label: 'DJ Stage' },
-            { key: 'status', label: 'Dimension' }
+            { key: 'title', label: 'Title' },
+            { key: 'status', label: 'Status' }
           ]}
+          linkTo="/projects"
         />
         <MiniTable 
           title="Documents" 
           icon={FileText} 
           data={documents}
           columns={[
-            { key: 'title', label: 'Database' },
-            { key: 'status', label: 'Creations' }
+            { key: 'title', label: 'Title' },
+            { key: 'status', label: 'Status' }
           ]}
+          linkTo="/documents"
         />
       </div>
     </div>
   );
 };
 
-// ============== GENERIC LIST PAGE ==============
-const ListPage = ({ title, icon: Icon, fetchFn, createFn, fields, entityName }) => {
+// ============== LIST PAGE WITH FULL ROUTING ==============
+const ListPage = ({ title, icon: Icon, fetchFn, createFn, deleteFn, fields, entityName, basePath }) => {
+  const navigate = useNavigate();
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
@@ -353,6 +434,29 @@ const ListPage = ({ title, icon: Icon, fetchFn, createFn, fields, entityName }) 
     }
   };
 
+  const handleDelete = async (id) => {
+    if (window.confirm(`Delete this ${entityName.slice(0, -1)}?`)) {
+      try {
+        await deleteFn(id);
+        fetchItems();
+      } catch (err) {
+        console.error(`Failed to delete:`, err);
+      }
+    }
+  };
+
+  const handleAddNew = () => {
+    navigate(`${basePath}/new`);
+  };
+
+  const handleView = (id) => {
+    navigate(`${basePath}/${id}`);
+  };
+
+  const handleEdit = (id) => {
+    navigate(`${basePath}/${id}/edit`);
+  };
+
   return (
     <div className="list-page" data-testid={`${entityName}-page`}>
       <div className="page-title">
@@ -361,7 +465,7 @@ const ListPage = ({ title, icon: Icon, fetchFn, createFn, fields, entityName }) 
           <button onClick={fetchItems} className="cyber-btn secondary" data-testid="refresh-list">
             <RefreshCw size={16} />
           </button>
-          <button onClick={() => setShowForm(!showForm)} className="cyber-btn primary" data-testid="add-new">
+          <button onClick={handleAddNew} className="cyber-btn primary" data-testid="add-new">
             <Plus size={16} />
             Add {entityName.slice(0, -1)}
           </button>
@@ -370,7 +474,12 @@ const ListPage = ({ title, icon: Icon, fetchFn, createFn, fields, entityName }) 
 
       {showForm && (
         <div className="cyber-card create-form" data-testid="create-form">
-          <h3>Create New {entityName.slice(0, -1)}</h3>
+          <div className="form-header">
+            <h3>Create New {entityName.slice(0, -1)}</h3>
+            <button onClick={() => setShowForm(false)} className="close-btn" data-testid="close-form">
+              <X size={18} />
+            </button>
+          </div>
           <form onSubmit={handleCreate}>
             <div className="form-grid">
               {fields.map((field) => (
@@ -415,14 +524,45 @@ const ListPage = ({ title, icon: Icon, fetchFn, createFn, fields, entityName }) 
               {items.length > 0 ? items.map((item) => (
                 <tr key={item.id} data-testid={`row-${item.id}`}>
                   {fields.slice(0, 4).map((field) => (
-                    <td key={field.name}>{item[field.name] || '-'}</td>
+                    <td key={field.name}>
+                      <span 
+                        className="cell-link" 
+                        onClick={() => handleView(item.id)}
+                        role="button"
+                        tabIndex={0}
+                      >
+                        {item[field.name] || '-'}
+                      </span>
+                    </td>
                   ))}
                   <td>
                     <span className={`status-pill ${item.status}`}>{item.status || 'active'}</span>
                   </td>
-                  <td>
-                    <button className="action-btn"><Eye size={14} /></button>
-                    <button className="action-btn"><MoreHorizontal size={14} /></button>
+                  <td className="actions-cell">
+                    <button 
+                      className="action-btn" 
+                      onClick={() => handleView(item.id)}
+                      title="View"
+                      data-testid={`view-${item.id}`}
+                    >
+                      <Eye size={14} />
+                    </button>
+                    <button 
+                      className="action-btn" 
+                      onClick={() => handleEdit(item.id)}
+                      title="Edit"
+                      data-testid={`edit-${item.id}`}
+                    >
+                      <Edit size={14} />
+                    </button>
+                    <button 
+                      className="action-btn danger" 
+                      onClick={() => handleDelete(item.id)}
+                      title="Delete"
+                      data-testid={`delete-${item.id}`}
+                    >
+                      <Trash2 size={14} />
+                    </button>
                   </td>
                 </tr>
               )) : (
@@ -431,6 +571,9 @@ const ListPage = ({ title, icon: Icon, fetchFn, createFn, fields, entityName }) 
                     <div className="empty-state">
                       <Icon size={32} />
                       <span>No {entityName} found</span>
+                      <button onClick={handleAddNew} className="cyber-btn primary small">
+                        <Plus size={14} /> Add First {entityName.slice(0, -1)}
+                      </button>
                     </div>
                   </td>
                 </tr>
@@ -439,6 +582,254 @@ const ListPage = ({ title, icon: Icon, fetchFn, createFn, fields, entityName }) 
           </table>
         </div>
       )}
+    </div>
+  );
+};
+
+// ============== CREATE/EDIT PAGE ==============
+const CreateEditPage = ({ title, icon: Icon, fields, entityName, basePath, createFn, fetchFn, updateFn }) => {
+  const navigate = useNavigate();
+  const { id } = useParams();
+  const isEdit = id && id !== 'new';
+  const [formData, setFormData] = useState({});
+  const [loading, setLoading] = useState(isEdit);
+
+  useEffect(() => {
+    if (isEdit && fetchFn) {
+      fetchFn(id).then(res => {
+        setFormData(res.data);
+        setLoading(false);
+      }).catch(err => {
+        console.error('Failed to fetch item:', err);
+        setLoading(false);
+      });
+    }
+  }, [id, isEdit, fetchFn]);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      if (isEdit && updateFn) {
+        await updateFn(id, formData);
+      } else {
+        await createFn(formData);
+      }
+      navigate(basePath);
+    } catch (err) {
+      console.error('Failed to save:', err);
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="loading-container">
+        <div className="cyber-loader"></div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="create-edit-page" data-testid={`${entityName}-form-page`}>
+      <div className="page-title">
+        <button onClick={() => navigate(basePath)} className="back-btn" data-testid="back-btn">
+          <ArrowLeft size={18} />
+        </button>
+        <h1><Icon size={24} /> {isEdit ? `Edit ${entityName.slice(0, -1)}` : `New ${entityName.slice(0, -1)}`}</h1>
+      </div>
+
+      <div className="cyber-card create-form">
+        <form onSubmit={handleSubmit}>
+          <div className="form-grid">
+            {fields.map((field) => (
+              <div key={field.name} className="form-group">
+                <label>{field.label}</label>
+                <input
+                  type={field.type || "text"}
+                  placeholder={field.placeholder}
+                  value={formData[field.name] || ""}
+                  onChange={(e) => setFormData({ ...formData, [field.name]: e.target.value })}
+                  required={field.required}
+                  data-testid={`input-${field.name}`}
+                />
+              </div>
+            ))}
+          </div>
+          <div className="form-actions">
+            <button type="button" onClick={() => navigate(basePath)} className="cyber-btn secondary">Cancel</button>
+            <button type="submit" className="cyber-btn primary" data-testid="submit-form">
+              {isEdit ? 'Update' : 'Create'}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+};
+
+// ============== DETAIL VIEW PAGE ==============
+const DetailPage = ({ title, icon: Icon, fields, entityName, basePath, fetchFn, deleteFn }) => {
+  const navigate = useNavigate();
+  const { id } = useParams();
+  const [item, setItem] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (fetchFn && id) {
+      fetchFn(id).then(res => {
+        setItem(res.data);
+        setLoading(false);
+      }).catch(err => {
+        console.error('Failed to fetch item:', err);
+        navigate(basePath);
+      });
+    }
+  }, [id, fetchFn, navigate, basePath]);
+
+  const handleDelete = async () => {
+    if (window.confirm(`Delete this ${entityName.slice(0, -1)}?`)) {
+      try {
+        await deleteFn(id);
+        navigate(basePath);
+      } catch (err) {
+        console.error('Failed to delete:', err);
+      }
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="loading-container">
+        <div className="cyber-loader"></div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="detail-page" data-testid={`${entityName}-detail-page`}>
+      <div className="page-title">
+        <button onClick={() => navigate(basePath)} className="back-btn" data-testid="back-btn">
+          <ArrowLeft size={18} />
+        </button>
+        <h1><Icon size={24} /> {item?.[fields[0].name] || title}</h1>
+        <div className="page-actions">
+          <button onClick={() => navigate(`${basePath}/${id}/edit`)} className="cyber-btn secondary" data-testid="edit-btn">
+            <Edit size={16} /> Edit
+          </button>
+          <button onClick={handleDelete} className="cyber-btn danger" data-testid="delete-btn">
+            <Trash2 size={16} /> Delete
+          </button>
+        </div>
+      </div>
+
+      <div className="cyber-card detail-card">
+        <div className="detail-grid">
+          {fields.map((field) => (
+            <div key={field.name} className="detail-item">
+              <span className="detail-label">{field.label}</span>
+              <span className="detail-value">{item?.[field.name] || '-'}</span>
+            </div>
+          ))}
+          <div className="detail-item">
+            <span className="detail-label">Status</span>
+            <span className={`status-pill ${item?.status}`}>{item?.status || 'active'}</span>
+          </div>
+          <div className="detail-item">
+            <span className="detail-label">Created</span>
+            <span className="detail-value">{item?.created_at ? new Date(item.created_at).toLocaleString() : '-'}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ============== SEARCH PAGE ==============
+const SearchPage = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const searchParams = new URLSearchParams(location.search);
+  const query = searchParams.get('q') || '';
+
+  return (
+    <div className="search-page" data-testid="search-page">
+      <div className="page-title">
+        <h1><Search size={24} /> Search Results</h1>
+      </div>
+      <div className="cyber-card">
+        <p>Searching for: <strong>"{query}"</strong></p>
+        <p className="search-hint">Search functionality coming soon. Navigate to specific modules:</p>
+        <div className="quick-links">
+          <Link to="/artists" className="cyber-btn secondary"><Music size={16} /> Artists</Link>
+          <Link to="/projects" className="cyber-btn secondary"><FolderKanban size={16} /> Projects</Link>
+          <Link to="/partners" className="cyber-btn secondary"><Handshake size={16} /> Partners</Link>
+          <Link to="/documents" className="cyber-btn secondary"><FileText size={16} /> Documents</Link>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ============== SETTINGS PAGE ==============
+const SettingsPage = () => {
+  const navigate = useNavigate();
+  
+  return (
+    <div className="settings-page" data-testid="settings-page">
+      <div className="page-title">
+        <h1><Settings size={24} /> Settings</h1>
+      </div>
+      <div className="cyber-card">
+        <h3>System Settings</h3>
+        <p>LabelOS v1.0.0</p>
+        <p>Configuration options coming soon.</p>
+        <button onClick={() => navigate('/')} className="cyber-btn secondary">
+          <ArrowLeft size={16} /> Back to Dashboard
+        </button>
+      </div>
+    </div>
+  );
+};
+
+// ============== PROFILE PAGE ==============
+const ProfilePage = () => {
+  const navigate = useNavigate();
+  
+  return (
+    <div className="profile-page" data-testid="profile-page">
+      <div className="page-title">
+        <h1><Users size={24} /> Profile</h1>
+      </div>
+      <div className="cyber-card">
+        <div className="profile-header">
+          <div className="user-avatar large">
+            <span>DS</span>
+          </div>
+          <div className="profile-info">
+            <h2>DJ Sayd</h2>
+            <p>Administrator</p>
+          </div>
+        </div>
+        <button onClick={() => navigate('/')} className="cyber-btn secondary">
+          <ArrowLeft size={16} /> Back to Dashboard
+        </button>
+      </div>
+    </div>
+  );
+};
+
+// ============== 404 PAGE ==============
+const NotFoundPage = () => {
+  const navigate = useNavigate();
+  
+  return (
+    <div className="not-found-page" data-testid="not-found-page">
+      <div className="cyber-card centered">
+        <h1>404</h1>
+        <p>Page not found</p>
+        <button onClick={() => navigate('/')} className="cyber-btn primary">
+          <Home size={16} /> Go to Dashboard
+        </button>
+      </div>
     </div>
   );
 };
@@ -475,7 +866,7 @@ const documentFields = [
   { name: "description", label: "Description", placeholder: "Document description" },
 ];
 
-// ============== MAIN APP ==============
+// ============== MAIN APP WITH ALL ROUTES ==============
 function App() {
   return (
     <BrowserRouter>
@@ -485,19 +876,160 @@ function App() {
           <Header />
           <main className="main-content">
             <Routes>
+              {/* Dashboard */}
               <Route path="/" element={<Dashboard />} />
+              
+              {/* Artists Routes */}
               <Route path="/artists" element={
-                <ListPage title="Artists" icon={Music} fetchFn={api.getArtists} createFn={api.createArtist} fields={artistFields} entityName="artists" />
+                <ListPage 
+                  title="Artists" 
+                  icon={Music} 
+                  fetchFn={api.getArtists} 
+                  createFn={api.createArtist} 
+                  deleteFn={api.deleteArtist}
+                  fields={artistFields} 
+                  entityName="artists" 
+                  basePath="/artists"
+                />
               } />
+              <Route path="/artists/new" element={
+                <CreateEditPage 
+                  title="New Artist" 
+                  icon={Music} 
+                  fields={artistFields} 
+                  entityName="artists" 
+                  basePath="/artists"
+                  createFn={api.createArtist}
+                />
+              } />
+              <Route path="/artists/:id" element={
+                <DetailPage 
+                  title="Artist" 
+                  icon={Music} 
+                  fields={artistFields} 
+                  entityName="artists" 
+                  basePath="/artists"
+                  fetchFn={api.getArtist}
+                  deleteFn={api.deleteArtist}
+                />
+              } />
+              <Route path="/artists/:id/edit" element={
+                <CreateEditPage 
+                  title="Edit Artist" 
+                  icon={Music} 
+                  fields={artistFields} 
+                  entityName="artists" 
+                  basePath="/artists"
+                  createFn={api.createArtist}
+                  fetchFn={api.getArtist}
+                  updateFn={api.updateArtist}
+                />
+              } />
+              
+              {/* Projects Routes */}
               <Route path="/projects" element={
-                <ListPage title="Projects" icon={FolderKanban} fetchFn={api.getProjects} createFn={api.createProject} fields={projectFields} entityName="projects" />
+                <ListPage 
+                  title="Projects" 
+                  icon={FolderKanban} 
+                  fetchFn={api.getProjects} 
+                  createFn={api.createProject} 
+                  deleteFn={api.deleteProject}
+                  fields={projectFields} 
+                  entityName="projects" 
+                  basePath="/projects"
+                />
               } />
+              <Route path="/projects/new" element={
+                <CreateEditPage 
+                  title="New Project" 
+                  icon={FolderKanban} 
+                  fields={projectFields} 
+                  entityName="projects" 
+                  basePath="/projects"
+                  createFn={api.createProject}
+                />
+              } />
+              <Route path="/projects/:id" element={
+                <DetailPage 
+                  title="Project" 
+                  icon={FolderKanban} 
+                  fields={projectFields} 
+                  entityName="projects" 
+                  basePath="/projects"
+                  fetchFn={api.getProject}
+                  deleteFn={api.deleteProject}
+                />
+              } />
+              <Route path="/projects/:id/edit" element={
+                <CreateEditPage 
+                  title="Edit Project" 
+                  icon={FolderKanban} 
+                  fields={projectFields} 
+                  entityName="projects" 
+                  basePath="/projects"
+                  createFn={api.createProject}
+                  fetchFn={api.getProject}
+                  updateFn={api.updateProject}
+                />
+              } />
+              
+              {/* Partners Routes */}
               <Route path="/partners" element={
-                <ListPage title="Partners" icon={Handshake} fetchFn={api.getPartners} createFn={api.createPartner} fields={partnerFields} entityName="partners" />
+                <ListPage 
+                  title="Partners" 
+                  icon={Handshake} 
+                  fetchFn={api.getPartners} 
+                  createFn={api.createPartner}
+                  deleteFn={() => Promise.resolve()}
+                  fields={partnerFields} 
+                  entityName="partners" 
+                  basePath="/partners"
+                />
               } />
+              <Route path="/partners/new" element={
+                <CreateEditPage 
+                  title="New Partner" 
+                  icon={Handshake} 
+                  fields={partnerFields} 
+                  entityName="partners" 
+                  basePath="/partners"
+                  createFn={api.createPartner}
+                />
+              } />
+              
+              {/* Documents Routes */}
               <Route path="/documents" element={
-                <ListPage title="Documents" icon={FileText} fetchFn={api.getDocuments} createFn={api.createDocument} fields={documentFields} entityName="documents" />
+                <ListPage 
+                  title="Documents" 
+                  icon={FileText} 
+                  fetchFn={api.getDocuments} 
+                  createFn={api.createDocument}
+                  deleteFn={() => Promise.resolve()}
+                  fields={documentFields} 
+                  entityName="documents" 
+                  basePath="/documents"
+                />
               } />
+              <Route path="/documents/new" element={
+                <CreateEditPage 
+                  title="New Document" 
+                  icon={FileText} 
+                  fields={documentFields} 
+                  entityName="documents" 
+                  basePath="/documents"
+                  createFn={api.createDocument}
+                />
+              } />
+              
+              {/* Utility Routes */}
+              <Route path="/search" element={<SearchPage />} />
+              <Route path="/settings" element={<SettingsPage />} />
+              <Route path="/profile" element={<ProfilePage />} />
+              <Route path="/notifications" element={<SettingsPage />} />
+              <Route path="/activity" element={<Dashboard />} />
+              
+              {/* 404 Catch All */}
+              <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </main>
         </div>
