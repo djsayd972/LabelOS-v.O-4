@@ -39,7 +39,7 @@ const Sidebar = () => {
     <aside className="sidebar" data-testid="sidebar">
       <div className="sidebar-header">
         <div className="logo-container">
-          <Music className="logo-icon" />
+          <img src="/labelos-logo.png" alt="LabelOS" className="logo-image" />
           <span className="logo-text">LabelOS</span>
         </div>
         <span className="version-badge">v1.0</span>
