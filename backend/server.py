@@ -1,4 +1,4 @@
-from fastapi import FastAPI, APIRouter
+from fastapi import FastAPI, APIRouter, HTTPException, Query
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -6,10 +6,9 @@ import os
 import logging
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict
-from typing import List
+from typing import List, Optional
 import uuid
 from datetime import datetime, timezone
-
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -19,54 +18,306 @@ mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
-# Create the main app without a prefix
-app = FastAPI()
+# Create the main app
+app = FastAPI(title="LabelOS API", version="1.0.0")
 
 # Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
 
+# Configure logging
+logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+logger = logging.getLogger(__name__)
 
-# Define Models
-class StatusCheck(BaseModel):
-    model_config = ConfigDict(extra="ignore")  # Ignore MongoDB's _id field
-    
+# ============== MODELS ==============
+
+class ArtistBase(BaseModel):
+    stage_name: str
+    legal_name: Optional[str] = None
+    country: Optional[str] = None
+    city: Optional[str] = None
+    status: str = "active"
+    main_genre: Optional[str] = None
+    sub_genres: Optional[str] = None
+    language: Optional[str] = None
+    email: Optional[str] = None
+    phone: Optional[str] = None
+    spotify_profile_url: Optional[str] = None
+    instagram_handle: Optional[str] = None
+    notes: Optional[str] = None
+
+class Artist(ArtistBase):
+    model_config = ConfigDict(extra="ignore")
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    client_name: str
-    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
-class StatusCheckCreate(BaseModel):
-    client_name: str
+class ProjectBase(BaseModel):
+    title: str
+    type: str = "album"
+    status: str = "planning"
+    main_artist_id: Optional[str] = None
+    start_date: Optional[str] = None
+    end_date: Optional[str] = None
+    budget_estimated: Optional[float] = None
+    budget_spent: Optional[float] = None
+    description: Optional[str] = None
 
-# Add your routes to the router instead of directly to app
+class Project(ProjectBase):
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class PartnerBase(BaseModel):
+    name: str
+    type: str = "media"
+    status: str = "active"
+    email: Optional[str] = None
+    phone: Optional[str] = None
+    country: Optional[str] = None
+    city: Optional[str] = None
+    website: Optional[str] = None
+    notes: Optional[str] = None
+
+class Partner(PartnerBase):
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class DocumentBase(BaseModel):
+    title: str
+    project_id: Optional[str] = None
+    partner_id: Optional[str] = None
+    status: str = "draft"
+    file_url: Optional[str] = None
+    version: Optional[str] = "1.0"
+    description: Optional[str] = None
+
+class Document(DocumentBase):
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class DashboardStats(BaseModel):
+    total_artists: int
+    total_projects: int
+    total_partners: int
+    total_documents: int
+    active_artists: int
+    projects_in_progress: int
+    recent_activity: List[dict]
+
+# ============== HEALTH & VERSION ==============
+
+@api_router.get("/health")
+async def health_check():
+    return {"status": "ok", "service": "LabelOS API", "timestamp": datetime.now(timezone.utc).isoformat()}
+
+@api_router.get("/version")
+async def get_version():
+    return {"app": "LabelOS", "version": "1.0.0", "api_version": "v1"}
+
 @api_router.get("/")
 async def root():
-    return {"message": "Hello World"}
+    return {"message": "Welcome to LabelOS API", "docs": "/docs"}
 
-@api_router.post("/status", response_model=StatusCheck)
-async def create_status_check(input: StatusCheckCreate):
-    status_dict = input.model_dump()
-    status_obj = StatusCheck(**status_dict)
-    
-    # Convert to dict and serialize datetime to ISO string for MongoDB
-    doc = status_obj.model_dump()
-    doc['timestamp'] = doc['timestamp'].isoformat()
-    
-    _ = await db.status_checks.insert_one(doc)
-    return status_obj
+# ============== DASHBOARD ==============
 
-@api_router.get("/status", response_model=List[StatusCheck])
-async def get_status_checks():
-    # Exclude MongoDB's _id field from the query results
-    status_checks = await db.status_checks.find({}, {"_id": 0}).to_list(1000)
+@api_router.get("/dashboard/stats", response_model=DashboardStats)
+async def get_dashboard_stats():
+    total_artists = await db.artists.count_documents({})
+    total_projects = await db.projects.count_documents({})
+    total_partners = await db.partners.count_documents({})
+    total_documents = await db.documents.count_documents({})
+    active_artists = await db.artists.count_documents({"status": "active"})
+    projects_in_progress = await db.projects.count_documents({"status": {"$in": ["planning", "production", "postprod"]}})
     
-    # Convert ISO string timestamps back to datetime objects
-    for check in status_checks:
-        if isinstance(check['timestamp'], str):
-            check['timestamp'] = datetime.fromisoformat(check['timestamp'])
+    # Get recent activity (last 5 items from each collection)
+    recent_artists = await db.artists.find({}, {"_id": 0}).sort("created_at", -1).limit(3).to_list(3)
+    recent_projects = await db.projects.find({}, {"_id": 0}).sort("created_at", -1).limit(3).to_list(3)
     
-    return status_checks
+    recent_activity = []
+    for a in recent_artists:
+        recent_activity.append({"type": "artist", "name": a.get("stage_name"), "action": "created"})
+    for p in recent_projects:
+        recent_activity.append({"type": "project", "name": p.get("title"), "action": "created"})
+    
+    return DashboardStats(
+        total_artists=total_artists,
+        total_projects=total_projects,
+        total_partners=total_partners,
+        total_documents=total_documents,
+        active_artists=active_artists,
+        projects_in_progress=projects_in_progress,
+        recent_activity=recent_activity[:5]
+    )
 
-# Include the router in the main app
+# ============== ARTISTS CRUD ==============
+
+@api_router.get("/artists", response_model=List[Artist])
+async def get_artists(status: Optional[str] = None, limit: int = Query(100, le=1000)):
+    query = {}
+    if status:
+        query["status"] = status
+    artists = await db.artists.find(query, {"_id": 0}).limit(limit).to_list(limit)
+    for a in artists:
+        if isinstance(a.get('created_at'), str):
+            a['created_at'] = datetime.fromisoformat(a['created_at'])
+        if isinstance(a.get('updated_at'), str):
+            a['updated_at'] = datetime.fromisoformat(a['updated_at'])
+    return artists
+
+@api_router.get("/artists/{artist_id}", response_model=Artist)
+async def get_artist(artist_id: str):
+    artist = await db.artists.find_one({"id": artist_id}, {"_id": 0})
+    if not artist:
+        raise HTTPException(status_code=404, detail="Artist not found")
+    if isinstance(artist.get('created_at'), str):
+        artist['created_at'] = datetime.fromisoformat(artist['created_at'])
+    if isinstance(artist.get('updated_at'), str):
+        artist['updated_at'] = datetime.fromisoformat(artist['updated_at'])
+    return artist
+
+@api_router.post("/artists", response_model=Artist)
+async def create_artist(input: ArtistBase):
+    artist = Artist(**input.model_dump())
+    doc = artist.model_dump()
+    doc['created_at'] = doc['created_at'].isoformat()
+    doc['updated_at'] = doc['updated_at'].isoformat()
+    await db.artists.insert_one(doc)
+    return artist
+
+@api_router.patch("/artists/{artist_id}", response_model=Artist)
+async def update_artist(artist_id: str, input: ArtistBase):
+    existing = await db.artists.find_one({"id": artist_id})
+    if not existing:
+        raise HTTPException(status_code=404, detail="Artist not found")
+    update_data = input.model_dump(exclude_unset=True)
+    update_data['updated_at'] = datetime.now(timezone.utc).isoformat()
+    await db.artists.update_one({"id": artist_id}, {"$set": update_data})
+    return await get_artist(artist_id)
+
+@api_router.delete("/artists/{artist_id}")
+async def delete_artist(artist_id: str):
+    result = await db.artists.delete_one({"id": artist_id})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Artist not found")
+    return {"message": "Artist deleted", "id": artist_id}
+
+# ============== PROJECTS CRUD ==============
+
+@api_router.get("/projects", response_model=List[Project])
+async def get_projects(status: Optional[str] = None, limit: int = Query(100, le=1000)):
+    query = {}
+    if status:
+        query["status"] = status
+    projects = await db.projects.find(query, {"_id": 0}).limit(limit).to_list(limit)
+    for p in projects:
+        if isinstance(p.get('created_at'), str):
+            p['created_at'] = datetime.fromisoformat(p['created_at'])
+        if isinstance(p.get('updated_at'), str):
+            p['updated_at'] = datetime.fromisoformat(p['updated_at'])
+    return projects
+
+@api_router.get("/projects/{project_id}", response_model=Project)
+async def get_project(project_id: str):
+    project = await db.projects.find_one({"id": project_id}, {"_id": 0})
+    if not project:
+        raise HTTPException(status_code=404, detail="Project not found")
+    if isinstance(project.get('created_at'), str):
+        project['created_at'] = datetime.fromisoformat(project['created_at'])
+    if isinstance(project.get('updated_at'), str):
+        project['updated_at'] = datetime.fromisoformat(project['updated_at'])
+    return project
+
+@api_router.post("/projects", response_model=Project)
+async def create_project(input: ProjectBase):
+    project = Project(**input.model_dump())
+    doc = project.model_dump()
+    doc['created_at'] = doc['created_at'].isoformat()
+    doc['updated_at'] = doc['updated_at'].isoformat()
+    await db.projects.insert_one(doc)
+    return project
+
+@api_router.patch("/projects/{project_id}", response_model=Project)
+async def update_project(project_id: str, input: ProjectBase):
+    existing = await db.projects.find_one({"id": project_id})
+    if not existing:
+        raise HTTPException(status_code=404, detail="Project not found")
+    update_data = input.model_dump(exclude_unset=True)
+    update_data['updated_at'] = datetime.now(timezone.utc).isoformat()
+    await db.projects.update_one({"id": project_id}, {"$set": update_data})
+    return await get_project(project_id)
+
+@api_router.delete("/projects/{project_id}")
+async def delete_project(project_id: str):
+    result = await db.projects.delete_one({"id": project_id})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Project not found")
+    return {"message": "Project deleted", "id": project_id}
+
+# ============== PARTNERS CRUD ==============
+
+@api_router.get("/partners", response_model=List[Partner])
+async def get_partners(status: Optional[str] = None, limit: int = Query(100, le=1000)):
+    query = {}
+    if status:
+        query["status"] = status
+    partners = await db.partners.find(query, {"_id": 0}).limit(limit).to_list(limit)
+    for p in partners:
+        if isinstance(p.get('created_at'), str):
+            p['created_at'] = datetime.fromisoformat(p['created_at'])
+        if isinstance(p.get('updated_at'), str):
+            p['updated_at'] = datetime.fromisoformat(p['updated_at'])
+    return partners
+
+@api_router.post("/partners", response_model=Partner)
+async def create_partner(input: PartnerBase):
+    partner = Partner(**input.model_dump())
+    doc = partner.model_dump()
+    doc['created_at'] = doc['created_at'].isoformat()
+    doc['updated_at'] = doc['updated_at'].isoformat()
+    await db.partners.insert_one(doc)
+    return partner
+
+# ============== DOCUMENTS CRUD ==============
+
+@api_router.get("/documents", response_model=List[Document])
+async def get_documents(status: Optional[str] = None, limit: int = Query(100, le=1000)):
+    query = {}
+    if status:
+        query["status"] = status
+    documents = await db.documents.find(query, {"_id": 0}).limit(limit).to_list(limit)
+    for d in documents:
+        if isinstance(d.get('created_at'), str):
+            d['created_at'] = datetime.fromisoformat(d['created_at'])
+        if isinstance(d.get('updated_at'), str):
+            d['updated_at'] = datetime.fromisoformat(d['updated_at'])
+    return documents
+
+@api_router.post("/documents", response_model=Document)
+async def create_document(input: DocumentBase):
+    document = Document(**input.model_dump())
+    doc = document.model_dump()
+    doc['created_at'] = doc['created_at'].isoformat()
+    doc['updated_at'] = doc['updated_at'].isoformat()
+    await db.documents.insert_one(doc)
+    return document
+
+# ============== DB TEST ==============
+
+@api_router.get("/db/test")
+async def test_db_connection():
+    """Test MongoDB connection with read/write"""
+    test_doc = {"test_id": str(uuid.uuid4()), "timestamp": datetime.now(timezone.utc).isoformat(), "message": "LabelOS DB test"}
+    await db.test_collection.insert_one(test_doc)
+    result = await db.test_collection.find_one({"test_id": test_doc["test_id"]}, {"_id": 0})
+    await db.test_collection.delete_one({"test_id": test_doc["test_id"]})
+    return {"status": "ok", "db_connected": True, "test_write": result}
+
+# Include the router
 app.include_router(api_router)
 
 app.add_middleware(
@@ -76,13 +327,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-# Configure logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
-)
-logger = logging.getLogger(__name__)
 
 @app.on_event("shutdown")
 async def shutdown_db_client():
