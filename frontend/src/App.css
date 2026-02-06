@@ -758,6 +758,26 @@ body {
   color: var(--accent-cyan);
 }
 
+.action-btn.danger:hover {
+  background: rgba(255, 82, 82, 0.15);
+  border-color: #FF5252;
+  color: #FF5252;
+}
+
+.actions-cell {
+  display: flex;
+  gap: 4px;
+}
+
+.cell-link {
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.cell-link:hover {
+  color: var(--accent-cyan);
+}
+
 /* ============== CREATE FORM ============== */
 .create-form {
   margin-bottom: 24px;
