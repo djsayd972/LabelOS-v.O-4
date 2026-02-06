@@ -62,14 +62,16 @@ body {
   gap: 10px;
 }
 
-.logo-icon {
-  color: var(--accent-gold);
+.logo-image {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
 }
 
 .logo-text {
   font-size: 20px;
   font-weight: 700;
-  background: linear-gradient(135deg, var(--accent-gold), #e8c89e);
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
