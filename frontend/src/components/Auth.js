@@ -457,7 +457,8 @@ export const RegisterPage = () => {
 
   useEffect(() => {
     if (isAuthenticated) {
-      navigate('/', { replace: true });
+      // New users go to onboarding, returning users go to dashboard
+      navigate('/onboarding', { replace: true });
     }
   }, [isAuthenticated, navigate]);
 
