@@ -23,6 +23,7 @@ import { AdminDashboard, AdminTenantsList, AdminUsersList } from "@/components/A
 import { OnboardingWizard } from "@/components/Onboarding";
 import { ArtistDashboard } from "@/components/ArtistDashboard";
 import { InviteAcceptPage } from "@/components/InviteAccept";
+import { LegalVaultPage } from "@/components/LegalVault";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
