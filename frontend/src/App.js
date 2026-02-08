@@ -129,6 +129,7 @@ const Sidebar = () => {
   const isSuperAdmin = user?.role === 'super_admin';
   const canAccessVault = ['admin', 'super_admin', 'manager', 'viewer'].includes(user?.role);
   const canAccessDSPOps = ['admin', 'super_admin', 'manager', 'viewer'].includes(user?.role);
+  const canAccessPMS = ['admin', 'super_admin', 'manager', 'viewer', 'artist'].includes(user?.role);
   
   const navItems = [
     { path: "/", icon: Home, label: "Label Os", end: true },
@@ -159,6 +160,18 @@ const Sidebar = () => {
             <span>{item.label}</span>
           </NavLink>
         ))}
+        
+        {/* PMS Dashboard - All roles */}
+        {canAccessPMS && (
+          <NavLink
+            to="/pms"
+            className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}
+            data-testid="nav-pms"
+          >
+            <ListTodo size={18} />
+            <span>PMS</span>
+          </NavLink>
+        )}
         
         {/* DSP Ops - Role-based access */}
         {canAccessDSPOps && (
