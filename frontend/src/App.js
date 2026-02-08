@@ -214,6 +214,15 @@ const ArtistSidebar = () => {
             <span>{item.label}</span>
           </NavLink>
         ))}
+        {/* Artists can access Legal Vault to see their own documents */}
+        <NavLink
+          to="/legal-vault"
+          className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}
+          data-testid="nav-legal-vault"
+        >
+          <Vault size={18} />
+          <span>My Documents</span>
+        </NavLink>
       </nav>
       <div className="sidebar-decoration">
         <div className="cube-decoration"></div>
