@@ -197,10 +197,11 @@ Build LabelOS as a professional SaaS music label management platform with worksp
 - ✅ Phase 2: Artist Invitation System
 
 ## Remaining Work
-- [ ] QC scoring and validation
-- [ ] Export package (JSON + DDEX XML stub)
 
-### 🟡 Phase D - Royalties Engine
+### 🔴 Phase D - Royalties Engine (Next)
+- [ ] Royalty reports, lines, splits, payouts models
+- [ ] CSV report upload
+- [ ] Artist-facing statement view
 - [ ] Report ingestion (CSV upload)
 - [ ] Splits calculation
 - [ ] Statement generation
