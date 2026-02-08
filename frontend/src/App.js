@@ -3,13 +3,14 @@ import "@/App.css";
 import "@/components/SaaS.css";
 import "@/components/SaaSEnhanced.css";
 import "@/components/Onboarding.css";
+import "@/components/ArtistStyles.css";
 import { BrowserRouter, Routes, Route, NavLink, useLocation, useNavigate, useParams, Link } from "react-router-dom";
 import axios from "axios";
 import { 
   Music, Users, FolderKanban, Handshake, FileText, 
   LayoutDashboard, Plus, RefreshCw, ChevronRight, ChevronDown,
   Activity, Clock, Database, Search, Bell, Settings,
-  Home, TrendingUp, Eye, Edit, Trash2, X, ArrowLeft, LogOut, CreditCard, Shield
+  Home, TrendingUp, Eye, Edit, Trash2, X, ArrowLeft, LogOut, CreditCard, Shield, UserPlus
 } from "lucide-react";
 
 // SaaS Components (Additive)
@@ -19,6 +20,8 @@ import { TermsPage, PrivacyPage, CookiesPage, CookieBanner } from "@/components/
 import { SettingsPageEnhanced } from "@/components/SettingsEnhanced";
 import { AdminDashboard, AdminTenantsList, AdminUsersList } from "@/components/AdminPanel";
 import { OnboardingWizard } from "@/components/Onboarding";
+import { ArtistDashboard } from "@/components/ArtistDashboard";
+import { InviteAcceptPage } from "@/components/InviteAccept";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
