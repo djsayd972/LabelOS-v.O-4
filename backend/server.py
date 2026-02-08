@@ -28,6 +28,17 @@ api_router = APIRouter(prefix="/api")
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
 
+# ============== SAAS MODULES (Additive) ==============
+from auth import create_auth_routes
+from billing import create_billing_routes, create_webhook_routes
+from roles import create_user_management_routes
+
+# Initialize SaaS routes with db
+auth_router = create_auth_routes(db)
+billing_router = create_billing_routes(db)
+webhook_router = create_webhook_routes(db)
+users_router = create_user_management_routes(db)
+
 # ============== MODELS ==============
 
 class ArtistBase(BaseModel):
