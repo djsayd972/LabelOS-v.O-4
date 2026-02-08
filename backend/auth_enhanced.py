@@ -339,6 +339,7 @@ def create_enhanced_auth_routes(db):
         )
     
     @auth_router.post("/login", response_model=TokenResponse)
+    @apply_rate_limit("auth")
     async def login(request: Request, credentials: UserLogin):
         user = await db.users.find_one({"email": credentials.email})
         if not user:
