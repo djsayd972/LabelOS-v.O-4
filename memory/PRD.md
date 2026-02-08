@@ -196,6 +196,73 @@ Build LabelOS as a professional SaaS music label management platform with worksp
 - ✅ Phase 1: Workspace Model & Onboarding
 - ✅ Phase 2: Artist Invitation System
 
+### ✅ Phase PMS - Core V1 (Complete)
+
+#### PMS1) Database Schema
+- `pms_tasks` collection: id, workspace_id, title, description, priority(low|medium|high|critical), status(todo|in_progress|blocked|done), deadline, assigned_to, linked_entity_type, linked_entity_id, owner_user_id, tags, created_by, created_at, updated_at
+- `pms_alerts` collection: id, workspace_id, type(TASK_OVERDUE|DEADLINE_RISK|QC_FAILURE|RELEASE_DEADLINE|STATUS_CHANGE|ASSIGNMENT), severity(info|warning|critical), message, linked_entity_type, linked_entity_id, read_status, read_by, read_at, created_at
+- `pms_planning` collection: id, workspace_id, title, event_type(milestone|promo|external|personal), start_date, end_date, color_code, linked_entity_type, linked_entity_id, created_by, created_at, updated_at
+
+#### PMS2) Backend API (pms_core.py)
+**Tasks:**
+- GET /api/pms/tasks - list with filters (status, priority, assigned_to, linked_entity_type, overdue_only)
+- POST /api/pms/tasks - create task
+- GET /api/pms/tasks/{id} - get task details
+- PATCH /api/pms/tasks/{id} - update task
+- DELETE /api/pms/tasks/{id} - delete task (admin only)
+
+**Alerts:**
+- GET /api/pms/alerts - list with filters (severity, alert_type, unread_only)
+- PATCH /api/pms/alerts/{id}/read - mark alert as read
+- POST /api/pms/alerts/mark-all-read - mark all alerts as read
+- POST /api/pms/alerts/refresh - trigger alert engine to check for new alerts (admin/manager only)
+
+**Planning/Calendar:**
+- GET /api/pms/planning - list planning events
+- POST /api/pms/planning - create planning event (admin/manager only)
+- PATCH /api/pms/planning/{id} - update planning event
+- DELETE /api/pms/planning/{id} - delete planning event (admin only)
+- GET /api/pms/calendar - get calendar view with tasks, releases, and events
+
+**Dashboard:**
+- GET /api/pms/summary - dashboard summary with pipeline, critical tasks, recent alerts, upcoming events
+- GET /api/pms/stats - statistics for tasks, alerts, releases
+- GET /api/pms/members - workspace members for task assignment
+
+#### PMS3) Access Rules (RBAC)
+- Admin: full access to all tasks, alerts, planning events
+- Manager: create/edit/delete tasks and planning events, trigger alert refresh
+- Viewer: read-only access to all tasks and alerts
+- Artist: can only see tasks assigned to them, can update status of assigned tasks, cannot create/delete tasks
+
+#### PMS4) Alert Engine
+- System-generated alerts for:
+  - TASK_OVERDUE: tasks past their deadline
+  - DEADLINE_RISK: tasks due within 48 hours
+  - QC_FAILURE: releases that fail QC check
+  - RELEASE_DEADLINE: releases scheduled within 7 days
+  - STATUS_CHANGE: task status transitions (blocked, done)
+  - ASSIGNMENT: new task assignments
+- Polling-based refresh (frontend polls every 60 seconds)
+- Badge counts for unread alerts
+
+#### PMS5) Frontend UI (PMSDashboard.js)
+- Tabbed interface: Dashboard, Tasks, Alerts, Planning
+- **Dashboard Tab**: Stats cards (tasks, alerts, releases), release pipeline, critical tasks, recent alerts, upcoming events
+- **Tasks Tab**: Task list with filters (status, priority), search, task cards with status badges, create/edit task modal
+- **Alerts Tab**: Alert list with severity badges, acknowledge button, mark all read
+- **Planning Tab**: Month grid calendar with tasks and releases, list view, month navigation (prev/next/today)
+
+#### PMS6) Tests
+- `/app/backend/tests/test_pms_core.py` - 19 tests
+- `/app/backend/tests/test_pms_api.py` - 21 tests
+- Covers: CRUD operations, RBAC access rules, tenant isolation, alert engine
+
+#### Key Files
+- `/app/backend/pms_core.py` - PMS API (1150+ lines)
+- `/app/frontend/src/components/PMSDashboard.js` - PMS UI component
+- `/app/frontend/src/components/PMSDashboard.css` - PMS styles
+
 ## Remaining Work
 
 ### 🔴 Phase D - Royalties Engine (Next)
