@@ -123,6 +123,7 @@ const Header = () => {
 const Sidebar = () => {
   const { user } = useAuth();
   const isSuperAdmin = user?.role === 'super_admin';
+  const canAccessVault = ['admin', 'super_admin', 'manager', 'viewer'].includes(user?.role);
   
   const navItems = [
     { path: "/", icon: Home, label: "Label Os", end: true },
