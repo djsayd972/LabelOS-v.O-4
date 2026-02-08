@@ -1301,7 +1301,7 @@ const AppRoutes = () => {
             
             {/* Utility Routes */}
             <Route path="/search" element={<SearchPage />} />
-            <Route path="/settings" element={<SettingsPage />} />
+            <Route path="/settings" element={<SettingsPageEnhanced />} />
             <Route path="/profile" element={<ProfilePage />} />
             
             {/* SaaS Routes */}
@@ -1310,6 +1310,11 @@ const AppRoutes = () => {
             <Route path="/terms" element={<TermsPage />} />
             <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="/cookies" element={<CookiesPage />} />
+            
+            {/* Admin Routes (Super Admin Only) */}
+            <Route path="/admin" element={<AdminDashboard />} />
+            <Route path="/admin/tenants" element={<AdminTenantsList />} />
+            <Route path="/admin/users" element={<AdminUsersList />} />
             
             {/* 404 Catch All */}
             <Route path="*" element={<NotFoundPage />} />
