@@ -6,6 +6,7 @@ import "@/components/Onboarding.css";
 import "@/components/ArtistStyles.css";
 import "@/components/LegalVault.css";
 import "@/components/DSPOps.css";
+import "@/components/PMSDashboard.css";
 import { BrowserRouter, Routes, Route, NavLink, useLocation, useNavigate, useParams, Link } from "react-router-dom";
 import axios from "axios";
 import { 
