@@ -224,7 +224,14 @@ def get_tenant_filter(user: dict) -> dict:
 # ============== AUTH ROUTES FACTORY ==============
 def create_enhanced_auth_routes(db):
     
+    # Rate limiting decorator helper
+    def apply_rate_limit(limit_type="auth"):
+        if RATE_LIMITING_ENABLED:
+            return limiter.limit(RATE_LIMITS.get(limit_type, "5/minute"))
+        return lambda f: f  # No-op if rate limiting not available
+    
     @auth_router.post("/register", response_model=TokenResponse)
+    @apply_rate_limit("auth")
     async def register(request: Request, user_data: UserRegister):
         # Check if user exists
         existing = await db.users.find_one({"email": user_data.email})
