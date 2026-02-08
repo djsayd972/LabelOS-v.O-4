@@ -206,8 +206,12 @@ async def get_dashboard_stats():
 # ============== ARTISTS CRUD ==============
 
 @api_router.get("/artists", response_model=List[Artist])
-async def get_artists(status: Optional[str] = None, limit: int = Query(100, le=1000)):
-    query = {}
+async def get_artists(
+    status: Optional[str] = None, 
+    limit: int = Query(100, le=1000),
+    user: dict = Depends(get_current_user_required)
+):
+    query = get_tenant_filter(user)
     if status:
         query["status"] = status
     artists = await db.artists.find(query, {"_id": 0}).limit(limit).to_list(limit)
@@ -219,8 +223,10 @@ async def get_artists(status: Optional[str] = None, limit: int = Query(100, le=1
     return artists
 
 @api_router.get("/artists/{artist_id}", response_model=Artist)
-async def get_artist(artist_id: str):
-    artist = await db.artists.find_one({"id": artist_id}, {"_id": 0})
+async def get_artist(artist_id: str, user: dict = Depends(get_current_user_required)):
+    query = get_tenant_filter(user)
+    query["id"] = artist_id
+    artist = await db.artists.find_one(query, {"_id": 0})
     if not artist:
         raise HTTPException(status_code=404, detail="Artist not found")
     if isinstance(artist.get('created_at'), str):
@@ -230,27 +236,34 @@ async def get_artist(artist_id: str):
     return artist
 
 @api_router.post("/artists", response_model=Artist)
-async def create_artist(input: ArtistBase):
+async def create_artist(input: ArtistBase, user: dict = Depends(get_current_user_required)):
     artist = Artist(**input.model_dump())
     doc = artist.model_dump()
     doc['created_at'] = doc['created_at'].isoformat()
     doc['updated_at'] = doc['updated_at'].isoformat()
+    doc['tenant_id'] = user.get('tenant_id')
+    doc['created_by'] = user.get('id')
     await db.artists.insert_one(doc)
     return artist
 
 @api_router.patch("/artists/{artist_id}", response_model=Artist)
-async def update_artist(artist_id: str, input: ArtistBase):
-    existing = await db.artists.find_one({"id": artist_id})
+async def update_artist(artist_id: str, input: ArtistBase, user: dict = Depends(get_current_user_required)):
+    query = get_tenant_filter(user)
+    query["id"] = artist_id
+    existing = await db.artists.find_one(query)
     if not existing:
         raise HTTPException(status_code=404, detail="Artist not found")
     update_data = input.model_dump(exclude_unset=True)
     update_data['updated_at'] = datetime.now(timezone.utc).isoformat()
-    await db.artists.update_one({"id": artist_id}, {"$set": update_data})
-    return await get_artist(artist_id)
+    update_data['updated_by'] = user.get('id')
+    await db.artists.update_one(query, {"$set": update_data})
+    return await get_artist(artist_id, user)
 
 @api_router.delete("/artists/{artist_id}")
-async def delete_artist(artist_id: str):
-    result = await db.artists.delete_one({"id": artist_id})
+async def delete_artist(artist_id: str, user: dict = Depends(get_current_user_required)):
+    query = get_tenant_filter(user)
+    query["id"] = artist_id
+    result = await db.artists.delete_one(query)
     if result.deleted_count == 0:
         raise HTTPException(status_code=404, detail="Artist not found")
     return {"message": "Artist deleted", "id": artist_id}
