@@ -110,14 +110,93 @@ Build LabelOS as a professional SaaS music label management platform with worksp
 - `/app/frontend/src/components/LegalVault.js` - Legal Vault UI component
 - `/app/frontend/src/components/LegalVault.css` - Legal Vault styles
 
+### ✅ Phase C - DSP Advanced (Complete)
+
+#### C1) Database Schema
+- `releases` collection: id, workspace_id, artist_id, title, type(single|ep|album), release_date, status(DRAFT|QC_FAIL|READY|SENT|LIVE), upc, label_copy, genre, subgenre, copyright_line, production_line, created_by, created_at, updated_at
+- `tracks` collection: id, workspace_id, release_id, title, version(main|clean|instrumental|acapella|remix|other), isrc, bpm, key, duration, explicit, track_number, disc_number, composer, lyricist, producer, audio_asset_id, created_by, created_at, updated_at
+- `metadata_qc` collection: id, workspace_id, entity_type(release|track), entity_id, score, missing_fields, warnings, passed, last_checked_at, created_at
+- `release_assets` collection: id, workspace_id, release_id, track_id, asset_type(AUDIO|COVER|DOC), filename, storage_key, checksum, mime, size, created_by, created_at
+- `release_exports` collection: id, release_id, workspace_id, package_type, filename, document_id, storage_key, checksum, size, created_by, created_at, contents
+
+#### C2) Backend API (dsp_ops.py)
+**Releases:**
+- GET /api/dsp-ops/releases - list with filters (status, artist_id, search)
+- POST /api/dsp-ops/releases - create release
+- GET /api/dsp-ops/releases/{id} - get release details
+- PATCH /api/dsp-ops/releases/{id} - update release
+- DELETE /api/dsp-ops/releases/{id} - delete release (admin only, not after SENT)
+- PATCH /api/dsp-ops/releases/{id}/status - update status with guardrails
+
+**Tracks:**
+- GET /api/dsp-ops/releases/{id}/tracks - list tracks
+- POST /api/dsp-ops/releases/{id}/tracks - add track
+- PATCH /api/dsp-ops/releases/{id}/tracks/{track_id} - update track
+- DELETE /api/dsp-ops/releases/{id}/tracks/{track_id} - delete track
+
+**QC:**
+- POST /api/dsp-ops/releases/{id}/qc - run QC check (>=85 passes)
+- GET /api/dsp-ops/releases/{id}/qc - get QC result
+- POST /api/dsp-ops/releases/{id}/tracks/{track_id}/qc - run track QC
+
+**Export (JTV Connector v1):**
+- POST /api/dsp-ops/releases/{id}/export/jtv - generate export package (release.json, ern.xml, manifest.json, assets ZIP)
+- GET /api/dsp-ops/releases/{id}/exports - list export history
+
+**Assets:**
+- POST /api/dsp-ops/releases/{id}/assets - upload asset (AUDIO, COVER, DOC)
+- GET /api/dsp-ops/releases/{id}/assets - list assets
+
+**Stats:**
+- GET /api/dsp-ops/stats - get DSP Ops statistics
+
+#### C3) Access Rules
+- Admin: full access, can edit after SENT, can delete (except after SENT)
+- Manager: create/edit releases, cannot edit after SENT, cannot delete
+- Viewer: read-only, can export READY releases
+- Artist: read-only their own releases, cannot export
+
+#### C4) QC Engine
+- Release required: artist_id, title, type, release_date
+- Track required: title, version, explicit
+- Warnings: missing isrc/bpm/key/duration, no audio file
+- Pass threshold: 85%
+
+#### C5) JTV Connector v1 Export
+- Generates release.json (metadata)
+- Generates ern.xml (DDEX stub)
+- Generates manifest.json (file listing)
+- Bundles assets into ZIP
+- Stores ZIP in Legal Vault
+- Returns signed download URL
+- Updates status to SENT
+- Creates audit logs: EXPORT_PACKAGE, DSP_SUBMIT_JTV
+
+#### C6) Frontend UI (DSPOps.js)
+- DSP Ops page with sidebar link
+- Stats cards (Releases, Tracks, Ready, Sent)
+- Search and status filter
+- Releases table with status badges
+- Release detail panel with info, QC results, tracks list
+- Create/Edit release modal
+- Create/Edit track modal
+- Run QC button
+- Export JTV Package button
+
+#### C7) Tests
+- `/app/backend/tests/test_dsp_ops.py` - 25 passing tests
+- Covers: access control, tenant isolation, QC engine, JTV connector
+
+#### Key Files
+- `/app/backend/dsp_ops.py` - DSP Ops API (1200+ lines)
+- `/app/frontend/src/components/DSPOps.js` - DSP Ops UI
+- `/app/frontend/src/components/DSPOps.css` - DSP Ops styles
+
 ### Earlier Phases (Complete)
 - ✅ Phase 1: Workspace Model & Onboarding
 - ✅ Phase 2: Artist Invitation System
 
 ## Remaining Work
-
-### 🔴 Phase C - DSP Advanced (Next)
-- [ ] Releases + Tracks + Metadata tables
 - [ ] QC scoring and validation
 - [ ] Export package (JSON + DDEX XML stub)
 
