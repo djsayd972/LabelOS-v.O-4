@@ -566,7 +566,7 @@ def create_enhanced_auth_routes(db):
     
     @auth_router.post("/password-reset")
     @apply_rate_limit("auth")
-    async def request_password_reset(data: PasswordReset):
+    async def request_password_reset(request: Request, data: PasswordReset):
         """Request password reset email"""
         user = await db.users.find_one({"email": data.email})
         
@@ -591,7 +591,8 @@ def create_enhanced_auth_routes(db):
         return {"message": "If the email exists, a reset link has been sent"}
     
     @auth_router.post("/password-reset/confirm")
-    async def confirm_password_reset(data: PasswordResetConfirm):
+    @apply_rate_limit("auth")
+    async def confirm_password_reset(request: Request, data: PasswordResetConfirm):
         """Confirm password reset with token"""
         reset = await db.password_resets.find_one({
             "token": data.token,
