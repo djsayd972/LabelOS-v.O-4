@@ -1052,6 +1052,13 @@ function App() {
               <Route path="/notifications" element={<SettingsPage />} />
               <Route path="/activity" element={<Dashboard />} />
               
+              {/* SaaS Routes (Additive) */}
+              <Route path="/billing" element={<ProtectedRoute><BillingPage /></ProtectedRoute>} />
+              <Route path="/billing/success" element={<ProtectedRoute><BillingSuccessPage /></ProtectedRoute>} />
+              <Route path="/terms" element={<TermsPage />} />
+              <Route path="/privacy" element={<PrivacyPage />} />
+              <Route path="/cookies" element={<CookiesPage />} />
+              
               {/* 404 Catch All */}
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
@@ -1062,4 +1069,248 @@ function App() {
   );
 }
 
-export default App;
+// ============== APP WITH AUTH WRAPPER ==============
+const AppWithAuth = () => {
+  return (
+    <BrowserRouter>
+      <AuthProvider>
+        <AppRoutes />
+        <CookieBanner />
+      </AuthProvider>
+    </BrowserRouter>
+  );
+};
+
+// ============== MAIN ROUTES COMPONENT ==============
+const AppRoutes = () => {
+  const { isAuthenticated, loading } = useAuth();
+  const location = useLocation();
+  
+  // Public routes that don't require auth
+  const publicPaths = ['/login', '/register', '/terms', '/privacy', '/cookies'];
+  const isPublicPath = publicPaths.some(p => location.pathname.startsWith(p));
+
+  if (loading) {
+    return (
+      <div className="auth-loading">
+        <div className="cyber-loader"></div>
+        <span>Loading LabelOS...</span>
+      </div>
+    );
+  }
+
+  // Show login/register for public routes
+  if (isPublicPath) {
+    return (
+      <Routes>
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+        <Route path="/terms" element={<TermsPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/cookies" element={<CookiesPage />} />
+        <Route path="*" element={<LoginPage />} />
+      </Routes>
+    );
+  }
+
+  // Redirect to login if not authenticated
+  if (!isAuthenticated) {
+    return (
+      <Routes>
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+        <Route path="/terms" element={<TermsPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/cookies" element={<CookiesPage />} />
+        <Route path="*" element={<LoginPage />} />
+      </Routes>
+    );
+  }
+
+  // Authenticated app
+  return (
+    <div className="app-container">
+      <Sidebar />
+      <div className="main-wrapper">
+        <Header />
+        <main className="main-content">
+          <PaywallCheck />
+          <Routes>
+            {/* Dashboard */}
+            <Route path="/" element={<Dashboard />} />
+            
+            {/* Artists Routes */}
+            <Route path="/artists" element={
+              <ListPage 
+                title="Artists" 
+                icon={Music} 
+                fetchFn={api.getArtists} 
+                createFn={api.createArtist} 
+                deleteFn={api.deleteArtist}
+                fields={artistFields} 
+                entityName="artists" 
+                basePath="/artists"
+              />
+            } />
+            <Route path="/artists/new" element={
+              <CreateEditPage 
+                title="New Artist" 
+                icon={Music} 
+                fields={artistFields} 
+                entityName="artists" 
+                basePath="/artists"
+                createFn={api.createArtist}
+              />
+            } />
+            <Route path="/artists/:id" element={
+              <DetailPage 
+                title="Artist" 
+                icon={Music} 
+                fields={artistFields} 
+                entityName="artists" 
+                basePath="/artists"
+                fetchFn={api.getArtist}
+                deleteFn={api.deleteArtist}
+              />
+            } />
+            <Route path="/artists/:id/edit" element={
+              <CreateEditPage 
+                title="Edit Artist" 
+                icon={Music} 
+                fields={artistFields} 
+                entityName="artists" 
+                basePath="/artists"
+                createFn={api.createArtist}
+                fetchFn={api.getArtist}
+                updateFn={api.updateArtist}
+              />
+            } />
+            
+            {/* Projects Routes */}
+            <Route path="/projects" element={
+              <ListPage 
+                title="Projects" 
+                icon={FolderKanban} 
+                fetchFn={api.getProjects} 
+                createFn={api.createProject} 
+                deleteFn={api.deleteProject}
+                fields={projectFields} 
+                entityName="projects" 
+                basePath="/projects"
+              />
+            } />
+            <Route path="/projects/new" element={
+              <CreateEditPage 
+                title="New Project" 
+                icon={FolderKanban} 
+                fields={projectFields} 
+                entityName="projects" 
+                basePath="/projects"
+                createFn={api.createProject}
+              />
+            } />
+            <Route path="/projects/:id" element={
+              <DetailPage 
+                title="Project" 
+                icon={FolderKanban} 
+                fields={projectFields} 
+                entityName="projects" 
+                basePath="/projects"
+                fetchFn={api.getProject}
+                deleteFn={api.deleteProject}
+              />
+            } />
+            <Route path="/projects/:id/edit" element={
+              <CreateEditPage 
+                title="Edit Project" 
+                icon={FolderKanban} 
+                fields={projectFields} 
+                entityName="projects" 
+                basePath="/projects"
+                createFn={api.createProject}
+                fetchFn={api.getProject}
+                updateFn={api.updateProject}
+              />
+            } />
+            
+            {/* Partners Routes */}
+            <Route path="/partners" element={
+              <ListPage 
+                title="Partners" 
+                icon={Handshake} 
+                fetchFn={api.getPartners} 
+                createFn={api.createPartner}
+                deleteFn={() => Promise.resolve()}
+                fields={partnerFields} 
+                entityName="partners" 
+                basePath="/partners"
+              />
+            } />
+            <Route path="/partners/new" element={
+              <CreateEditPage 
+                title="New Partner" 
+                icon={Handshake} 
+                fields={partnerFields} 
+                entityName="partners" 
+                basePath="/partners"
+                createFn={api.createPartner}
+              />
+            } />
+            
+            {/* Documents Routes */}
+            <Route path="/documents" element={
+              <ListPage 
+                title="Documents" 
+                icon={FileText} 
+                fetchFn={api.getDocuments} 
+                createFn={api.createDocument}
+                deleteFn={() => Promise.resolve()}
+                fields={documentFields} 
+                entityName="documents" 
+                basePath="/documents"
+              />
+            } />
+            <Route path="/documents/new" element={
+              <CreateEditPage 
+                title="New Document" 
+                icon={FileText} 
+                fields={documentFields} 
+                entityName="documents" 
+                basePath="/documents"
+                createFn={api.createDocument}
+              />
+            } />
+            
+            {/* Utility Routes */}
+            <Route path="/search" element={<SearchPage />} />
+            <Route path="/settings" element={<SettingsPage />} />
+            <Route path="/profile" element={<ProfilePage />} />
+            
+            {/* SaaS Routes */}
+            <Route path="/billing" element={<BillingPage />} />
+            <Route path="/billing/success" element={<BillingSuccessPage />} />
+            <Route path="/terms" element={<TermsPage />} />
+            <Route path="/privacy" element={<PrivacyPage />} />
+            <Route path="/cookies" element={<CookiesPage />} />
+            
+            {/* 404 Catch All */}
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </main>
+      </div>
+    </div>
+  );
+};
+
+// Paywall Check Component
+const PaywallCheck = () => {
+  const { showPaywall } = useSubscription();
+  const [dismissed, setDismissed] = useState(false);
+  
+  if (showPaywall && !dismissed) {
+    return <PaywallOverlay onClose={() => setDismissed(true)} />;
+  }
+  return null;
+};
+
+export default AppWithAuth;
