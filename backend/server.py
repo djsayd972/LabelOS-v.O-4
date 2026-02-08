@@ -336,8 +336,12 @@ async def delete_project(project_id: str, user: dict = Depends(get_current_user_
 # ============== PARTNERS CRUD ==============
 
 @api_router.get("/partners", response_model=List[Partner])
-async def get_partners(status: Optional[str] = None, limit: int = Query(100, le=1000)):
-    query = {}
+async def get_partners(
+    status: Optional[str] = None, 
+    limit: int = Query(100, le=1000),
+    user: dict = Depends(get_current_user_required)
+):
+    query = get_tenant_filter(user)
     if status:
         query["status"] = status
     partners = await db.partners.find(query, {"_id": 0}).limit(limit).to_list(limit)
@@ -349,19 +353,25 @@ async def get_partners(status: Optional[str] = None, limit: int = Query(100, le=
     return partners
 
 @api_router.post("/partners", response_model=Partner)
-async def create_partner(input: PartnerBase):
+async def create_partner(input: PartnerBase, user: dict = Depends(get_current_user_required)):
     partner = Partner(**input.model_dump())
     doc = partner.model_dump()
     doc['created_at'] = doc['created_at'].isoformat()
     doc['updated_at'] = doc['updated_at'].isoformat()
+    doc['tenant_id'] = user.get('tenant_id')
+    doc['created_by'] = user.get('id')
     await db.partners.insert_one(doc)
     return partner
 
 # ============== DOCUMENTS CRUD ==============
 
 @api_router.get("/documents", response_model=List[Document])
-async def get_documents(status: Optional[str] = None, limit: int = Query(100, le=1000)):
-    query = {}
+async def get_documents(
+    status: Optional[str] = None, 
+    limit: int = Query(100, le=1000),
+    user: dict = Depends(get_current_user_required)
+):
+    query = get_tenant_filter(user)
     if status:
         query["status"] = status
     documents = await db.documents.find(query, {"_id": 0}).limit(limit).to_list(limit)
@@ -373,12 +383,15 @@ async def get_documents(status: Optional[str] = None, limit: int = Query(100, le
     return documents
 
 @api_router.post("/documents", response_model=Document)
-async def create_document(input: DocumentBase):
+async def create_document(input: DocumentBase, user: dict = Depends(get_current_user_required)):
     document = Document(**input.model_dump())
     doc = document.model_dump()
     doc['created_at'] = doc['created_at'].isoformat()
     doc['updated_at'] = doc['updated_at'].isoformat()
+    doc['tenant_id'] = user.get('tenant_id')
+    doc['created_by'] = user.get('id')
     await db.documents.insert_one(doc)
+    return document
     return document
 
 # ============== DB TEST ==============
