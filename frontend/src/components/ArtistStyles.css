@@ -1,0 +1,662 @@
+/* Artist Dashboard & Invite Styles for LabelOS */
+
+/* ============== ARTIST DASHBOARD ============== */
+.artist-dashboard {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.artist-dashboard-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  gap: 16px;
+  color: #8b9cb3;
+}
+
+.artist-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 32px;
+}
+
+.artist-welcome h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 8px;
+}
+
+.artist-welcome p {
+  font-size: 15px;
+  color: #8b9cb3;
+  margin: 0;
+}
+
+.refresh-btn {
+  padding: 10px;
+  background: #1a2332;
+  border: 1px solid #2a3a4a;
+  border-radius: 8px;
+  color: #8b9cb3;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.refresh-btn:hover {
+  background: #243040;
+  color: #00E0C6;
+}
+
+.artist-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: rgba(255, 82, 82, 0.1);
+  border: 1px solid rgba(255, 82, 82, 0.3);
+  border-radius: 8px;
+  color: #FF5252;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+/* Stats */
+.artist-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  background: linear-gradient(180deg, #0f1820 0%, #0a1218 100%);
+  border: 1px solid #1e2d3d;
+  border-radius: 12px;
+}
+
+.stat-card svg {
+  color: #00E0C6;
+}
+
+.stat-value {
+  display: block;
+  font-size: 24px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.stat-label {
+  font-size: 13px;
+  color: #8b9cb3;
+}
+
+/* Sections */
+.artist-section {
+  margin-bottom: 32px;
+}
+
+.artist-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 16px;
+}
+
+.artist-section h2 svg {
+  color: #00E0C6;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 48px;
+  background: #0f1820;
+  border: 1px dashed #2a3a4a;
+  border-radius: 12px;
+}
+
+.empty-state svg {
+  color: #3a4a5a;
+  margin-bottom: 16px;
+}
+
+.empty-state p {
+  font-size: 16px;
+  color: #ffffff;
+  margin: 0 0 8px;
+}
+
+.empty-state span {
+  font-size: 14px;
+  color: #6b7c8d;
+}
+
+/* Project List */
+.project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.project-card {
+  display: flex;
+  align-items: center;
+  padding: 16px 20px;
+  background: linear-gradient(180deg, #0f1820 0%, #0a1218 100%);
+  border: 1px solid #1e2d3d;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.project-card:hover {
+  border-color: #00E0C6;
+  transform: translateX(4px);
+}
+
+.project-info {
+  flex: 1;
+}
+
+.project-info h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 4px;
+}
+
+.project-info p {
+  font-size: 13px;
+  color: #8b9cb3;
+  margin: 0;
+  text-transform: capitalize;
+}
+
+.project-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: 16px;
+}
+
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.due-date {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #8b9cb3;
+}
+
+.chevron {
+  color: #3a4a5a;
+}
+
+/* Placeholders */
+.tasks-placeholder,
+.upload-placeholder {
+  padding: 32px;
+  background: #0f1820;
+  border: 1px dashed #2a3a4a;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.tasks-placeholder p,
+.upload-placeholder p {
+  font-size: 15px;
+  color: #8b9cb3;
+  margin: 0 0 8px;
+}
+
+.tasks-placeholder span,
+.upload-placeholder span {
+  font-size: 13px;
+  color: #6b7c8d;
+}
+
+.upload-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.upload-dropzone svg {
+  color: #3a4a5a;
+}
+
+/* ============== INVITE PAGE ============== */
+.invite-page {
+  min-height: 100vh;
+  background: #0a0f14;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  position: relative;
+}
+
+.invite-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.invite-grid {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(0, 224, 198, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 224, 198, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  opacity: 0.5;
+}
+
+.invite-container {
+  z-index: 1;
+  width: 100%;
+  max-width: 480px;
+}
+
+.invite-card {
+  background: linear-gradient(180deg, #0f1820 0%, #0a1218 100%);
+  border: 1px solid #1e2d3d;
+  border-radius: 16px;
+  padding: 40px;
+  position: relative;
+}
+
+.invite-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #00E0C6, transparent);
+}
+
+.invite-loading,
+.invite-error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 40px 0;
+}
+
+.invite-loading svg,
+.invite-error-state svg {
+  color: #00E0C6;
+  margin-bottom: 16px;
+}
+
+.invite-error-state svg {
+  color: #FF5252;
+}
+
+.invite-error-state h2 {
+  font-size: 20px;
+  color: #ffffff;
+  margin: 0 0 8px;
+}
+
+.invite-error-state p {
+  color: #8b9cb3;
+  margin: 0 0 24px;
+}
+
+/* Header */
+.invite-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.invite-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(0, 224, 198, 0.1), rgba(0, 191, 255, 0.1));
+  border: 1px solid rgba(0, 224, 198, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  color: #00E0C6;
+}
+
+.invite-header h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 8px;
+}
+
+.invite-header p {
+  font-size: 14px;
+  color: #8b9cb3;
+  margin: 0;
+}
+
+/* Info Box */
+.invite-info-box {
+  background: rgba(0, 224, 198, 0.05);
+  border: 1px solid rgba(0, 224, 198, 0.2);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 24px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+}
+
+.info-row:not(:last-child) {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.info-row .label {
+  font-size: 13px;
+  color: #8b9cb3;
+}
+
+.info-row .value {
+  font-size: 14px;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+/* Error/Success */
+.invite-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: rgba(255, 82, 82, 0.1);
+  border: 1px solid rgba(255, 82, 82, 0.3);
+  border-radius: 8px;
+  color: #FF5252;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.invite-success {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: rgba(0, 200, 150, 0.1);
+  border: 1px solid rgba(0, 200, 150, 0.3);
+  border-radius: 8px;
+  color: #00C896;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+/* Form */
+.invite-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.invite-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.invite-form label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #8b9cb3;
+}
+
+.invite-form .input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.invite-form .input-icon {
+  position: absolute;
+  left: 14px;
+  color: #6b7c8d;
+  pointer-events: none;
+}
+
+.invite-form input {
+  width: 100%;
+  padding: 14px 14px 14px 44px;
+  background: #0a1218;
+  border: 1px solid #2a3a4a;
+  border-radius: 8px;
+  font-size: 15px;
+  color: #ffffff;
+  transition: all 0.2s;
+}
+
+.invite-form input:focus {
+  outline: none;
+  border-color: #00E0C6;
+  box-shadow: 0 0 0 3px rgba(0, 224, 198, 0.1);
+}
+
+.invite-form .toggle-password {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  color: #6b7c8d;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.invite-form .toggle-password:hover {
+  color: #8b9cb3;
+}
+
+/* Buttons */
+.invite-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 24px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+  margin-top: 8px;
+}
+
+.invite-btn.primary {
+  background: linear-gradient(135deg, #00E0C6, #00BFFF);
+  color: #0a0f14;
+}
+
+.invite-btn.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 224, 198, 0.3);
+}
+
+.invite-btn.secondary {
+  background: #1a2332;
+  border: 1px solid #2a3a4a;
+  color: #ffffff;
+}
+
+.invite-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.invite-terms {
+  font-size: 12px;
+  color: #6b7c8d;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.invite-terms a {
+  color: #00BFFF;
+}
+
+/* Spin animation */
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ============== ARTIST PROJECT VIEW ============== */
+.artist-project-view {
+  padding: 24px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  color: #8b9cb3;
+  font-size: 14px;
+  cursor: pointer;
+  margin-bottom: 24px;
+  padding: 0;
+}
+
+.back-btn:hover {
+  color: #00E0C6;
+}
+
+.project-header {
+  margin-bottom: 24px;
+}
+
+.project-header h1 {
+  font-size: 28px;
+  color: #ffffff;
+  margin: 0 0 8px;
+}
+
+.project-type {
+  font-size: 14px;
+  color: #00E0C6;
+  text-transform: capitalize;
+}
+
+.project-details {
+  background: #0f1820;
+  border: 1px solid #1e2d3d;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-row.full {
+  flex-direction: column;
+  gap: 8px;
+}
+
+.detail-row .label {
+  font-size: 13px;
+  color: #8b9cb3;
+}
+
+.detail-row .value {
+  font-size: 14px;
+  color: #ffffff;
+}
+
+.project-section {
+  margin-top: 24px;
+}
+
+.project-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  color: #ffffff;
+  margin: 0 0 16px;
+}
+
+.project-section h2 svg {
+  color: #00E0C6;
+}
+
+.placeholder-text {
+  color: #6b7c8d;
+  font-size: 14px;
+}
+
+/* ============== RESPONSIVE ============== */
+@media (max-width: 600px) {
+  .artist-dashboard {
+    padding: 16px;
+  }
+
+  .artist-welcome h1 {
+    font-size: 22px;
+  }
+
+  .artist-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .invite-card {
+    padding: 24px;
+  }
+
+  .project-card {
+    flex-wrap: wrap;
+  }
+
+  .project-meta {
+    width: 100%;
+    margin: 12px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid #1e2d3d;
+  }
+}
