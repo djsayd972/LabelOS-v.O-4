@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import "@/App.css";
 import "@/components/SaaS.css";
 import "@/components/SaaSEnhanced.css";
+import "@/components/Onboarding.css";
 import { BrowserRouter, Routes, Route, NavLink, useLocation, useNavigate, useParams, Link } from "react-router-dom";
 import axios from "axios";
 import { 
@@ -17,6 +18,7 @@ import { BillingPage, BillingSuccessPage, PaywallOverlay, useSubscription } from
 import { TermsPage, PrivacyPage, CookiesPage, CookieBanner } from "@/components/Legal";
 import { SettingsPageEnhanced } from "@/components/SettingsEnhanced";
 import { AdminDashboard, AdminTenantsList, AdminUsersList } from "@/components/AdminPanel";
+import { OnboardingWizard } from "@/components/Onboarding";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
