@@ -73,6 +73,9 @@ invite_router = create_invite_routes(db)
 legal_vault_router = create_legal_vault_routes(db, audit_logger, rbac_checker, file_handler)
 gdpr_router = create_gdpr_routes(db, audit_logger)
 
+# Initialize Phase C routes (DSP Ops)
+dsp_ops_router = create_dsp_ops_routes(db, audit_logger, rbac_checker, file_handler)
+
 # ============== AUTH HELPER ==============
 async def get_current_user_optional(credentials: HTTPAuthorizationCredentials = Depends(security)):
     """Get current user from token, returns None if not authenticated"""
