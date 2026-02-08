@@ -141,6 +141,24 @@ body {
   box-shadow: 0 0 10px var(--accent-cyan);
 }
 
+.nav-item.admin-nav {
+  margin-top: auto;
+  border-top: 1px solid var(--border-color);
+  padding-top: 16px;
+  margin-top: 16px;
+}
+
+.nav-item.admin-nav.active {
+  background: rgba(167, 139, 250, 0.15);
+  border-color: #a78bfa;
+  color: #a78bfa;
+}
+
+.nav-item.admin-nav.active::before {
+  background: #a78bfa;
+  box-shadow: 0 0 10px #a78bfa;
+}
+
 .sidebar-decoration {
   padding: 20px;
   display: flex;
