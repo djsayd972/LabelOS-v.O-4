@@ -170,3 +170,40 @@ All changes on: `feature/saas-layers`
 4. **Tests**
    - [ ] Run: `cd /app/backend && python -m pytest tests/test_security.py -v`
    - [ ] All 16 tests pass
+
+## Manual QA Checklist - Phase B
+
+1. **Legal Vault UI**
+   - [ ] Login as admin, click "Legal Vault" in sidebar
+   - [ ] Page shows header, stats cards, search/filter, empty state
+   - [ ] "Upload Document" button visible for admin/manager
+   - [ ] Upload modal opens with all fields (file, category, owner_type, access_level, retention_policy)
+
+2. **Role-Based Access**
+   - **Admin:**
+     - [ ] Can upload documents with any access_level
+     - [ ] Can see all documents in workspace
+     - [ ] Can delete documents
+   - **Manager:**
+     - [ ] Can upload (access_level defaults to "management")
+     - [ ] Cannot see admin_only documents
+     - [ ] Cannot delete documents
+   - **Viewer:**
+     - [ ] No upload button visible
+     - [ ] Can only view/download permitted documents
+   - **Artist:**
+     - [ ] Upload button present but locked to owner_type=artist, access_level=artist_self
+     - [ ] Can only see documents linked to themselves
+
+3. **API Tests**
+   ```bash
+   # Get documents
+   curl -X GET "$API_URL/api/legal-vault/documents" -H "Authorization: Bearer $TOKEN"
+   
+   # Get stats  
+   curl -X GET "$API_URL/api/legal-vault/stats" -H "Authorization: Bearer $TOKEN"
+   ```
+
+4. **Tests**
+   - [ ] Run: `cd /app/backend && python -m pytest tests/test_legal_vault.py -v`
+   - [ ] All 22 tests pass
