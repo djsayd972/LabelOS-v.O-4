@@ -1,77 +1,120 @@
 # LabelOS PRD — Product Requirements Document
 
 ## Original Problem Statement
-Build a label management system with:
-- Working Dashboard UI
-- Working API at /api
-- MongoDB connected with CRUD operations
-- Futuristic cyber UI design
-- Full frontend routing
+Add professional SaaS layers to LabelOS without breaking existing functionality.
 
-## What Was Implemented (Feb 6, 2026)
+## What Was Implemented (Feb 8, 2026)
 
-### Frontend Routing (Complete)
-All navigation elements now properly route:
+### A) Authentication (Added)
+- `/login` page with email/password
+- `/register` page with 14-day trial
+- JWT tokens with bcrypt password hashing
+- Protected routes - redirect to /login if not authenticated
+- Logout functionality
+- User stored in MongoDB `users` collection
 
-**Main Routes:**
-- `/` → Dashboard
-- `/artists` → Artists list
-- `/artists/new` → Create artist form
-- `/artists/:id` → Artist detail view
-- `/artists/:id/edit` → Edit artist form
-- `/projects` → Projects list
-- `/projects/new` → Create project form
-- `/projects/:id` → Project detail view
-- `/partners` → Partners list
-- `/partners/new` → Create partner form
-- `/documents` → Documents list
-- `/documents/new` → Create document form
-- `/settings` → Settings page
-- `/profile` → User profile page
-- `/search?q=value` → Search results
-- `/*` → 404 Not Found
+### B) Roles & RBAC (Added)
+- Three roles: `admin`, `manager`, `viewer`
+- Admin: full access + user management
+- Manager: read + write + delete
+- Viewer: read only
+- First user automatically gets admin role
+- `/api/users` endpoints for admin user management
 
-**Navigation Elements Fixed:**
-- ✅ Sidebar NavLinks (all 5 items)
-- ✅ Logo click → Dashboard
-- ✅ Dashboard stat cards → respective modules
-- ✅ "See More" buttons → module list pages
-- ✅ Mini table rows → item detail views
-- ✅ "Add" buttons → /module/new routes
-- ✅ Row actions (View, Edit, Delete)
-- ✅ Settings icon → /settings
-- ✅ Profile dropdown → /profile
-- ✅ Search form → /search?q=query
-- ✅ Activity items → respective modules
-- ✅ Back buttons on all sub-pages
+### C) Billing / Stripe Integration (Added)
+- Three subscription plans: Starter ($29), Pro ($79), Enterprise ($199)
+- Stripe checkout integration
+- `/billing` page with plan cards
+- `/billing/success` for post-payment
+- Payment transactions stored in `payment_transactions` collection
+- Paywall overlay for expired subscriptions (allows read-only mode)
+- Webhook endpoint: `/api/webhook/stripe`
 
-### Backend (FastAPI) - Unchanged
-- `/api/health` - Health check
-- `/api/version` - Version info
-- `/api/dashboard/stats` - Dashboard statistics
-- `/api/artists` - Full CRUD
-- `/api/projects` - Full CRUD
-- `/api/partners` - Create/Read
-- `/api/documents` - Create/Read
-- `/api/db/test` - MongoDB test
+### D) Local-First Setup (Added)
+- `docker-compose.yml` with MongoDB + Backend + Frontend
+- `backend/Dockerfile` for FastAPI
+- `frontend/Dockerfile` for React
+- `backend/.env.example` with all required vars
+- `frontend/.env.example` with all required vars
+- Updated `README.md` with local run instructions
 
-### UI Design
-- Futuristic cyber theme
-- Deep black background (#050B12)
-- Cyan glow accents (#00E0C6)
-- Glass-morphism cards
-- Responsive layout
+### E) Legal Pages (Added)
+- `/terms` - Terms of Service
+- `/privacy` - Privacy Policy  
+- `/cookies` - Cookie Policy
+- Cookie banner (only shown if analytics enabled)
+
+## Files Changed/Created
+
+### Backend (New Files)
+- `/app/backend/auth.py` - JWT auth, login, register, user models
+- `/app/backend/billing.py` - Stripe integration, checkout, webhook
+- `/app/backend/roles.py` - RBAC, user management
+- `/app/backend/Dockerfile` - Docker build for backend
+- `/app/backend/.env.example` - Example environment file
+
+### Backend (Modified)
+- `/app/backend/server.py` - Added SaaS routers (additive only)
+- `/app/backend/.env` - Added JWT_SECRET, STRIPE_API_KEY
+
+### Frontend (New Files)
+- `/app/frontend/src/components/Auth.js` - Login, Register, AuthContext
+- `/app/frontend/src/components/Billing.js` - Billing pages, paywall
+- `/app/frontend/src/components/Legal.js` - Terms, Privacy, Cookies
+- `/app/frontend/src/components/SaaS.css` - Styles for SaaS components
+- `/app/frontend/Dockerfile` - Docker build for frontend
+- `/app/frontend/.env.example` - Example environment file
+
+### Frontend (Modified)
+- `/app/frontend/src/App.js` - Added SaaS routes and AuthProvider
+
+### Root (New Files)
+- `/app/docker-compose.yml` - Full stack local setup
+- `/app/README.md` - Updated with run instructions
+
+## Testing Instructions
+
+### Test Authentication
+```bash
+# Register
+curl -X POST http://localhost:8001/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{"email":"test@test.com","password":"Test123!","name":"Test User"}'
+
+# Login
+curl -X POST http://localhost:8001/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"test@test.com","password":"Test123!"}'
+```
+
+### Test Billing
+```bash
+# Get plans
+curl http://localhost:8001/api/billing/plans
+
+# Get subscription (requires auth token)
+curl http://localhost:8001/api/billing/subscription \
+  -H "Authorization: Bearer YOUR_TOKEN"
+```
+
+### Run Locally
+```bash
+docker-compose up -d
+# Frontend: http://localhost:3000
+# Backend: http://localhost:8001
+```
 
 ## Access URLs
 - **Dashboard**: https://github-runner-39.preview.emergentagent.com
 - **API**: https://github-runner-39.preview.emergentagent.com/api
 
-## Tech Stack
-- Frontend: React 19 + React Router v7 + Tailwind CSS
-- Backend: FastAPI + Motor (async MongoDB)
-- Database: MongoDB
+## Git Branch
+All changes are on branch: `feature/saas-layers`
 
 ## Status
-✅ All navigation working - No dead clicks
-✅ Backend API intact - No changes
-✅ Database schema intact - No changes
+✅ Auth working - Login/Register/Logout
+✅ Roles working - Admin/Manager/Viewer
+✅ Billing working - Stripe checkout integration
+✅ Local setup - docker-compose ready
+✅ Legal pages - Terms/Privacy/Cookies
+✅ Existing UI preserved - No breaking changes
