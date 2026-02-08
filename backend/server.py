@@ -46,6 +46,37 @@ webhook_router = create_webhook_routes(db)
 admin_router = create_admin_routes(db)
 settings_router = create_settings_routes(db)
 
+# ============== AUTH HELPER ==============
+async def get_current_user_optional(credentials: HTTPAuthorizationCredentials = Depends(security)):
+    """Get current user from token, returns None if not authenticated"""
+    if not credentials:
+        return None
+    try:
+        payload = decode_token(credentials.credentials)
+        if payload.get("type") != "access":
+            return None
+        user = await db.users.find_one({"id": payload["sub"]}, {"_id": 0, "password": 0})
+        return user
+    except:
+        return None
+
+async def get_current_user_required(credentials: HTTPAuthorizationCredentials = Depends(security)):
+    """Get current user from token, raises 401 if not authenticated"""
+    if not credentials:
+        raise HTTPException(status_code=401, detail="Authentication required")
+    try:
+        payload = decode_token(credentials.credentials)
+        if payload.get("type") != "access":
+            raise HTTPException(status_code=401, detail="Invalid token type")
+        user = await db.users.find_one({"id": payload["sub"]}, {"_id": 0, "password": 0})
+        if not user:
+            raise HTTPException(status_code=401, detail="User not found")
+        return user
+    except HTTPException:
+        raise
+    except:
+        raise HTTPException(status_code=401, detail="Invalid token")
+
 # ============== MODELS ==============
 
 class ArtistBase(BaseModel):
