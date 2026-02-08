@@ -1,0 +1,542 @@
+/* Legal Vault Styles for LabelOS */
+
+/* ============== LOADING STATE ============== */
+.legal-vault-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  gap: 16px;
+  color: #8b9cb3;
+}
+
+/* ============== PAGE LAYOUT ============== */
+.legal-vault-page {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ============== HEADER ============== */
+.vault-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.vault-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.vault-title svg {
+  color: #00E0C6;
+  margin-top: 4px;
+}
+
+.vault-title h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 4px;
+}
+
+.vault-title p {
+  font-size: 14px;
+  color: #8b9cb3;
+  margin: 0;
+}
+
+.upload-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #00E0C6, #00BFFF);
+  border: none;
+  border-radius: 8px;
+  color: #0a0f14;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.upload-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 224, 198, 0.3);
+}
+
+/* ============== STATS ============== */
+.vault-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.vault-stats .stat-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: linear-gradient(180deg, #0f1820 0%, #0a1218 100%);
+  border: 1px solid #1e2d3d;
+  border-radius: 12px;
+}
+
+.vault-stats .stat-card svg {
+  color: #00E0C6;
+}
+
+.vault-stats .stat-value {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.vault-stats .stat-label {
+  font-size: 12px;
+  color: #8b9cb3;
+  text-transform: capitalize;
+}
+
+/* ============== ERROR ============== */
+.vault-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: rgba(255, 82, 82, 0.1);
+  border: 1px solid rgba(255, 82, 82, 0.3);
+  border-radius: 8px;
+  color: #FF5252;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+.vault-error button {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: #FF5252;
+  cursor: pointer;
+  padding: 4px;
+}
+
+/* ============== FILTERS ============== */
+.vault-filters {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.search-box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  background: #0f1820;
+  border: 1px solid #1e2d3d;
+  border-radius: 8px;
+}
+
+.search-box svg {
+  color: #6b7c8d;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 12px 0;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.search-box input::placeholder {
+  color: #6b7c8d;
+}
+
+.search-box input:focus {
+  outline: none;
+}
+
+.filter-dropdown {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  background: #0f1820;
+  border: 1px solid #1e2d3d;
+  border-radius: 8px;
+}
+
+.filter-dropdown svg {
+  color: #6b7c8d;
+}
+
+.filter-dropdown select {
+  padding: 12px 0;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.filter-dropdown select:focus {
+  outline: none;
+}
+
+/* ============== DOCUMENTS TABLE ============== */
+.documents-list {
+  background: linear-gradient(180deg, #0f1820 0%, #0a1218 100%);
+  border: 1px solid #1e2d3d;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 24px;
+  color: #8b9cb3;
+}
+
+.empty-state svg {
+  color: #3a4a5a;
+  margin-bottom: 16px;
+}
+
+.empty-state h3 {
+  font-size: 18px;
+  color: #ffffff;
+  margin: 0 0 8px;
+}
+
+.empty-state p {
+  font-size: 14px;
+  margin: 0;
+}
+
+.documents-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.documents-table th {
+  text-align: left;
+  padding: 16px;
+  background: rgba(0, 224, 198, 0.05);
+  font-size: 12px;
+  font-weight: 600;
+  color: #8b9cb3;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid #1e2d3d;
+}
+
+.documents-table td {
+  padding: 16px;
+  font-size: 14px;
+  color: #ffffff;
+  border-bottom: 1px solid #1e2d3d;
+}
+
+.documents-table tr:hover {
+  background: rgba(0, 224, 198, 0.02);
+}
+
+.doc-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.doc-name svg {
+  color: #00E0C6;
+}
+
+.category-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  background: rgba(139, 156, 179, 0.1);
+  border-radius: 4px;
+  font-size: 12px;
+  text-transform: capitalize;
+}
+
+.access-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.doc-size, .doc-date {
+  color: #8b9cb3;
+}
+
+.doc-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.action-btn {
+  padding: 8px;
+  background: #1a2332;
+  border: 1px solid #2a3a4a;
+  border-radius: 6px;
+  color: #8b9cb3;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.action-btn:hover {
+  background: #243040;
+}
+
+.action-btn.view:hover {
+  color: #00BFFF;
+  border-color: #00BFFF;
+}
+
+.action-btn.delete:hover {
+  color: #FF5252;
+  border-color: #FF5252;
+}
+
+/* ============== UPLOAD MODAL ============== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.upload-modal {
+  background: #0f1820;
+  border: 1px solid #1e2d3d;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #1e2d3d;
+}
+
+.modal-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  color: #ffffff;
+  margin: 0;
+}
+
+.modal-header h2 svg {
+  color: #00E0C6;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: #8b9cb3;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.close-btn:hover {
+  color: #ffffff;
+}
+
+.upload-modal form {
+  padding: 24px;
+}
+
+.modal-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: rgba(255, 82, 82, 0.1);
+  border: 1px solid rgba(255, 82, 82, 0.3);
+  border-radius: 8px;
+  color: #FF5252;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: #8b9cb3;
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  background: #0a1218;
+  border: 1px solid #2a3a4a;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #00E0C6;
+}
+
+.form-group select {
+  cursor: pointer;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.file-input-wrapper {
+  position: relative;
+}
+
+.file-input-wrapper input[type="file"] {
+  padding: 24px 14px;
+  cursor: pointer;
+}
+
+.file-input-wrapper input[type="file"]::file-selector-button {
+  padding: 8px 16px;
+  background: #1a2332;
+  border: 1px solid #2a3a4a;
+  border-radius: 6px;
+  color: #ffffff;
+  cursor: pointer;
+  margin-right: 12px;
+}
+
+.file-name {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+  color: #00E0C6;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #1e2d3d;
+}
+
+.cancel-btn {
+  padding: 12px 20px;
+  background: #1a2332;
+  border: 1px solid #2a3a4a;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cancel-btn:hover {
+  background: #243040;
+}
+
+.submit-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #00E0C6, #00BFFF);
+  border: none;
+  border-radius: 8px;
+  color: #0a0f14;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.submit-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 224, 198, 0.3);
+}
+
+.submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ============== SPIN ANIMATION ============== */
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ============== RESPONSIVE ============== */
+@media (max-width: 768px) {
+  .legal-vault-page {
+    padding: 16px;
+  }
+
+  .vault-header {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .upload-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .vault-filters {
+    flex-direction: column;
+  }
+
+  .documents-table {
+    display: block;
+    overflow-x: auto;
+  }
+}
