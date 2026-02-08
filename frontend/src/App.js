@@ -114,6 +114,9 @@ const Header = () => {
 
 // ============== SIDEBAR WITH NAVLINK ==============
 const Sidebar = () => {
+  const { user } = useAuth();
+  const isSuperAdmin = user?.role === 'super_admin';
+  
   const navItems = [
     { path: "/", icon: Home, label: "Label Os", end: true },
     { path: "/artists", icon: Music, label: "Artists" },
@@ -143,6 +146,18 @@ const Sidebar = () => {
             <span>{item.label}</span>
           </NavLink>
         ))}
+        
+        {/* Admin Panel - Super Admin Only */}
+        {isSuperAdmin && (
+          <NavLink
+            to="/admin"
+            className={({ isActive }) => `nav-item admin-nav ${isActive ? "active" : ""}`}
+            data-testid="nav-admin"
+          >
+            <Shield size={18} />
+            <span>Admin Panel</span>
+          </NavLink>
+        )}
       </nav>
       <div className="sidebar-decoration">
         <div className="cube-decoration"></div>
