@@ -1171,6 +1171,26 @@ const AppRoutes = () => {
     );
   }
 
+  // Artist-specific dashboard (simplified UI)
+  if (isArtist) {
+    return (
+      <div className="app-container artist-app">
+        <ArtistSidebar />
+        <div className="main-wrapper">
+          <Header />
+          <main className="main-content">
+            <Routes>
+              <Route path="/" element={<ArtistDashboard />} />
+              <Route path="/projects/:id" element={<DetailPage title="Project" icon={FolderKanban} fetchFn={(id) => api.getProject(id)} fields={projectFields} entityName="projects" basePath="/projects" />} />
+              <Route path="/settings" element={<SettingsPageEnhanced />} />
+              <Route path="*" element={<ArtistDashboard />} />
+            </Routes>
+          </main>
+        </div>
+      </div>
+    );
+  }
+
   // Authenticated app
   return (
     <div className="app-container">
