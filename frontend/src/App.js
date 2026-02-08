@@ -27,6 +27,7 @@ import { ArtistDashboard } from "@/components/ArtistDashboard";
 import { InviteAcceptPage } from "@/components/InviteAccept";
 import { LegalVaultPage } from "@/components/LegalVault";
 import { DSPOpsPage } from "@/components/DSPOps";
+import { PMSDashboardPage } from "@/components/PMSDashboard";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
