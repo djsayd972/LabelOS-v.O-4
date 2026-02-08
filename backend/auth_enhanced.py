@@ -235,13 +235,24 @@ def create_enhanced_auth_routes(db):
             "name": user_data.company_name or f"{user_data.name}'s Workspace",
             "owner_id": None,  # Will be updated after user creation
             "created_at": datetime.now(timezone.utc).isoformat(),
+            "updated_at": datetime.now(timezone.utc).isoformat(),
             "subscription_status": "trialing",
             "subscription_plan": None,
             "trial_ends_at": (datetime.now(timezone.utc) + timedelta(days=14)).isoformat(),
             "settings": {
                 "max_users": 5,
-                "max_artists": 10,
-                "max_projects": 20
+                "max_artists": 5,
+                "max_projects": 10
+            },
+            "onboarding": {
+                "workspace_created": True,
+                "first_artist_added": False,
+                "first_project_created": False,
+                "team_invited": False,
+                "onboarding_completed": False,
+                "current_step": 1,
+                "demo_seeded": False,
+                "skipped": False
             }
         }
         
