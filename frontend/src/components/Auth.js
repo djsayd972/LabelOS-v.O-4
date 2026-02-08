@@ -602,4 +602,4 @@ export const RegisterPage = () => {
   );
 };
 
-export default { AuthProvider, useAuth, ProtectedRoute, LoginPage, RegisterPage };
+export default { AuthProvider, useAuth, ProtectedRoute, LoginPage, RegisterPage, ForgotPasswordPage, ResetPasswordPage };
