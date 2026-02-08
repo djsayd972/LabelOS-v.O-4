@@ -15,7 +15,7 @@ const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
 // Helper to get auth headers
 const getAuthHeaders = () => {
-  const token = localStorage.getItem("authToken") || sessionStorage.getItem("authToken");
+  const token = localStorage.getItem("labelos_token") || sessionStorage.getItem("labelos_token");
   return { Authorization: `Bearer ${token}` };
 };
 
