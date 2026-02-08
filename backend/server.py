@@ -59,6 +59,7 @@ from invitations import create_invite_routes
 from legal_vault import create_legal_vault_routes
 from gdpr import create_gdpr_routes
 from dsp_ops import create_dsp_ops_routes
+from pms_core import create_pms_routes
 
 # Initialize SaaS routes with db
 auth_router = create_enhanced_auth_routes(db)
