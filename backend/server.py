@@ -1,8 +1,10 @@
-from fastapi import FastAPI, APIRouter, HTTPException, Query, Depends
+from fastapi import FastAPI, APIRouter, HTTPException, Query, Depends, Request
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
+from slowapi import _rate_limit_exceeded_handler
+from slowapi.errors import RateLimitExceeded
 import os
 import logging
 from pathlib import Path
@@ -31,6 +33,20 @@ logger = logging.getLogger(__name__)
 
 # Security
 security = HTTPBearer(auto_error=False)
+
+# ============== SECURITY MODULE (Phase A) ==============
+from security import (
+    create_security_routes, limiter, RATE_LIMITS,
+    AuditLogger, AuditAction, RBACChecker, Permission, Scope,
+    SecureFileHandler
+)
+
+# Initialize security components
+security_router, audit_logger, rbac_checker, file_handler = create_security_routes(db)
+
+# Add rate limiter to app
+app.state.limiter = limiter
+app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
 # ============== SAAS MODULES (Additive) ==============
 from auth_enhanced import create_enhanced_auth_routes, get_tenant_filter, decode_token
