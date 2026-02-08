@@ -479,7 +479,8 @@ export const RegisterPage = () => {
 
     try {
       await register(email, password, name);
-      navigate('/', { replace: true });
+      // Redirect to onboarding wizard for new users
+      navigate('/onboarding', { replace: true });
     } catch (err) {
       setError(err.response?.data?.detail || 'Registration failed. Please try again.');
     } finally {
