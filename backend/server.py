@@ -175,17 +175,20 @@ async def root():
 # ============== DASHBOARD ==============
 
 @api_router.get("/dashboard/stats", response_model=DashboardStats)
-async def get_dashboard_stats():
-    total_artists = await db.artists.count_documents({})
-    total_projects = await db.projects.count_documents({})
-    total_partners = await db.partners.count_documents({})
-    total_documents = await db.documents.count_documents({})
-    active_artists = await db.artists.count_documents({"status": "active"})
-    projects_in_progress = await db.projects.count_documents({"status": {"$in": ["planning", "production", "postprod"]}})
+async def get_dashboard_stats(user: dict = Depends(get_current_user_required)):
+    tenant_filter = get_tenant_filter(user)
+    total_artists = await db.artists.count_documents(tenant_filter)
+    total_projects = await db.projects.count_documents(tenant_filter)
+    total_partners = await db.partners.count_documents(tenant_filter)
+    total_documents = await db.documents.count_documents(tenant_filter)
+    active_filter = {**tenant_filter, "status": "active"}
+    active_artists = await db.artists.count_documents(active_filter)
+    progress_filter = {**tenant_filter, "status": {"$in": ["planning", "production", "postprod"]}}
+    projects_in_progress = await db.projects.count_documents(progress_filter)
     
     # Get recent activity (last 5 items from each collection)
-    recent_artists = await db.artists.find({}, {"_id": 0}).sort("created_at", -1).limit(3).to_list(3)
-    recent_projects = await db.projects.find({}, {"_id": 0}).sort("created_at", -1).limit(3).to_list(3)
+    recent_artists = await db.artists.find(tenant_filter, {"_id": 0}).sort("created_at", -1).limit(3).to_list(3)
+    recent_projects = await db.projects.find(tenant_filter, {"_id": 0}).sort("created_at", -1).limit(3).to_list(3)
     
     recent_activity = []
     for a in recent_artists:
