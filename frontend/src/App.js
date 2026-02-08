@@ -1273,6 +1273,7 @@ const AppRoutes = () => {
               <Route path="/" element={<ArtistDashboard />} />
               <Route path="/projects/:id" element={<DetailPage title="Project" icon={FolderKanban} fetchFn={(id) => api.getProject(id)} fields={projectFields} entityName="projects" basePath="/projects" />} />
               <Route path="/legal-vault" element={<LegalVaultPage />} />
+              <Route path="/pms" element={<PMSDashboardPage />} />
               <Route path="/settings" element={<SettingsPageEnhanced />} />
               <Route path="*" element={<ArtistDashboard />} />
             </Routes>
