@@ -65,17 +65,56 @@ Build LabelOS as a professional SaaS music label management platform with worksp
 - `/app/backend/security.py` - Security module (500+ lines)
 - `/app/backend/tests/test_security.py` - 16 passing tests
 
+### ✅ Phase B - Legal Vault (Complete)
+
+#### B1) Documents Schema
+- `documents` collection with workspace-scoped access
+- Fields: id, workspace_id, owner_type, owner_id, category, filename, storage_key, checksum, mime, size, created_by, created_at, retention_policy, access_level
+- Indexes: (workspace_id, created_at), (workspace_id, owner_type, owner_id), (workspace_id, category), (workspace_id, access_level)
+
+#### B2) Backend API (legal_vault.py)
+- GET /api/legal-vault/documents - list with filters (category, owner_type, owner_id, search)
+- POST /api/legal-vault/documents - upload with multipart form data
+- GET /api/legal-vault/documents/{id} - get document metadata
+- GET /api/legal-vault/documents/{id}/download - download with signed URL
+- PATCH /api/legal-vault/documents/{id} - update metadata
+- DELETE /api/legal-vault/documents/{id} - soft delete (admin only)
+- GET /api/legal-vault/stats - document statistics
+
+#### B3) Access Rules
+- Admin: full access to all docs in workspace
+- Manager: read/write all except access_level=admin_only
+- Viewer: read-only for permitted docs, no upload
+- Artist: can only see/upload docs linked to themselves with access_level=artist_self
+
+#### B4) GDPR Placeholders (gdpr.py)
+- POST /api/gdpr/export-account - request data export (creates audit log)
+- POST /api/gdpr/delete-account - request account deletion (creates audit log)
+- Both are stubs that create audit entries but don't perform destructive actions
+
+#### B5) Frontend UI (LegalVault.js)
+- Full-featured Legal Vault page accessible from sidebar
+- Stats cards showing document count and total size
+- Search and category filter
+- Documents table with access level badges
+- Upload modal with all required fields (file, category, owner_type, access_level, retention_policy)
+- Role-based UI restrictions (hide upload for viewers, restrict fields for artists)
+
+#### B6) Tests
+- `/app/backend/tests/test_legal_vault.py` - 22 passing tests
+- Covers: tenant isolation, RBAC access rules, modify/delete permissions, query filters by role
+
+#### Key Files
+- `/app/backend/legal_vault.py` - Legal Vault API
+- `/app/backend/gdpr.py` - GDPR placeholder endpoints
+- `/app/frontend/src/components/LegalVault.js` - Legal Vault UI component
+- `/app/frontend/src/components/LegalVault.css` - Legal Vault styles
+
 ### Earlier Phases (Complete)
 - ✅ Phase 1: Workspace Model & Onboarding
 - ✅ Phase 2: Artist Invitation System
 
 ## Remaining Work
-
-### 🔴 Phase B - Legal Vault (Next)
-- [ ] Documents table with encrypted-at-rest ready fields
-- [ ] Access levels: admin_only, management, artist_self, team, custom
-- [ ] Legal Vault UI page
-- [ ] GDPR placeholders (export/delete account)
 
 ### 🟠 Phase C - DSP Advanced
 - [ ] Releases + Tracks + Metadata tables
