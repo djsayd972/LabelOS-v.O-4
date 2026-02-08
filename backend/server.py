@@ -56,6 +56,8 @@ from settings_api import create_settings_routes
 from tenant import TenantService, check_tenant_limit
 from workspace import create_workspace_routes
 from invitations import create_invite_routes
+from legal_vault import create_legal_vault_routes
+from gdpr import create_gdpr_routes
 
 # Initialize SaaS routes with db
 auth_router = create_enhanced_auth_routes(db)
@@ -65,6 +67,10 @@ admin_router = create_admin_routes(db)
 settings_router = create_settings_routes(db)
 workspace_router = create_workspace_routes(db)
 invite_router = create_invite_routes(db)
+
+# Initialize Phase B routes (Legal Vault + GDPR)
+legal_vault_router = create_legal_vault_routes(db, audit_logger, rbac_checker, file_handler)
+gdpr_router = create_gdpr_routes(db, audit_logger)
 
 # ============== AUTH HELPER ==============
 async def get_current_user_optional(credentials: HTTPAuthorizationCredentials = Depends(security)):
