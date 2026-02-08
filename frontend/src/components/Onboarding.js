@@ -351,7 +351,7 @@ export const OnboardingWizard = () => {
           </div>
 
           {/* Skip option (available from step 4) */}
-          {currentStep >= 3 && currentStep < 5 && (
+          {currentStep >= 4 && currentStep < 5 && (
             <button 
               className="skip-btn"
               onClick={handleSkip}
