@@ -116,7 +116,7 @@ Build LabelOS as a professional SaaS music label management platform with worksp
 
 ## Remaining Work
 
-### 🟠 Phase C - DSP Advanced
+### 🔴 Phase C - DSP Advanced (Next)
 - [ ] Releases + Tracks + Metadata tables
 - [ ] QC scoring and validation
 - [ ] Export package (JSON + DDEX XML stub)
