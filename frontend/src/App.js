@@ -1109,6 +1109,9 @@ const AppRoutes = () => {
   // Public routes that don't require auth
   const publicPaths = ['/login', '/register', '/forgot-password', '/reset-password', '/terms', '/privacy', '/cookies'];
   const isPublicPath = publicPaths.some(p => location.pathname.startsWith(p));
+  
+  // Onboarding is a special authenticated route without sidebar
+  const isOnboardingPath = location.pathname === '/onboarding';
 
   if (loading) {
     return (
@@ -1147,6 +1150,15 @@ const AppRoutes = () => {
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/cookies" element={<CookiesPage />} />
         <Route path="*" element={<LoginPage />} />
+      </Routes>
+    );
+  }
+  
+  // Onboarding wizard (no sidebar/header)
+  if (isOnboardingPath) {
+    return (
+      <Routes>
+        <Route path="/onboarding" element={<OnboardingWizard />} />
       </Routes>
     );
   }
