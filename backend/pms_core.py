@@ -1132,4 +1132,19 @@ def create_pms_routes(db, audit_logger, rbac_checker):
             }
         }
     
+    # ============== WORKSPACE MEMBERS (for task assignment) ==============
+    
+    @pms_router.get("/members")
+    async def get_workspace_members(
+        request: Request,
+        user: dict = Depends(get_current_user)
+    ):
+        """Get list of workspace members for task assignment"""
+        members = await db.users.find(
+            {"tenant_id": user["tenant_id"]},
+            {"_id": 0, "id": 1, "name": 1, "email": 1, "role": 1}
+        ).to_list(100)
+        
+        return {"members": members, "count": len(members)}
+    
     return pms_router
