@@ -1,19 +1,22 @@
 import { useState, useEffect, useCallback } from "react";
 import "@/App.css";
 import "@/components/SaaS.css";
+import "@/components/SaaSEnhanced.css";
 import { BrowserRouter, Routes, Route, NavLink, useLocation, useNavigate, useParams, Link } from "react-router-dom";
 import axios from "axios";
 import { 
   Music, Users, FolderKanban, Handshake, FileText, 
   LayoutDashboard, Plus, RefreshCw, ChevronRight, ChevronDown,
   Activity, Clock, Database, Search, Bell, Settings,
-  Home, TrendingUp, Eye, Edit, Trash2, X, ArrowLeft, LogOut, CreditCard
+  Home, TrendingUp, Eye, Edit, Trash2, X, ArrowLeft, LogOut, CreditCard, Shield
 } from "lucide-react";
 
 // SaaS Components (Additive)
 import { AuthProvider, useAuth, ProtectedRoute, LoginPage, RegisterPage } from "@/components/Auth";
 import { BillingPage, BillingSuccessPage, PaywallOverlay, useSubscription } from "@/components/Billing";
 import { TermsPage, PrivacyPage, CookiesPage, CookieBanner } from "@/components/Legal";
+import { SettingsPageEnhanced } from "@/components/SettingsEnhanced";
+import { AdminDashboard, AdminTenantsList, AdminUsersList } from "@/components/AdminPanel";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
