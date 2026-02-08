@@ -1106,15 +1106,18 @@ const AppWithAuth = () => {
 
 // ============== MAIN ROUTES COMPONENT ==============
 const AppRoutes = () => {
-  const { isAuthenticated, loading } = useAuth();
+  const { isAuthenticated, loading, user } = useAuth();
   const location = useLocation();
   
   // Public routes that don't require auth
-  const publicPaths = ['/login', '/register', '/forgot-password', '/reset-password', '/terms', '/privacy', '/cookies'];
+  const publicPaths = ['/login', '/register', '/forgot-password', '/reset-password', '/terms', '/privacy', '/cookies', '/invite/accept'];
   const isPublicPath = publicPaths.some(p => location.pathname.startsWith(p));
   
   // Onboarding is a special authenticated route without sidebar
   const isOnboardingPath = location.pathname === '/onboarding';
+  
+  // Check if user is an artist
+  const isArtist = user?.role === 'artist' || user?.user_type === 'artist';
 
   if (loading) {
     return (
@@ -1125,7 +1128,7 @@ const AppRoutes = () => {
     );
   }
 
-  // Show login/register for public routes
+  // Show public routes (including invite accept)
   if (isPublicPath) {
     return (
       <Routes>
@@ -1133,6 +1136,7 @@ const AppRoutes = () => {
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
+        <Route path="/invite/accept" element={<InviteAcceptPage />} />
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/cookies" element={<CookiesPage />} />
@@ -1149,6 +1153,7 @@ const AppRoutes = () => {
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
+        <Route path="/invite/accept" element={<InviteAcceptPage />} />
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/cookies" element={<CookiesPage />} />
