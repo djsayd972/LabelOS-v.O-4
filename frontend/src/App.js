@@ -24,6 +24,7 @@ import { OnboardingWizard } from "@/components/Onboarding";
 import { ArtistDashboard } from "@/components/ArtistDashboard";
 import { InviteAcceptPage } from "@/components/InviteAccept";
 import { LegalVaultPage } from "@/components/LegalVault";
+import { DSPOpsPage } from "@/components/DSPOps";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
