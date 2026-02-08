@@ -319,6 +319,23 @@ def create_enhanced_auth_routes(db):
         if not verify_password(credentials.password, user["password"]):
             raise HTTPException(status_code=401, detail="Invalid credentials")
         
+        # Handle legacy users without tenant_id - migrate them on login
+        tenant_id = user.get("tenant_id")
+        if not tenant_id:
+            tenant_id = str(uuid.uuid4())
+            await db.users.update_one(
+                {"id": user["id"]},
+                {"$set": {
+                    "tenant_id": tenant_id,
+                    "email_verified": user.get("email_verified", False)
+                }}
+            )
+            user["tenant_id"] = tenant_id
+        
+        # Ensure email_verified field exists
+        if "email_verified" not in user:
+            user["email_verified"] = False
+        
         # Check trial expiration
         if user.get("subscription_status") == "trialing":
             trial_ends = datetime.fromisoformat(user.get("trial_ends_at", datetime.now(timezone.utc).isoformat()))
@@ -344,7 +361,7 @@ def create_enhanced_auth_routes(db):
         session = {
             "session_id": session_id,
             "user_id": user["id"],
-            "tenant_id": user["tenant_id"],
+            "tenant_id": tenant_id,
             "device": client_info["device"],
             "ip_address": client_info["ip_address"],
             "user_agent": client_info["user_agent"],
@@ -355,7 +372,7 @@ def create_enhanced_auth_routes(db):
         await db.sessions.insert_one(session)
         
         # Create tokens
-        access_token = create_access_token(user["id"], user["email"], user["role"], user["tenant_id"], session_id)
+        access_token = create_access_token(user["id"], user["email"], user["role"], tenant_id, session_id)
         refresh_token = create_refresh_token(user["id"], session_id)
         
         return TokenResponse(
