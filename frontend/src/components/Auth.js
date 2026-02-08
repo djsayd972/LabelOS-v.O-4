@@ -209,7 +209,229 @@ export const LoginPage = () => {
           </form>
 
           <div className="auth-footer">
+            <p><a href="/forgot-password" onClick={(e) => { e.preventDefault(); navigate('/forgot-password'); }} className="auth-forgot-link" data-testid="forgot-password-link">Forgot your password?</a></p>
             <p>Don't have an account? <a href="/register" onClick={(e) => { e.preventDefault(); navigate('/register'); }}>Create one</a></p>
+          </div>
+        </div>
+
+        <div className="auth-decoration">
+          <div className="auth-grid"></div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ============== FORGOT PASSWORD PAGE ==============
+export const ForgotPasswordPage = () => {
+  const [email, setEmail] = useState('');
+  const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
+  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError('');
+    setSuccess('');
+    setLoading(true);
+
+    try {
+      await axios.post(`${API}/api/auth/password-reset`, { email });
+      setSuccess('If an account with that email exists, we have sent a password reset link.');
+    } catch (err) {
+      setError(err.response?.data?.detail || 'Failed to send reset link. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="auth-page" data-testid="forgot-password-page">
+      <div className="auth-container">
+        <div className="auth-card">
+          <div className="auth-header">
+            <img src="/labelos-logo.png" alt="LabelOS" className="auth-logo" />
+            <h1>Reset Password</h1>
+            <p>Enter your email to receive a reset link</p>
+          </div>
+
+          {error && (
+            <div className="auth-error" data-testid="forgot-error">
+              <AlertCircle size={16} />
+              <span>{error}</span>
+            </div>
+          )}
+
+          {success && (
+            <div className="auth-success" data-testid="forgot-success">
+              <AlertCircle size={16} />
+              <span>{success}</span>
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="auth-form">
+            <div className="auth-input-group">
+              <label>Email</label>
+              <div className="auth-input-wrapper">
+                <Mail size={18} className="auth-input-icon" />
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  required
+                  data-testid="forgot-email"
+                />
+              </div>
+            </div>
+
+            <button 
+              type="submit" 
+              className="auth-submit-btn" 
+              disabled={loading}
+              data-testid="forgot-submit"
+            >
+              {loading ? 'Sending...' : 'Send Reset Link'}
+              <ArrowRight size={18} />
+            </button>
+          </form>
+
+          <div className="auth-footer">
+            <p><a href="/login" onClick={(e) => { e.preventDefault(); navigate('/login'); }}>Back to Sign In</a></p>
+          </div>
+        </div>
+
+        <div className="auth-decoration">
+          <div className="auth-grid"></div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ============== RESET PASSWORD PAGE ==============
+export const ResetPasswordPage = () => {
+  const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
+  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
+  
+  // Get token from URL query params
+  const urlParams = new URLSearchParams(window.location.search);
+  const token = urlParams.get('token');
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError('');
+    setSuccess('');
+
+    if (password !== confirmPassword) {
+      setError('Passwords do not match');
+      return;
+    }
+
+    if (password.length < 8) {
+      setError('Password must be at least 8 characters');
+      return;
+    }
+
+    if (!token) {
+      setError('Invalid reset link. Please request a new one.');
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      await axios.post(`${API}/api/auth/password-reset/confirm`, { token, new_password: password });
+      setSuccess('Password reset successful! Redirecting to login...');
+      setTimeout(() => navigate('/login'), 2000);
+    } catch (err) {
+      setError(err.response?.data?.detail || 'Failed to reset password. The link may have expired.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="auth-page" data-testid="reset-password-page">
+      <div className="auth-container">
+        <div className="auth-card">
+          <div className="auth-header">
+            <img src="/labelos-logo.png" alt="LabelOS" className="auth-logo" />
+            <h1>Set New Password</h1>
+            <p>Enter your new password below</p>
+          </div>
+
+          {error && (
+            <div className="auth-error" data-testid="reset-error">
+              <AlertCircle size={16} />
+              <span>{error}</span>
+            </div>
+          )}
+
+          {success && (
+            <div className="auth-success" data-testid="reset-success">
+              <AlertCircle size={16} />
+              <span>{success}</span>
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="auth-form">
+            <div className="auth-input-group">
+              <label>New Password</label>
+              <div className="auth-input-wrapper">
+                <Lock size={18} className="auth-input-icon" />
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                  required
+                  data-testid="reset-password"
+                />
+                <button
+                  type="button"
+                  className="auth-toggle-password"
+                  onClick={() => setShowPassword(!showPassword)}
+                >
+                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
+              </div>
+            </div>
+
+            <div className="auth-input-group">
+              <label>Confirm Password</label>
+              <div className="auth-input-wrapper">
+                <Lock size={18} className="auth-input-icon" />
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  placeholder="••••••••"
+                  required
+                  data-testid="reset-confirm-password"
+                />
+              </div>
+            </div>
+
+            <button 
+              type="submit" 
+              className="auth-submit-btn" 
+              disabled={loading}
+              data-testid="reset-submit"
+            >
+              {loading ? 'Resetting...' : 'Reset Password'}
+              <ArrowRight size={18} />
+            </button>
+          </form>
+
+          <div className="auth-footer">
+            <p><a href="/login" onClick={(e) => { e.preventDefault(); navigate('/login'); }}>Back to Sign In</a></p>
           </div>
         </div>
 
