@@ -449,6 +449,10 @@ app.include_router(invite_router)
 # Include Security router (Phase A)
 app.include_router(security_router)
 
+# Include Phase B routers (Legal Vault + GDPR)
+app.include_router(legal_vault_router)
+app.include_router(gdpr_router)
+
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
