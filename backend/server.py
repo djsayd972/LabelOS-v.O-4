@@ -1,4 +1,5 @@
-from fastapi import FastAPI, APIRouter, HTTPException, Query
+from fastapi import FastAPI, APIRouter, HTTPException, Query, Depends
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -28,8 +29,11 @@ api_router = APIRouter(prefix="/api")
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
 
+# Security
+security = HTTPBearer(auto_error=False)
+
 # ============== SAAS MODULES (Additive) ==============
-from auth_enhanced import create_enhanced_auth_routes, get_tenant_filter
+from auth_enhanced import create_enhanced_auth_routes, get_tenant_filter, decode_token
 from billing import create_billing_routes, create_webhook_routes
 from admin_panel import create_admin_routes
 from settings_api import create_settings_routes
