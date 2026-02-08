@@ -1,0 +1,393 @@
+/* Onboarding Wizard Styles for LabelOS */
+
+/* ============== LOADING STATE ============== */
+.onboarding-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: #0a0f14;
+  gap: 16px;
+  color: #8b9cb3;
+}
+
+/* ============== MAIN WIZARD CONTAINER ============== */
+.onboarding-wizard {
+  min-height: 100vh;
+  background: #0a0f14;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background decoration */
+.onboarding-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.onboarding-grid {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(0, 224, 198, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 224, 198, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  opacity: 0.5;
+}
+
+/* ============== PROGRESS BAR ============== */
+.onboarding-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 48px;
+  z-index: 1;
+}
+
+.progress-step {
+  display: flex;
+  align-items: center;
+}
+
+.progress-dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #1a2332;
+  border: 2px solid #2a3a4a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #8b9cb3;
+  transition: all 0.3s ease;
+}
+
+.progress-step.active .progress-dot {
+  background: linear-gradient(135deg, #00E0C6, #00BFFF);
+  border-color: #00E0C6;
+  color: #0a0f14;
+  box-shadow: 0 0 20px rgba(0, 224, 198, 0.3);
+}
+
+.progress-step.completed .progress-dot {
+  background: #00E0C6;
+  border-color: #00E0C6;
+  color: #0a0f14;
+}
+
+.progress-line {
+  width: 60px;
+  height: 2px;
+  background: #2a3a4a;
+  margin: 0 8px;
+}
+
+.progress-step.completed + .progress-step .progress-line,
+.progress-step.completed .progress-line {
+  background: #00E0C6;
+}
+
+/* ============== CONTENT CARD ============== */
+.onboarding-content {
+  z-index: 1;
+  width: 100%;
+  max-width: 520px;
+}
+
+.onboarding-card {
+  background: linear-gradient(180deg, #0f1820 0%, #0a1218 100%);
+  border: 1px solid #1e2d3d;
+  border-radius: 16px;
+  padding: 48px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.onboarding-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #00E0C6, transparent);
+}
+
+/* Icon */
+.onboarding-icon {
+  width: 96px;
+  height: 96px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(0, 224, 198, 0.1), rgba(0, 191, 255, 0.1));
+  border: 1px solid rgba(0, 224, 198, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  color: #00E0C6;
+}
+
+/* Typography */
+.onboarding-card h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 8px;
+}
+
+.onboarding-card .subtitle {
+  font-size: 16px;
+  color: #00E0C6;
+  margin: 0 0 16px;
+  font-weight: 500;
+}
+
+.onboarding-card .description {
+  font-size: 15px;
+  color: #8b9cb3;
+  margin: 0 0 32px;
+  line-height: 1.6;
+}
+
+/* ============== ERROR STATE ============== */
+.onboarding-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: rgba(255, 82, 82, 0.1);
+  border: 1px solid rgba(255, 82, 82, 0.3);
+  border-radius: 8px;
+  color: #FF5252;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+/* ============== ACTIONS ============== */
+.onboarding-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.nav-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+}
+
+/* Buttons */
+.onboarding-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.onboarding-btn.primary {
+  background: linear-gradient(135deg, #00E0C6, #00BFFF);
+  color: #0a0f14;
+}
+
+.onboarding-btn.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 224, 198, 0.3);
+}
+
+.onboarding-btn.primary.large {
+  padding: 18px 36px;
+  font-size: 16px;
+}
+
+.onboarding-btn.secondary {
+  background: #1a2332;
+  border: 1px solid #2a3a4a;
+  color: #ffffff;
+}
+
+.onboarding-btn.secondary:hover {
+  background: #243040;
+  border-color: #00E0C6;
+}
+
+.onboarding-btn.ghost {
+  background: transparent;
+  color: #8b9cb3;
+  padding: 12px 16px;
+}
+
+.onboarding-btn.ghost:hover {
+  color: #ffffff;
+}
+
+.onboarding-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Workspace info */
+.workspace-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 24px;
+  background: rgba(0, 224, 198, 0.05);
+  border: 1px solid rgba(0, 224, 198, 0.2);
+  border-radius: 12px;
+  color: #ffffff;
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.workspace-info svg {
+  color: #00E0C6;
+}
+
+/* Step complete notice */
+.step-complete-notice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 24px;
+  background: rgba(0, 200, 150, 0.1);
+  border: 1px solid rgba(0, 200, 150, 0.3);
+  border-radius: 12px;
+  color: #00C896;
+  font-size: 15px;
+}
+
+/* Team info */
+.team-info {
+  color: #8b9cb3;
+  font-size: 14px;
+  padding: 16px;
+  background: rgba(139, 156, 179, 0.1);
+  border-radius: 8px;
+}
+
+/* Completion summary */
+.completion-summary {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding: 24px;
+  background: rgba(0, 224, 198, 0.05);
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+
+.summary-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffffff;
+  font-size: 15px;
+}
+
+.summary-item svg {
+  color: #00E0C6;
+}
+
+/* Skip button */
+.skip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 24px;
+  padding: 8px 16px;
+  background: transparent;
+  border: none;
+  color: #6b7c8d;
+  font-size: 13px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.skip-btn:hover {
+  color: #8b9cb3;
+}
+
+/* Step indicator */
+.step-indicator {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 13px;
+  color: #6b7c8d;
+}
+
+/* Spin animation */
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ============== RESPONSIVE ============== */
+@media (max-width: 600px) {
+  .onboarding-wizard {
+    padding: 20px;
+  }
+
+  .onboarding-card {
+    padding: 32px 24px;
+  }
+
+  .onboarding-card h1 {
+    font-size: 24px;
+  }
+
+  .progress-dot {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+
+  .progress-line {
+    width: 30px;
+  }
+
+  .completion-summary {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+
+  .nav-buttons {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
