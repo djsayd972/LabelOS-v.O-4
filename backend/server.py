@@ -29,15 +29,18 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(level
 logger = logging.getLogger(__name__)
 
 # ============== SAAS MODULES (Additive) ==============
-from auth import create_auth_routes
+from auth_enhanced import create_enhanced_auth_routes, get_tenant_filter
 from billing import create_billing_routes, create_webhook_routes
-from roles import create_user_management_routes
+from admin_panel import create_admin_routes
+from settings_api import create_settings_routes
+from tenant import TenantService, check_tenant_limit
 
 # Initialize SaaS routes with db
-auth_router = create_auth_routes(db)
+auth_router = create_enhanced_auth_routes(db)
 billing_router = create_billing_routes(db)
 webhook_router = create_webhook_routes(db)
-users_router = create_user_management_routes(db)
+admin_router = create_admin_routes(db)
+settings_router = create_settings_routes(db)
 
 # ============== MODELS ==============
 
