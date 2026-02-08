@@ -38,6 +38,7 @@ from billing import create_billing_routes, create_webhook_routes
 from admin_panel import create_admin_routes
 from settings_api import create_settings_routes
 from tenant import TenantService, check_tenant_limit
+from workspace import create_workspace_routes
 
 # Initialize SaaS routes with db
 auth_router = create_enhanced_auth_routes(db)
@@ -45,6 +46,7 @@ billing_router = create_billing_routes(db)
 webhook_router = create_webhook_routes(db)
 admin_router = create_admin_routes(db)
 settings_router = create_settings_routes(db)
+workspace_router = create_workspace_routes(db)
 
 # ============== AUTH HELPER ==============
 async def get_current_user_optional(credentials: HTTPAuthorizationCredentials = Depends(security)):
