@@ -171,6 +171,42 @@ const Sidebar = () => {
   );
 };
 
+// ============== ARTIST SIDEBAR (Simplified) ==============
+const ArtistSidebar = () => {
+  const navItems = [
+    { path: "/", icon: Home, label: "Dashboard", end: true },
+    { path: "/projects", icon: FolderKanban, label: "My Projects" },
+  ];
+
+  return (
+    <aside className="sidebar artist-sidebar" data-testid="artist-sidebar">
+      <div className="sidebar-header">
+        <Link to="/" className="logo-container" data-testid="logo-link">
+          <img src="/labelos-logo.png" alt="LabelOS" className="logo-image" />
+          <span className="logo-text">LABEL OS</span>
+        </Link>
+      </div>
+      <nav className="sidebar-nav">
+        {navItems.map((item) => (
+          <NavLink
+            key={item.path}
+            to={item.path}
+            end={item.end}
+            className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}
+            data-testid={`nav-${item.label.toLowerCase().replace(' ', '-')}`}
+          >
+            <item.icon size={18} />
+            <span>{item.label}</span>
+          </NavLink>
+        ))}
+      </nav>
+      <div className="sidebar-decoration">
+        <div className="cube-decoration"></div>
+      </div>
+    </aside>
+  );
+};
+
 // ============== CLICKABLE CYBER STAT CARD ==============
 const CyberStatCard = ({ icon: Icon, label, value, variant = "default", to }) => {
   const navigate = useNavigate();
