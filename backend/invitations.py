@@ -152,7 +152,7 @@ def create_invite_routes(db):
         await db.invitations.insert_one(invitation)
         
         # Generate invite link (frontend URL)
-        frontend_url = "https://labelapp-1.preview.emergentagent.com"
+        frontend_url = "https://modular-media.preview.emergentagent.com"
         invite_link = f"{frontend_url}/invite/accept?token={invite_token}"
         
         # Send mock email
@@ -233,7 +233,7 @@ def create_invite_routes(db):
             }}
         )
         
-        frontend_url = "https://labelapp-1.preview.emergentagent.com"
+        frontend_url = "https://modular-media.preview.emergentagent.com"
         invite_link = f"{frontend_url}/invite/accept?token={new_token}"
         
         email_service.send_artist_invite(
