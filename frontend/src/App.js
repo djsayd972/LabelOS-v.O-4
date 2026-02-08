@@ -1443,6 +1443,9 @@ const AppRoutes = () => {
             {/* DSP Ops Routes */}
             <Route path="/dsp-ops" element={<DSPOpsPage />} />
             
+            {/* PMS Dashboard Routes */}
+            <Route path="/pms" element={<PMSDashboardPage />} />
+            
             {/* Utility Routes */}
             <Route path="/search" element={<SearchPage />} />
             <Route path="/settings" element={<SettingsPageEnhanced />} />
