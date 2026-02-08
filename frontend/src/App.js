@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 
 // SaaS Components (Additive)
-import { AuthProvider, useAuth, ProtectedRoute, LoginPage, RegisterPage } from "@/components/Auth";
+import { AuthProvider, useAuth, ProtectedRoute, LoginPage, RegisterPage, ForgotPasswordPage, ResetPasswordPage } from "@/components/Auth";
 import { BillingPage, BillingSuccessPage, PaywallOverlay, useSubscription } from "@/components/Billing";
 import { TermsPage, PrivacyPage, CookiesPage, CookieBanner } from "@/components/Legal";
 import { SettingsPageEnhanced } from "@/components/SettingsEnhanced";
@@ -1123,6 +1123,8 @@ const AppRoutes = () => {
       <Routes>
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
+        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+        <Route path="/reset-password" element={<ResetPasswordPage />} />
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/cookies" element={<CookiesPage />} />
@@ -1137,6 +1139,8 @@ const AppRoutes = () => {
       <Routes>
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
+        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+        <Route path="/reset-password" element={<ResetPasswordPage />} />
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/cookies" element={<CookiesPage />} />
