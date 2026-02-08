@@ -201,7 +201,8 @@ def require_roles(*roles):
             raise HTTPException(status_code=401, detail="Not authenticated")
         payload = decode_token(credentials.credentials)
         user_role = payload.get("role", "viewer")
-        if user_role not in roles and "super_admin" not in roles:
+        # Check if user's role is in the allowed roles
+        if user_role not in roles:
             raise HTTPException(status_code=403, detail=f"Required role: {', '.join(roles)}")
         return payload
     return checker
