@@ -105,8 +105,8 @@ docker-compose up -d
 ```
 
 ## Access URLs
-- **Dashboard**: https://github-runner-39.preview.emergentagent.com
-- **API**: https://github-runner-39.preview.emergentagent.com/api
+- **Dashboard**: https://labelapp-1.preview.emergentagent.com
+- **API**: https://labelapp-1.preview.emergentagent.com/api
 
 ## Git Branch
 All changes are on branch: `feature/saas-layers`
