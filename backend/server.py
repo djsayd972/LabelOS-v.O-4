@@ -331,6 +331,12 @@ async def test_db_connection():
 # Include the router
 app.include_router(api_router)
 
+# Include SaaS routers (Additive)
+app.include_router(auth_router)
+app.include_router(billing_router)
+app.include_router(webhook_router)
+app.include_router(users_router)
+
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
