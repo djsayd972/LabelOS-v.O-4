@@ -1,93 +1,110 @@
 # LabelOS PRD — Product Requirements Document
 
 ## Original Problem Statement
-Build LabelOS as a professional SaaS music label management platform with workspace-based multi-tenancy, artist collaboration, and billing enforcement.
+Build LabelOS as a professional SaaS music label management platform with workspace-based multi-tenancy, artist collaboration, modular architecture, and enterprise-grade security.
 
 ## Architecture Overview
 
-### Workspace Model
-- Each paying customer creates a workspace (tenant)
-- Workspace owns: artists, projects, documents
-- Users belong to exactly 1 workspace
-- Workspace owner = billing owner
-- Artists are invite-only
-- Artists cannot see billing or admin settings
+### Core Principles
+- Multi-tenant strict isolation: each label = Workspace (tenant)
+- Security by roles and scopes (Admin/Manager/Viewer/Artist) + auditability
+- Onboarding stays structured (wizard + sample data) - never empty dashboard
+- SaaS is proprietary and modular: plug-in style modules, not monolith
 
-### User Types
-| Type | Role | Permissions |
-|------|------|-------------|
-| Owner | admin/super_admin | Full access, billing, invite team |
-| Team Member | manager/viewer | Based on role, no billing |
-| Artist | artist | View projects, upload assets, validate tasks |
+### User Roles & Permissions (RBAC Matrix)
+| Role | Level | Key Permissions |
+|------|-------|-----------------|
+| super_admin | 1000 | All permissions including billing |
+| admin | 100 | Full workspace access, user management, audit logs |
+| manager | 50 | Read/write/delete, invite users, no audit logs |
+| viewer | 10 | Read-only, download files |
+| artist | 5 | View assigned projects, upload assets, validate tasks |
 
-### Plan Limits
-| Plan | Artists | Projects | Team Members | Features |
-|------|---------|----------|--------------|----------|
-| Free | 1 | 2 | 1 | Demo mode, watermark, read-only exports |
-| Starter ($29) | 5 | 10 | 3 | Basic collaboration |
-| Pro ($79) | 25 | Unlimited | 10 | Team invites, priority support |
-| Enterprise ($199) | Unlimited | Unlimited | Unlimited | Advanced permissions, audit logs, SLA |
+## Implementation Status
 
-## What's Been Implemented
+### ✅ Phase A - Security Foundation (Complete)
 
-### Phase 2 - Artist Invitation System ✅ (Dec 9, 2026)
+#### A1) Rate Limiting
+- slowapi middleware integrated
+- Endpoint-specific limits:
+  - Auth: 5/minute
+  - Invite: 10/minute
+  - Upload: 20/minute
+  - Download: 60/minute
+  - API: 100/minute
 
-#### Invite Flow
-- `/api/invite/artist` - Create invitation with token
-- `/api/invite/validate/{token}` - Validate token (public)
-- `/api/invite/accept` - Accept invite, create artist account
-- `/api/invite/pending` - List pending invites
-- `/api/invite/{id}/resend` - Resend invitation with new token
+#### A2) Audit Logging
+- Immutable `audit_logs` collection
+- Fields: workspace_id, user_id, action, resource_type, resource_id, diff_json, ip, user_agent, timestamp
+- AuditAction constants for all operations (LOGIN, LOGOUT, CREATE, UPDATE, DELETE, UPLOAD, DOWNLOAD, etc.)
+- GET /api/security/audit-logs endpoint (admin only)
 
-#### Artist Permissions (ARTIST_PERMISSIONS)
-```
-can_view_projects: true
-can_upload_assets: true
-can_validate_tasks: true
-can_view_own_profile: true
-can_access_billing: false
-can_access_settings: false
-can_invite_others: false
-can_delete_data: false
-can_manage_team: false
-```
+#### A3) Centralized RBAC Matrix
+- `RBACChecker` class with:
+  - `has_permission(role, permission)` - check role has specific permission
+  - `has_role_level(role, min_level)` - check role hierarchy
+  - `get_scope(role, resource_type)` - get access scope
+  - `check_resource_access(user, resource_type, resource, permission)` - full access check
+- Scopes: ALL, OWN, TEAM, ASSIGNED, ADMIN_ONLY
+- GET /api/security/permissions - current user's permissions
+- GET /api/security/permissions/matrix - full matrix (admin only)
+- POST /api/security/permissions/check - validate specific permission
 
-#### Artist Dashboard
-- Simplified sidebar: Dashboard, My Projects only
-- Project list with status badges
-- Tasks placeholder (coming soon)
-- Upload placeholder (coming soon)
+#### A4) Secure File Handling
+- `SecureFileHandler` class with:
+  - MIME type validation (17 allowed types)
+  - File size limits (up to 1GB for video)
+  - Checksum calculation (SHA256)
+  - Virus scan placeholder (ready for ClamAV integration)
+  - Signed URLs for downloads
+  - Storage at /app/storage/{files,temp,quarantine}
+- GET /api/security/files/allowed-types - list allowed file types
+- POST /api/security/files/validate - validate file before upload
 
 #### Key Files
-- `/app/backend/invitations.py` - Invitation API
-- `/app/frontend/src/components/InviteAccept.js` - Invite accept page
-- `/app/frontend/src/components/ArtistDashboard.js` - Artist dashboard
-- `/app/frontend/src/components/ArtistStyles.css` - Artist styles
+- `/app/backend/security.py` - Security module (500+ lines)
+- `/app/backend/tests/test_security.py` - 16 passing tests
 
-### Phase 1 - Workspace & Onboarding ✅
-- Workspace API with limits and usage tracking
-- 5-step onboarding wizard
-- Demo data seeding
-- Plan limits enforcement (check-limit API)
+### Earlier Phases (Complete)
+- ✅ Phase 1: Workspace Model & Onboarding
+- ✅ Phase 2: Artist Invitation System
 
-### Earlier Implementations
-- JWT auth with forgot password (email MOCKED)
-- Multi-tenant data isolation
-- Role-based access control
-- Enhanced settings page
-- Admin panel (super_admin only)
+## Remaining Work
+
+### 🔴 Phase B - Legal Vault (Next)
+- [ ] Documents table with encrypted-at-rest ready fields
+- [ ] Access levels: admin_only, management, artist_self, team, custom
+- [ ] Legal Vault UI page
+- [ ] GDPR placeholders (export/delete account)
+
+### 🟠 Phase C - DSP Advanced
+- [ ] Releases + Tracks + Metadata tables
+- [ ] QC scoring and validation
+- [ ] Export package (JSON + DDEX XML stub)
+
+### 🟡 Phase D - Royalties Engine
+- [ ] Report ingestion (CSV upload)
+- [ ] Splits calculation
+- [ ] Statement generation
+
+### 🟢 Phase E - Sync Engine
+- [ ] Catalog tagging
+- [ ] Opportunity tracking
+- [ ] Tag-based matching
+
+### 🔵 Phase F - AI Agents
+- [ ] Release Planner Agent
+- [ ] Opt-in with scope controls
+
+### 🟣 Phase G - Strategic Dashboards
+- [ ] CEO/COO/CFO views
+
+### ⚪ Phase H - International Relations
+- [ ] Partner CRM-lite
 
 ## Test Credentials
-
-### Admin Account
-- **Email**: factorymaker.records@gmail.com
-- **Password**: LabelOS2025
-- **Role**: admin
-
-### Artist Account
-- **Email**: artist.test2@example.com
-- **Password**: ArtistPass123
-- **Role**: artist
+- **Admin**: factorymaker.records@gmail.com / LabelOS2025
+- **Artist**: artist.test2@example.com / ArtistPass123
 
 ## Access URLs
 - **App**: https://labelapp-1.preview.emergentagent.com
@@ -96,30 +113,21 @@ can_manage_team: false
 ## Git Branch
 All changes on: `feature/saas-layers`
 
-## Current Status
-✅ Phase 1 Complete - Workspace Model & Onboarding
-✅ Phase 2 Complete - Artist Invitation System
+## Manual QA Checklist - Phase A
 
-## Remaining Work
+1. **Rate Limiting**
+   - [ ] Login multiple times rapidly - should see rate limit after 5 attempts
+   - [ ] Check response includes rate limit headers
 
-### Phase 3 - Billing Enforcement (Next)
-- [ ] Stripe Checkout flow
-- [ ] Plan limit enforcement on create
-- [ ] Read-only mode for expired subscriptions
-- [ ] "Upgrade required" overlay
+2. **Permissions**
+   - [ ] GET /api/security/permissions returns role config
+   - [ ] Admin can access /api/security/permissions/matrix
+   - [ ] Artist cannot access /api/security/permissions/matrix (403)
 
-### Phase 4 - Security & Compliance
-- [ ] Real email verification (Resend/SendGrid)
-- [ ] Rate limiting
-- [ ] Audit logs
-- [ ] GDPR export/delete
+3. **File Types**
+   - [ ] GET /api/security/files/allowed-types returns 17 types
+   - [ ] PDF, audio, video formats included
 
-### Phase 5 - Analytics & AI Hooks
-- [ ] Anonymous usage analytics
-- [ ] AI module architecture (no implementation)
-
-## Mocked/Placeholder APIs
-- Email sending (invites, password reset) - console logging
-- Task management - placeholder UI
-- Asset upload - placeholder UI
-- Stripe billing - test key available, not enforced
+4. **Tests**
+   - [ ] Run: `cd /app/backend && python -m pytest tests/test_security.py -v`
+   - [ ] All 16 tests pass
