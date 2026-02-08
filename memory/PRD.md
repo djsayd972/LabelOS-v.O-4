@@ -226,8 +226,8 @@ Build LabelOS as a professional SaaS music label management platform with worksp
 - **Artist**: artist.test2@example.com / ArtistPass123
 
 ## Access URLs
-- **App**: https://modular-media.preview.emergentagent.com
-- **API**: https://modular-media.preview.emergentagent.com/api
+- **App**: https://artists-hub-2.preview.emergentagent.com
+- **API**: https://artists-hub-2.preview.emergentagent.com/api
 
 ## Git Branch
 All changes on: `feature/saas-layers`
