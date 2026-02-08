@@ -41,12 +41,25 @@ const api = {
 const Header = () => {
   const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState("");
+  const { user, logout, isAuthenticated } = useAuth();
 
   const handleSearch = (e) => {
     e.preventDefault();
     if (searchQuery.trim()) {
       navigate(`/search?q=${encodeURIComponent(searchQuery.trim())}`);
     }
+  };
+
+  const handleLogout = () => {
+    logout();
+    navigate('/login');
+  };
+
+  const getUserInitials = () => {
+    if (user?.name) {
+      return user.name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+    }
+    return 'U';
   };
 
   return (
@@ -67,12 +80,17 @@ const Header = () => {
           <span className="db-dot"></span>
           <span>Database Online</span>
         </div>
-        <button className="header-btn" onClick={() => navigate('/notifications')} data-testid="notifications-btn">
-          <Bell size={18} />
+        <button className="header-btn" onClick={() => navigate('/billing')} data-testid="billing-btn" title="Billing">
+          <CreditCard size={18} />
         </button>
-        <button className="header-btn" onClick={() => navigate('/settings')} data-testid="settings-btn">
+        <button className="header-btn" onClick={() => navigate('/settings')} data-testid="settings-btn" title="Settings">
           <Settings size={18} />
         </button>
+        {isAuthenticated && (
+          <button className="header-btn" onClick={handleLogout} data-testid="logout-btn" title="Logout">
+            <LogOut size={18} />
+          </button>
+        )}
         <div 
           className="user-profile" 
           data-testid="user-profile"
@@ -81,9 +99,9 @@ const Header = () => {
           tabIndex={0}
         >
           <div className="user-avatar">
-            <span>DS</span>
+            <span>{getUserInitials()}</span>
           </div>
-          <span className="user-name">DJ Sayd</span>
+          <span className="user-name">{user?.name || 'User'}</span>
           <ChevronDown size={16} />
         </div>
       </div>
