@@ -440,6 +440,9 @@ app.include_router(settings_router)
 app.include_router(workspace_router)
 app.include_router(invite_router)
 
+# Include Security router (Phase A)
+app.include_router(security_router)
+
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
