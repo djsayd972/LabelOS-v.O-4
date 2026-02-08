@@ -21,6 +21,13 @@ REFRESH_TOKEN_DAYS = 30
 auth_router = APIRouter(prefix="/api/auth", tags=["auth"])
 security = HTTPBearer(auto_error=False)
 
+# Import rate limiter from security module (Phase A)
+try:
+    from security import limiter, RATE_LIMITS
+    RATE_LIMITING_ENABLED = True
+except ImportError:
+    RATE_LIMITING_ENABLED = False
+
 # ============== ENHANCED MODELS ==============
 class UserRegister(BaseModel):
     email: EmailStr
