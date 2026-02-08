@@ -338,7 +338,8 @@ app.include_router(api_router)
 app.include_router(auth_router)
 app.include_router(billing_router)
 app.include_router(webhook_router)
-app.include_router(users_router)
+app.include_router(admin_router)
+app.include_router(settings_router)
 
 app.add_middleware(
     CORSMiddleware,
