@@ -457,6 +457,9 @@ app.include_router(security_router)
 app.include_router(legal_vault_router)
 app.include_router(gdpr_router)
 
+# Include Phase C router (DSP Ops)
+app.include_router(dsp_ops_router)
+
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
