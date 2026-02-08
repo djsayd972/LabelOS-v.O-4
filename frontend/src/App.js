@@ -126,6 +126,7 @@ const Sidebar = () => {
   const { user } = useAuth();
   const isSuperAdmin = user?.role === 'super_admin';
   const canAccessVault = ['admin', 'super_admin', 'manager', 'viewer'].includes(user?.role);
+  const canAccessDSPOps = ['admin', 'super_admin', 'manager', 'viewer'].includes(user?.role);
   
   const navItems = [
     { path: "/", icon: Home, label: "Label Os", end: true },
@@ -156,6 +157,18 @@ const Sidebar = () => {
             <span>{item.label}</span>
           </NavLink>
         ))}
+        
+        {/* DSP Ops - Role-based access */}
+        {canAccessDSPOps && (
+          <NavLink
+            to="/dsp-ops"
+            className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}
+            data-testid="nav-dsp-ops"
+          >
+            <Package size={18} />
+            <span>DSP Ops</span>
+          </NavLink>
+        )}
         
         {/* Legal Vault - Role-based access */}
         {canAccessVault && (
