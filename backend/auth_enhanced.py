@@ -565,6 +565,7 @@ def create_enhanced_auth_routes(db):
         return {"message": "Session revoked"}
     
     @auth_router.post("/password-reset")
+    @apply_rate_limit("auth")
     async def request_password_reset(data: PasswordReset):
         """Request password reset email"""
         user = await db.users.find_one({"email": data.email})
