@@ -266,6 +266,7 @@ def create_enhanced_auth_routes(db):
             "name": user_data.name,
             "password": hash_password(user_data.password),
             "role": "super_admin" if is_super_admin else "admin",
+            "user_type": "owner",  # owner, team_member, or artist
             "tenant_id": tenant_id,
             "email_verified": False,
             "verification_token": verification_token,
@@ -277,7 +278,8 @@ def create_enhanced_auth_routes(db):
             "last_login": None,
             "login_count": 0,
             "data_consent": True,
-            "marketing_consent": False
+            "marketing_consent": False,
+            "needs_onboarding": True
         }
         
         # Update tenant owner
