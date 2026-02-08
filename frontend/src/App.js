@@ -1105,7 +1105,7 @@ const AppRoutes = () => {
   const location = useLocation();
   
   // Public routes that don't require auth
-  const publicPaths = ['/login', '/register', '/terms', '/privacy', '/cookies'];
+  const publicPaths = ['/login', '/register', '/forgot-password', '/reset-password', '/terms', '/privacy', '/cookies'];
   const isPublicPath = publicPaths.some(p => location.pathname.startsWith(p));
 
   if (loading) {
