@@ -1396,6 +1396,9 @@ const AppRoutes = () => {
               />
             } />
             
+            {/* Legal Vault Routes */}
+            <Route path="/legal-vault" element={<LegalVaultPage />} />
+            
             {/* Utility Routes */}
             <Route path="/search" element={<SearchPage />} />
             <Route path="/settings" element={<SettingsPageEnhanced />} />
