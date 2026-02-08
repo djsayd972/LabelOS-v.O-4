@@ -271,8 +271,12 @@ async def delete_artist(artist_id: str, user: dict = Depends(get_current_user_re
 # ============== PROJECTS CRUD ==============
 
 @api_router.get("/projects", response_model=List[Project])
-async def get_projects(status: Optional[str] = None, limit: int = Query(100, le=1000)):
-    query = {}
+async def get_projects(
+    status: Optional[str] = None, 
+    limit: int = Query(100, le=1000),
+    user: dict = Depends(get_current_user_required)
+):
+    query = get_tenant_filter(user)
     if status:
         query["status"] = status
     projects = await db.projects.find(query, {"_id": 0}).limit(limit).to_list(limit)
@@ -284,8 +288,10 @@ async def get_projects(status: Optional[str] = None, limit: int = Query(100, le=
     return projects
 
 @api_router.get("/projects/{project_id}", response_model=Project)
-async def get_project(project_id: str):
-    project = await db.projects.find_one({"id": project_id}, {"_id": 0})
+async def get_project(project_id: str, user: dict = Depends(get_current_user_required)):
+    query = get_tenant_filter(user)
+    query["id"] = project_id
+    project = await db.projects.find_one(query, {"_id": 0})
     if not project:
         raise HTTPException(status_code=404, detail="Project not found")
     if isinstance(project.get('created_at'), str):
@@ -295,27 +301,34 @@ async def get_project(project_id: str):
     return project
 
 @api_router.post("/projects", response_model=Project)
-async def create_project(input: ProjectBase):
+async def create_project(input: ProjectBase, user: dict = Depends(get_current_user_required)):
     project = Project(**input.model_dump())
     doc = project.model_dump()
     doc['created_at'] = doc['created_at'].isoformat()
     doc['updated_at'] = doc['updated_at'].isoformat()
+    doc['tenant_id'] = user.get('tenant_id')
+    doc['created_by'] = user.get('id')
     await db.projects.insert_one(doc)
     return project
 
 @api_router.patch("/projects/{project_id}", response_model=Project)
-async def update_project(project_id: str, input: ProjectBase):
-    existing = await db.projects.find_one({"id": project_id})
+async def update_project(project_id: str, input: ProjectBase, user: dict = Depends(get_current_user_required)):
+    query = get_tenant_filter(user)
+    query["id"] = project_id
+    existing = await db.projects.find_one(query)
     if not existing:
         raise HTTPException(status_code=404, detail="Project not found")
     update_data = input.model_dump(exclude_unset=True)
     update_data['updated_at'] = datetime.now(timezone.utc).isoformat()
-    await db.projects.update_one({"id": project_id}, {"$set": update_data})
-    return await get_project(project_id)
+    update_data['updated_by'] = user.get('id')
+    await db.projects.update_one(query, {"$set": update_data})
+    return await get_project(project_id, user)
 
 @api_router.delete("/projects/{project_id}")
-async def delete_project(project_id: str):
-    result = await db.projects.delete_one({"id": project_id})
+async def delete_project(project_id: str, user: dict = Depends(get_current_user_required)):
+    query = get_tenant_filter(user)
+    query["id"] = project_id
+    result = await db.projects.delete_one(query)
     if result.deleted_count == 0:
         raise HTTPException(status_code=404, detail="Project not found")
     return {"message": "Project deleted", "id": project_id}
