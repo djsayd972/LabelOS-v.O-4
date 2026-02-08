@@ -155,6 +155,18 @@ const Sidebar = () => {
           </NavLink>
         ))}
         
+        {/* Legal Vault - Role-based access */}
+        {canAccessVault && (
+          <NavLink
+            to="/legal-vault"
+            className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}
+            data-testid="nav-legal-vault"
+          >
+            <Vault size={18} />
+            <span>Legal Vault</span>
+          </NavLink>
+        )}
+        
         {/* Admin Panel - Super Admin Only */}
         {isSuperAdmin && (
           <NavLink
