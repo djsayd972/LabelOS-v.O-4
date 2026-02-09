@@ -37,6 +37,7 @@ import { LanguageSwitcherCompact } from "@/components/LanguageSwitcher";
 import { I18nProvider, useI18n } from "@/i18n";
 import { WorkspaceMembersPage } from "@/components/WorkspaceMembers";
 import { ActivateAccountPage } from "@/components/ActivateAccount";
+import { WorkspaceModeProvider, useWorkspaceMode, HideIfInternal } from "@/components/WorkspaceMode";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
