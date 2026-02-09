@@ -8,6 +8,9 @@ from datetime import datetime, timezone, timedelta
 import uuid
 import secrets
 
+# Import real email service
+from email_service import email_service
+
 invite_router = APIRouter(prefix="/api/invite", tags=["invitations"])
 security = HTTPBearer(auto_error=False)
 
