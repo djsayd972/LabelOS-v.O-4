@@ -8,13 +8,14 @@ import "@/components/LegalVault.css";
 import "@/components/DSPOps.css";
 import "@/components/PMSDashboard.css";
 import "@/components/TeamMatrix.css";
+import "@/components/LanguageSwitcher.css";
 import { BrowserRouter, Routes, Route, NavLink, useLocation, useNavigate, useParams, Link } from "react-router-dom";
 import axios from "axios";
 import { 
   Music, Users, FolderKanban, Handshake, FileText, 
   LayoutDashboard, Plus, RefreshCw, ChevronRight, ChevronDown,
   Activity, Clock, Database, Search, Bell, Settings,
-  Home, TrendingUp, Eye, Edit, Trash2, X, ArrowLeft, LogOut, CreditCard, Shield, UserPlus, Vault, Package, ListTodo, Network
+  Home, TrendingUp, Eye, Edit, Trash2, X, ArrowLeft, LogOut, CreditCard, Shield, UserPlus, Vault, Package, ListTodo, Network, Globe
 } from "lucide-react";
 
 // SaaS Components (Additive)
@@ -30,6 +31,8 @@ import { LegalVaultPage } from "@/components/LegalVault";
 import { DSPOpsPage } from "@/components/DSPOps";
 import { PMSDashboardPage } from "@/components/PMSDashboard";
 import { TeamMatrixPage } from "@/components/TeamMatrix";
+import { LanguageSwitcherCompact } from "@/components/LanguageSwitcher";
+import { I18nProvider, useI18n } from "@/i18n";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
