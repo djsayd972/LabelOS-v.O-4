@@ -38,6 +38,10 @@ import { I18nProvider, useI18n } from "@/i18n";
 import { WorkspaceMembersPage } from "@/components/WorkspaceMembers";
 import { ActivateAccountPage } from "@/components/ActivateAccount";
 import { WorkspaceModeProvider, useWorkspaceMode, HideIfInternal } from "@/components/WorkspaceMode";
+import { UnassignedUserScreen } from "@/components/UnassignedUser";
+import { EnterpriseAdminPanel } from "@/components/EnterpriseAdminPanel";
+import "@/components/UnassignedUser.css";
+import "@/components/EnterpriseAdminPanel.css";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
