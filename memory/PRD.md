@@ -9,12 +9,19 @@ Build LabelOS as a professional SaaS music label management platform with worksp
 
 ### Core Principles
 - Multi-tenant strict isolation: each label = Workspace (tenant)
+- **Dual Workspace Modes**: INTERNAL (full OS, no SaaS) vs COMMERCIAL (billing + limits)
 - **Workspace owns subscription** (trial is workspace-level only)
 - **Users belong to workspaces via memberships**
 - **Admin controls all access** - no self-deletion allowed
 - Security by roles and scopes (SYSTEM_ADMIN/LABEL_ADMIN/OPS_MANAGER/etc.) + auditability
 - Onboarding stays structured (wizard + sample data) - never empty dashboard
 - SaaS is proprietary and modular: plug-in style modules, not monolith
+
+### Workspace Modes
+| Mode | Description | Billing | Limits | Trial UI |
+|------|-------------|---------|--------|----------|
+| **INTERNAL** | Full OS for Factory Maker Studio | ❌ Disabled | ❌ Disabled | ❌ Hidden |
+| **COMMERCIAL** | SaaS for external labels | ✅ Enabled | ✅ Enabled | ✅ Shown |
 
 ### User Roles & Permissions (RBAC Matrix V2)
 | Role | Description | Key Permissions |
