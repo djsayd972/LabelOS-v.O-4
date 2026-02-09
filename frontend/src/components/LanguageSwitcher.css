@@ -1,0 +1,231 @@
+/* Language Switcher Styles */
+
+/* Dropdown variant */
+.language-switcher-dropdown {
+  position: relative;
+}
+
+.lang-dropdown-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--card-bg, rgba(255, 255, 255, 0.05));
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  border-radius: 8px;
+  color: var(--text-color, #fff);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 14px;
+}
+
+.lang-dropdown-trigger:hover {
+  background: var(--hover-bg, rgba(255, 255, 255, 0.1));
+  border-color: var(--accent-color, #00E0C6);
+}
+
+.lang-dropdown-trigger .chevron {
+  transition: transform 0.2s ease;
+}
+
+.lang-dropdown-trigger .chevron.open {
+  transform: rotate(180deg);
+}
+
+.lang-dropdown-trigger .lang-flag {
+  font-size: 16px;
+}
+
+.lang-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 200px;
+  background: var(--card-bg-solid, #1a1a2e);
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  overflow: hidden;
+  animation: slideDown 0.2s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lang-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 16px;
+  background: transparent;
+  border: none;
+  color: var(--text-color, #fff);
+  cursor: pointer;
+  transition: background 0.15s ease;
+  text-align: left;
+}
+
+.lang-dropdown-item:hover {
+  background: rgba(0, 224, 198, 0.1);
+}
+
+.lang-dropdown-item.active {
+  background: rgba(0, 224, 198, 0.15);
+}
+
+.lang-dropdown-item .lang-flag {
+  font-size: 20px;
+}
+
+.lang-dropdown-item .lang-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lang-dropdown-item .lang-native {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.lang-dropdown-item .lang-english {
+  font-size: 11px;
+  opacity: 0.6;
+}
+
+.lang-dropdown-item .check-icon {
+  color: var(--accent-color, #00E0C6);
+}
+
+/* Buttons variant */
+.language-switcher-buttons {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+}
+
+.lang-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  color: var(--text-muted, #888);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.lang-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-color, #fff);
+}
+
+.lang-btn.active {
+  background: var(--accent-color, #00E0C6);
+  color: #000;
+}
+
+.lang-btn .lang-flag {
+  font-size: 14px;
+}
+
+/* Compact variant for header */
+.lang-compact {
+  position: relative;
+}
+
+.lang-compact-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+
+.lang-compact-code {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+.lang-compact-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 160px;
+  background: var(--card-bg-solid, #1a1a2e);
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  border-radius: 10px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  z-index: 1000;
+  overflow: hidden;
+  animation: slideDown 0.2s ease;
+}
+
+.lang-compact-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  background: transparent;
+  border: none;
+  color: var(--text-color, #fff);
+  cursor: pointer;
+  transition: background 0.15s ease;
+  text-align: left;
+  font-size: 13px;
+}
+
+.lang-compact-item:hover {
+  background: rgba(0, 224, 198, 0.1);
+}
+
+.lang-compact-item.active {
+  background: rgba(0, 224, 198, 0.15);
+  color: var(--accent-color, #00E0C6);
+}
+
+.lang-compact-item .lang-flag {
+  font-size: 16px;
+}
+
+.lang-compact-item .lang-native {
+  flex: 1;
+}
+
+/* RTL Support */
+[dir="rtl"] .lang-dropdown-menu {
+  right: auto;
+  left: 0;
+}
+
+[dir="rtl"] .lang-compact-menu {
+  right: auto;
+  left: 0;
+}
+
+[dir="rtl"] .lang-dropdown-item,
+[dir="rtl"] .lang-compact-item {
+  text-align: right;
+}
+
+[dir="rtl"] .lang-dropdown-item .check-icon {
+  order: -1;
+}
