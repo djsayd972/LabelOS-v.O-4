@@ -354,7 +354,7 @@ def create_membership_routes(db):
         await db.workspace_memberships.insert_one(membership)
         
         # Generate activation URL
-        frontend_url = "https://labelos-hardening.preview.emergentagent.com"
+        frontend_url = "https://labelos-enterprise.preview.emergentagent.com"
         activation_url = f"{frontend_url}/activate?token={invite_token}"
         
         return {
@@ -672,7 +672,7 @@ def create_membership_routes(db):
             {"$set": update}
         )
         
-        frontend_url = "https://labelos-hardening.preview.emergentagent.com"
+        frontend_url = "https://labelos-enterprise.preview.emergentagent.com"
         activation_url = f"{frontend_url}/activate?token={invite_token}"
         
         return {
@@ -921,7 +921,7 @@ def create_membership_routes(db):
             {"$set": {"revoked": True}}
         )
         
-        frontend_url = "https://labelos-hardening.preview.emergentagent.com"
+        frontend_url = "https://labelos-enterprise.preview.emergentagent.com"
         reset_url = f"{frontend_url}/reset-password?token={reset_token}"
         
         return {

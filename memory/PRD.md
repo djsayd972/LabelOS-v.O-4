@@ -510,8 +510,8 @@ Non-blocked items completed:
 - **Artist**: artist.test2@example.com / ArtistPass123
 
 ## Access URLs
-- **App**: https://labelos-hardening.preview.emergentagent.com
-- **API**: https://labelos-hardening.preview.emergentagent.com/api
+- **App**: https://labelos-enterprise.preview.emergentagent.com
+- **API**: https://labelos-enterprise.preview.emergentagent.com/api
 
 ## Git Branch
 All changes on: `feature/saas-layers`
