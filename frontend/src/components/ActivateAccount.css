@@ -1,0 +1,221 @@
+/* Activate Account Page Styles */
+
+.activate-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+  padding: 20px;
+}
+
+.activate-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.activate-card.success,
+.activate-card.error {
+  text-align: center;
+  padding: 48px 32px;
+}
+
+.activate-card.success .success-icon {
+  color: var(--accent-green);
+  margin-bottom: 20px;
+}
+
+.activate-card.error .error-icon {
+  color: #f44336;
+  margin-bottom: 20px;
+}
+
+.activate-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.activate-header .logo {
+  width: 64px;
+  height: 64px;
+  background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-blue) 100%);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  color: #000;
+}
+
+.activate-header h1 {
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  margin: 0 0 8px 0;
+}
+
+.activate-header p {
+  color: var(--text-secondary);
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.activate-form .form-group {
+  margin-bottom: 20px;
+}
+
+.activate-form label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.password-input {
+  position: relative;
+}
+
+.password-input input {
+  width: 100%;
+  padding: 12px 44px 12px 14px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 1rem;
+  transition: border-color 0.2s ease;
+}
+
+.password-input input:focus {
+  outline: none;
+  border-color: var(--accent-cyan);
+}
+
+.toggle-password {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px;
+}
+
+.toggle-password:hover {
+  color: var(--text-primary);
+}
+
+/* Password requirements */
+.password-requirements {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.requirement {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  transition: color 0.2s ease;
+}
+
+.requirement svg {
+  color: var(--text-muted);
+}
+
+.requirement.met {
+  color: var(--accent-green);
+}
+
+.requirement.met svg {
+  color: var(--accent-green);
+}
+
+/* Match indicator */
+.match-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 0.85rem;
+}
+
+.match-indicator.match {
+  color: var(--accent-green);
+}
+
+.match-indicator.no-match {
+  color: #f44336;
+}
+
+/* Error message */
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: rgba(244, 67, 54, 0.15);
+  border: 1px solid rgba(244, 67, 54, 0.3);
+  border-radius: 8px;
+  color: #f44336;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+}
+
+/* Activate button */
+.activate-btn {
+  width: 100%;
+  padding: 14px;
+  background: var(--accent-cyan);
+  color: #000;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.activate-btn:hover:not(:disabled) {
+  background: #00c4ac;
+  transform: translateY(-1px);
+}
+
+.activate-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Footer */
+.activate-footer {
+  text-align: center;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-color);
+}
+
+.activate-footer p {
+  color: var(--text-secondary);
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.activate-footer a {
+  color: var(--accent-cyan);
+  text-decoration: none;
+}
+
+.activate-footer a:hover {
+  text-decoration: underline;
+}
