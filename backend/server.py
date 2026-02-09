@@ -471,6 +471,9 @@ app.include_router(dsp_ops_router)
 # Include Phase PMS router (Task System, Alerts, Planning, Dashboard)
 app.include_router(pms_router)
 
+# Include Org Import router (Team Matrix, Import)
+app.include_router(org_import_router)
+
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
