@@ -220,13 +220,17 @@ def create_invite_routes(db):
         frontend_url = "https://artists-hub-2.preview.emergentagent.com"
         invite_link = f"{frontend_url}/invite/accept?token={new_token}"
         
-        email_service.send_artist_invite(
+        # Send real email
+        email_result = await email_service.send_invitation_email(
             to_email=invite["email"],
             invite_link=invite_link,
-            artist_name=invite["artist_name"],
             inviter_name=user["name"],
-            workspace_name=workspace["name"]
+            workspace_name=workspace["name"],
+            role=invite.get("role", "artist")
         )
+        
+        if not email_result.get("success"):
+            print(f"Warning: Email failed to send: {email_result.get('error')}")
         
         return {"message": "Invitation resent", "invite_link": invite_link}
     
