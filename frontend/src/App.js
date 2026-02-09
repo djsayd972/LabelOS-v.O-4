@@ -1488,6 +1488,7 @@ const AppRoutes = () => {
             <Route path="/admin" element={<AdminDashboard />} />
             <Route path="/admin/tenants" element={<AdminTenantsList />} />
             <Route path="/admin/users" element={<AdminUsersList />} />
+            <Route path="/admin/members" element={<WorkspaceMembersPage />} />
             
             {/* Team Matrix Route */}
             <Route path="/team-matrix" element={<TeamMatrixPage />} />
