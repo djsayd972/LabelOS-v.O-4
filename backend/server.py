@@ -62,6 +62,7 @@ from dsp_ops import create_dsp_ops_routes
 from pms_core import create_pms_routes
 from org_import import create_org_import_routes
 from security_enterprise import create_security_v2_routes
+from workspace_membership import create_membership_routes
 
 # Initialize SaaS routes with db
 auth_router = create_enhanced_auth_routes(db)
@@ -87,6 +88,9 @@ org_import_router = create_org_import_routes(db, audit_logger)
 
 # Initialize Enterprise Security V2 routes (Hardening)
 security_v2_router, admin_v2_router, security_v2_services = create_security_v2_routes(db)
+
+# Initialize Workspace Membership routes
+membership_router, admin_membership_router = create_membership_routes(db)
 
 # ============== AUTH HELPER ==============
 async def get_current_user_optional(credentials: HTTPAuthorizationCredentials = Depends(security)):
