@@ -133,17 +133,18 @@ const Header = () => {
 // ============== SIDEBAR WITH NAVLINK ==============
 const Sidebar = () => {
   const { user } = useAuth();
+  const { t } = useI18n();
   const isSuperAdmin = user?.role === 'super_admin';
   const canAccessVault = ['admin', 'super_admin', 'manager', 'viewer'].includes(user?.role);
   const canAccessDSPOps = ['admin', 'super_admin', 'manager', 'viewer'].includes(user?.role);
   const canAccessPMS = ['admin', 'super_admin', 'manager', 'viewer', 'artist'].includes(user?.role);
   
   const navItems = [
-    { path: "/", icon: Home, label: "Label Os", end: true },
-    { path: "/artists", icon: Music, label: "Artists" },
-    { path: "/projects", icon: FolderKanban, label: "Projects" },
-    { path: "/partners", icon: Handshake, label: "Partners" },
-    { path: "/documents", icon: FileText, label: "Documents" },
+    { path: "/", icon: Home, labelKey: "nav.dashboard", end: true },
+    { path: "/artists", icon: Music, labelKey: "nav.artists" },
+    { path: "/projects", icon: FolderKanban, labelKey: "nav.projects" },
+    { path: "/partners", icon: Handshake, labelKey: "nav.partners" },
+    { path: "/documents", icon: FileText, labelKey: "nav.documents" },
   ];
 
   return (
@@ -161,10 +162,10 @@ const Sidebar = () => {
             to={item.path}
             end={item.end}
             className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}
-            data-testid={`nav-${item.label.toLowerCase().replace(' ', '-')}`}
+            data-testid={`nav-${item.labelKey.split('.')[1]}`}
           >
             <item.icon size={18} />
-            <span>{item.label}</span>
+            <span>{t(item.labelKey)}</span>
           </NavLink>
         ))}
         
@@ -176,7 +177,7 @@ const Sidebar = () => {
             data-testid="nav-pms"
           >
             <ListTodo size={18} />
-            <span>PMS</span>
+            <span>{t('nav.pms')}</span>
           </NavLink>
         )}
         
@@ -188,7 +189,7 @@ const Sidebar = () => {
             data-testid="nav-dsp-ops"
           >
             <Package size={18} />
-            <span>DSP Ops</span>
+            <span>{t('nav.dspOps')}</span>
           </NavLink>
         )}
         
@@ -200,7 +201,7 @@ const Sidebar = () => {
             data-testid="nav-legal-vault"
           >
             <Vault size={18} />
-            <span>Legal Vault</span>
+            <span>{t('nav.legalVault')}</span>
           </NavLink>
         )}
         
@@ -212,7 +213,7 @@ const Sidebar = () => {
             data-testid="nav-team-matrix"
           >
             <Network size={18} />
-            <span>Team Matrix</span>
+            <span>{t('nav.teamMatrix')}</span>
           </NavLink>
         )}
         
@@ -224,7 +225,7 @@ const Sidebar = () => {
             data-testid="nav-admin"
           >
             <Shield size={18} />
-            <span>Admin Panel</span>
+            <span>{t('nav.adminPanel')}</span>
           </NavLink>
         )}
       </nav>
