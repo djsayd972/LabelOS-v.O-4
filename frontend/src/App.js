@@ -1323,6 +1323,13 @@ const AppRoutes = () => {
     );
   }
 
+  // Check if user is unassigned (no workspace) - Enterprise Access Control
+  const isUnassigned = userStatus?.status === 'unassigned' && !userStatus?.has_active_workspace;
+  
+  if (isUnassigned) {
+    return <UnassignedUserScreen userStatus={userStatus} />;
+  }
+
   // Artist-specific dashboard (simplified UI)
   if (isArtist) {
     return (
