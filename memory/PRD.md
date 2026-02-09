@@ -36,6 +36,74 @@ Build LabelOS as a professional SaaS music label management platform with worksp
 
 ## Implementation Status
 
+### ✅ Dual Workspace Mode System (Complete - Dec 2025)
+
+#### Database Extension (Non-breaking)
+New fields added to `tenants` collection:
+- `workspace_mode`: "internal" | "commercial"
+- `billing_enabled`: boolean
+- `limits_enabled`: boolean
+- `marketing_ui`: boolean
+- `mode_set_at`: timestamp
+
+#### Migration Applied
+- Factory Maker Studio (Laurent) → `internal` mode
+- All other workspaces → `commercial` mode
+- New workspaces default to `commercial`
+
+#### Mode Configurations
+
+**INTERNAL Mode:**
+```json
+{
+  "billing_enabled": false,
+  "limits_enabled": false,
+  "marketing_ui": false,
+  "trial_enforced": false,
+  "subscription_required": false,
+  "has_unlimited_access": true
+}
+```
+
+**COMMERCIAL Mode:**
+```json
+{
+  "billing_enabled": true,
+  "limits_enabled": true,
+  "marketing_ui": true,
+  "trial_enforced": true,
+  "subscription_required": true,
+  "feature_limits": { "max_users": 5, "max_artists": 25, ... }
+}
+```
+
+#### New API Endpoints
+- `GET /api/workspaces/{id}/mode` - Get workspace mode config
+- `GET /api/workspaces/{id}/mode/ui-config` - Get UI visibility flags
+- `GET /api/workspaces/{id}/mode/limits` - Get limits & usage
+
+#### WorkspaceModeResolver
+Central middleware for all billing/limits checks:
+- `resolve(workspace_id)` → WorkspaceModeConfig
+- `is_internal(workspace_id)` → bool
+- `should_enforce_billing(workspace_id)` → bool
+- `should_enforce_limits(workspace_id)` → bool
+- `is_subscription_active(workspace_id)` → bool
+
+#### Frontend Integration
+- `WorkspaceModeProvider` context
+- `useWorkspaceMode()` hook
+- `<HideIfInternal>` component
+- `<ShowIfCommercial>` component
+- PaywallCheck bypassed for internal workspaces
+
+#### Key Files
+- `/app/backend/workspace_mode.py` - Mode resolver & API
+- `/app/frontend/src/components/WorkspaceMode.js` - React hook & components
+- `/app/backend/tests/test_workspace_mode.py` - Tests
+
+---
+
 ### ✅ Workspace Membership System V1 (Complete - Dec 2025)
 
 #### Data Model
