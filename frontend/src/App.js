@@ -61,6 +61,7 @@ const Header = () => {
   const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState("");
   const { user, logout, isAuthenticated } = useAuth();
+  const { t } = useI18n();
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -87,7 +88,7 @@ const Header = () => {
         <Search size={18} className="search-icon" />
         <input 
           type="text" 
-          placeholder="Search..." 
+          placeholder={t('common.search')} 
           className="search-input" 
           data-testid="search-input"
           value={searchQuery}
@@ -99,14 +100,15 @@ const Header = () => {
           <span className="db-dot"></span>
           <span>Database Online</span>
         </div>
-        <button className="header-btn" onClick={() => navigate('/billing')} data-testid="billing-btn" title="Billing">
+        <LanguageSwitcherCompact />
+        <button className="header-btn" onClick={() => navigate('/billing')} data-testid="billing-btn" title={t('nav.billing')}>
           <CreditCard size={18} />
         </button>
-        <button className="header-btn" onClick={() => navigate('/settings')} data-testid="settings-btn" title="Settings">
+        <button className="header-btn" onClick={() => navigate('/settings')} data-testid="settings-btn" title={t('nav.settings')}>
           <Settings size={18} />
         </button>
         {isAuthenticated && (
-          <button className="header-btn" onClick={handleLogout} data-testid="logout-btn" title="Logout">
+          <button className="header-btn" onClick={handleLogout} data-testid="logout-btn" title={t('nav.logout')}>
             <LogOut size={18} />
           </button>
         )}
