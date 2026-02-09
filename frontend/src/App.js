@@ -1505,10 +1505,14 @@ const AppRoutes = () => {
   );
 };
 
-// Paywall Check Component
+// Paywall Check Component - Only for commercial workspaces
 const PaywallCheck = () => {
   const { showPaywall } = useSubscription();
+  const { isInternal, loading } = useWorkspaceMode();
   const [dismissed, setDismissed] = useState(false);
+  
+  // Don't show paywall for internal workspaces
+  if (loading || isInternal) return null;
   
   if (showPaywall && !dismissed) {
     return <PaywallOverlay onClose={() => setDismissed(true)} />;
