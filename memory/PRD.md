@@ -3,24 +3,90 @@
 ## Original Problem Statement
 Build LabelOS as a professional SaaS music label management platform with workspace-based multi-tenancy, artist collaboration, modular architecture, and enterprise-grade security.
 
+**Latest Priority (Dec 2025)**: Transform LabelOS into a controlled multi-workspace operating system with professional access-controlled membership architecture. Users belong to workspaces via memberships, trial is workspace-level only, admin controls all access with no uncontrolled self-deletion.
+
 ## Architecture Overview
 
 ### Core Principles
 - Multi-tenant strict isolation: each label = Workspace (tenant)
-- Security by roles and scopes (Admin/Manager/Viewer/Artist) + auditability
+- **Workspace owns subscription** (trial is workspace-level only)
+- **Users belong to workspaces via memberships**
+- **Admin controls all access** - no self-deletion allowed
+- Security by roles and scopes (SYSTEM_ADMIN/LABEL_ADMIN/OPS_MANAGER/etc.) + auditability
 - Onboarding stays structured (wizard + sample data) - never empty dashboard
 - SaaS is proprietary and modular: plug-in style modules, not monolith
 
-### User Roles & Permissions (RBAC Matrix)
-| Role | Level | Key Permissions |
-|------|-------|-----------------|
-| super_admin | 1000 | All permissions including billing |
-| admin | 100 | Full workspace access, user management, audit logs |
-| manager | 50 | Read/write/delete, invite users, no audit logs |
-| viewer | 10 | Read-only, download files |
-| artist | 5 | View assigned projects, upload assets, validate tasks |
+### User Roles & Permissions (RBAC Matrix V2)
+| Role | Description | Key Permissions |
+|------|-------------|-----------------|
+| SYSTEM_ADMIN | Full control | All permissions including workspace management, billing, audit |
+| LABEL_ADMIN | Workspace admin | Full workspace access, user management, no billing |
+| OPS_MANAGER | Operations | PMS, DSP Ops, Tasks, Planning, Contacts |
+| CREATIVE_USER | Creative team | Tasks, Planning, Documents |
+| ARTIST_USER | Artists | Tasks, Planning only |
+| FINANCE_RESTRICT | Finance only | Legal Vault, Documents, Finance |
+| PARTNER_VIEW | External read-only | Limited read access |
 
 ## Implementation Status
+
+### ✅ Workspace Membership System V1 (Complete - Dec 2025)
+
+#### Data Model
+- **workspace_memberships** collection:
+  - id, workspace_id, user_id, display_name, email, role, status
+  - status: INVITED | PENDING | ACTIVE | SUSPENDED | REMOVED
+  - invited_by, approved_by, created_at, updated_at, invite_token
+
+#### Trial Logic
+- Trial state is at **workspace level only**
+- Users NEVER have trial status
+- Workspace subscription_status: trial | trialing | active | expired
+
+#### Account Entry Flows
+
+**FLOW A — Create Workspace Owner**
+- User registers → creates workspace → becomes SYSTEM_ADMIN
+- Automatic ACTIVE membership created
+
+**FLOW B — Invite Member (NO EMAIL DEPENDENCY)**
+- POST /api/workspaces/{id}/invite
+- Admin sends: display_name, optional email, role
+- Returns: invite_token, activation_url
+- Token can be shared manually - no email required!
+
+**FLOW C — Request Access**
+- POST /api/workspaces/{id}/request-access
+- Creates PENDING membership for admin approval
+
+**FLOW D — Activate Account**
+- POST /api/workspaces/activate
+- Uses invite_token to create user and activate membership
+
+#### Admin Control Panel
+- GET /api/admin/memberships - list all memberships
+- GET /api/admin/memberships/pending - list pending requests
+- POST /api/admin/memberships/{id}/approve - approve request
+- POST /api/admin/memberships/{id}/reject - reject request
+- POST /api/admin/memberships/{id}/suspend - suspend member
+- POST /api/admin/memberships/{id}/unsuspend - unsuspend
+- POST /api/admin/memberships/{id}/remove - remove from workspace
+- POST /api/admin/memberships/{id}/change-role - change role
+- POST /api/admin/memberships/{id}/reset-password - force password reset
+- POST /api/admin/memberships/{id}/archive - archive user (soft delete)
+
+#### Account Safety Rules
+- Users CANNOT delete themselves
+- Soft delete preserves audit history
+- user.is_active, user.archived fields
+- Only SYSTEM_ADMIN can archive users
+
+#### Key Files
+- `/app/backend/workspace_membership.py` - Membership API (750+ lines)
+- `/app/frontend/src/components/WorkspaceMembers.js` - Members UI
+- `/app/frontend/src/components/WorkspaceMembers.css` - Styles
+- `/app/frontend/src/components/ActivateAccount.js` - Activation page
+- `/app/frontend/src/components/ActivateAccount.css` - Styles
+- `/app/backend/tests/test_workspace_membership.py` - Tests
 
 ### ✅ Phase A - Security Foundation (Complete)
 
