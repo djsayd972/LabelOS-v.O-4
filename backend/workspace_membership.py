@@ -277,12 +277,16 @@ def create_membership_routes(db):
         subscription_status = workspace.get("subscription_status", "trial")
         trial_ends_at = workspace.get("trial_ends_at")
         
+        # Normalize status (both "trial" and "trialing" mean trial)
+        is_trial = subscription_status in ["trial", "trialing"]
+        
         # Check if trial expired
-        if subscription_status == "trial" and trial_ends_at:
+        if is_trial and trial_ends_at:
             try:
                 trial_end = datetime.fromisoformat(trial_ends_at.replace("Z", "+00:00"))
                 if datetime.now(timezone.utc) > trial_end:
                     subscription_status = "expired"
+                    is_trial = False
                     await db.tenants.update_one(
                         {"id": workspace_id},
                         {"$set": {"subscription_status": "expired"}}
@@ -295,8 +299,8 @@ def create_membership_routes(db):
             "subscription_status": subscription_status,
             "subscription_plan": workspace.get("subscription_plan"),
             "trial_ends_at": trial_ends_at,
-            "is_trial": subscription_status == "trial",
-            "is_active": subscription_status in ["trial", "active"]
+            "is_trial": is_trial,
+            "is_active": subscription_status in ["trial", "trialing", "active"]
         }
     
     # ============== INVITE MEMBER (FLOW B) ==============
