@@ -501,6 +501,9 @@ app.include_router(admin_membership_router)
 # Include Workspace Mode router (Dual mode: internal/commercial)
 app.include_router(workspace_mode_router)
 
+# Include Enterprise Access router (strict enterprise membership)
+app.include_router(enterprise_access_router)
+
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
