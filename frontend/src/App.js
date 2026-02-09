@@ -1477,6 +1477,9 @@ const AppRoutes = () => {
             <Route path="/admin/tenants" element={<AdminTenantsList />} />
             <Route path="/admin/users" element={<AdminUsersList />} />
             
+            {/* Team Matrix Route */}
+            <Route path="/team-matrix" element={<TeamMatrixPage />} />
+            
             {/* 404 Catch All */}
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
