@@ -478,6 +478,10 @@ app.include_router(pms_router)
 # Include Org Import router (Team Matrix, Import)
 app.include_router(org_import_router)
 
+# Include Enterprise Security V2 routers (Hardening)
+app.include_router(security_v2_router)
+app.include_router(admin_v2_router)
+
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
