@@ -35,6 +35,12 @@ class ArtistInvite(BaseModel):
     artist_name: str = Field(..., min_length=2)
     message: Optional[str] = None
 
+class TeamInvite(BaseModel):
+    email: EmailStr
+    name: str = Field(..., min_length=2)
+    role: str = Field(..., pattern="^(manager|viewer|artist)$")
+    message: Optional[str] = None
+
 class InviteAccept(BaseModel):
     token: str
     name: str = Field(..., min_length=2)
