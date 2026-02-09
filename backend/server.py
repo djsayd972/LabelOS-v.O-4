@@ -81,6 +81,9 @@ dsp_ops_router = create_dsp_ops_routes(db, audit_logger, rbac_checker, file_hand
 # Initialize Phase PMS routes (Task System, Alerts, Planning, Dashboard)
 pms_router = create_pms_routes(db, audit_logger, rbac_checker)
 
+# Initialize Org Import routes (Team Matrix, Import)
+org_import_router = create_org_import_routes(db, audit_logger)
+
 # ============== AUTH HELPER ==============
 async def get_current_user_optional(credentials: HTTPAuthorizationCredentials = Depends(security)):
     """Get current user from token, returns None if not authenticated"""
