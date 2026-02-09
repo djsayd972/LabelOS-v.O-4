@@ -1206,10 +1206,12 @@ function App() {
 const AppWithAuth = () => {
   return (
     <BrowserRouter>
-      <AuthProvider>
-        <AppRoutes />
-        <CookieBanner />
-      </AuthProvider>
+      <I18nProvider>
+        <AuthProvider>
+          <AppRoutes />
+          <CookieBanner />
+        </AuthProvider>
+      </I18nProvider>
     </BrowserRouter>
   );
 };
