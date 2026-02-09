@@ -64,6 +64,7 @@ from org_import import create_org_import_routes
 from security_enterprise import create_security_v2_routes
 from workspace_membership import create_membership_routes
 from workspace_mode import create_workspace_mode_routes, WorkspaceModeResolver
+from enterprise_access import create_enterprise_access_routes
 
 # Initialize SaaS routes with db
 auth_router = create_enhanced_auth_routes(db)
@@ -95,6 +96,9 @@ membership_router, admin_membership_router = create_membership_routes(db)
 
 # Initialize Workspace Mode routes (Dual mode: internal/commercial)
 workspace_mode_router, workspace_mode_resolver = create_workspace_mode_routes(db)
+
+# Initialize Enterprise Access routes (strict enterprise membership)
+enterprise_access_router = create_enterprise_access_routes(db)
 
 # ============== AUTH HELPER ==============
 async def get_current_user_optional(credentials: HTTPAuthorizationCredentials = Depends(security)):
