@@ -263,9 +263,85 @@ Build LabelOS as a professional SaaS music label management platform with worksp
 - `/app/frontend/src/components/PMSDashboard.js` - PMS UI component
 - `/app/frontend/src/components/PMSDashboard.css` - PMS styles
 
+### ✅ Enterprise Security V2 (Complete - Dec 2025)
+
+#### Security Features Implemented
+- **Password Policy**: Min 10 chars, uppercase, lowercase, digit, special char
+- **Session Management**: 24h duration, 2h idle timeout, max 5 sessions per user
+- **Login Attempt Tracking**: 5 max attempts, 30min lockout
+- **Soft Delete & Recovery**: For users, tasks, documents, releases, projects, tracks, contacts
+- **Enterprise Audit Logging V2**: Comprehensive action logging with IP, user-agent
+- **Workspace Backup/Export**: Full JSON export with all collections
+- **Permission Checker**: Server-side RBAC enforcement by module
+
+#### New API Endpoints (security_enterprise.py)
+**Security V2:**
+- POST /api/security/activate - Account activation with password
+- POST /api/security/password/reset-request - Request password reset
+- POST /api/security/password/reset-confirm - Confirm password reset
+- POST /api/security/password/change - Change password (logged-in user)
+- GET /api/security/sessions - Get user's active sessions
+- POST /api/security/sessions/logout-all - Logout from all sessions
+- GET /api/security/permissions - Get user permissions
+- GET /api/security/permissions/check/{module} - Check module access
+- GET /api/security/password-policy - Get password requirements
+
+**Admin V2:**
+- POST /api/admin/users/{id}/disable - Disable user account
+- POST /api/admin/users/{id}/enable - Enable user account
+- POST /api/admin/users/{id}/change-role - Change user role
+- POST /api/admin/users/{id}/force-password-reset - Force password reset
+- POST /api/admin/users/{id}/revoke-sessions - Revoke all sessions
+- GET /api/admin/audit-logs - Query audit logs
+- GET /api/admin/audit-logs/actions - List available audit actions
+- GET /api/admin/deleted/{entity_type} - List soft-deleted entities
+- POST /api/admin/restore - Restore soft-deleted entity
+- GET /api/admin/workspace-export - Export workspace as JSON
+- POST /api/admin/workspace-import - Import workspace from JSON
+
+#### Key Files
+- `/app/backend/security_enterprise.py` - Enterprise security module (1600+ lines)
+
+### ✅ Internationalization (i18n) (Complete - Dec 2025)
+
+#### Languages Supported
+- 🇬🇧 English (en) - Default
+- 🇫🇷 Français (fr) - French
+- 🇸🇦 العربية (ar) - Arabic with RTL support
+- 🇪🇸 Español (es) - Spanish
+
+#### i18n Features
+- Context-based translation system with useI18n hook
+- Automatic language detection from browser
+- Language preference saved to localStorage
+- Full RTL (Right-to-Left) support for Arabic
+- Nested translation keys with interpolation support
+- Language switcher in header with flags
+
+#### Key Files
+- `/app/frontend/src/i18n/translations.js` - Translation strings for all 4 languages
+- `/app/frontend/src/i18n/I18nContext.js` - React context provider
+- `/app/frontend/src/i18n/index.js` - Exports
+- `/app/frontend/src/components/LanguageSwitcher.js` - Language selector component
+- `/app/frontend/src/components/LanguageSwitcher.css` - Styles
+- `/app/frontend/src/App.css` - RTL support styles
+
 ## Remaining Work
 
-### 🔴 Phase D - Royalties Engine (Next)
+### 🔴 Enterprise Hardening (In Progress)
+Blocked items requiring user action:
+- [ ] Secure Account Activation Flow (requires domain verification on Resend)
+- [ ] Real email sending via Resend
+
+Non-blocked items completed:
+- [x] Password & Session Security
+- [x] Server-Side Role Enforcement  
+- [x] Audit Log System V2
+- [x] Soft Delete & Recovery Layer
+- [x] Workspace Backup & Export
+- [x] Permission Checker
+
+### 🟡 Phase D - Royalties Engine (Next)
 - [ ] Royalty reports, lines, splits, payouts models
 - [ ] CSV report upload
 - [ ] Artist-facing statement view
