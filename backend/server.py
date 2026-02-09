@@ -486,6 +486,10 @@ app.include_router(org_import_router)
 app.include_router(security_v2_router)
 app.include_router(admin_v2_router)
 
+# Include Workspace Membership routers
+app.include_router(membership_router)
+app.include_router(admin_membership_router)
+
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
