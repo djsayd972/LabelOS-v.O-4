@@ -9,6 +9,8 @@ import "@/components/DSPOps.css";
 import "@/components/PMSDashboard.css";
 import "@/components/TeamMatrix.css";
 import "@/components/LanguageSwitcher.css";
+import "@/components/WorkspaceMembers.css";
+import "@/components/ActivateAccount.css";
 import { BrowserRouter, Routes, Route, NavLink, useLocation, useNavigate, useParams, Link } from "react-router-dom";
 import axios from "axios";
 import { 
@@ -33,6 +35,8 @@ import { PMSDashboardPage } from "@/components/PMSDashboard";
 import { TeamMatrixPage } from "@/components/TeamMatrix";
 import { LanguageSwitcherCompact } from "@/components/LanguageSwitcher";
 import { I18nProvider, useI18n } from "@/i18n";
+import { WorkspaceMembersPage } from "@/components/WorkspaceMembers";
+import { ActivateAccountPage } from "@/components/ActivateAccount";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
