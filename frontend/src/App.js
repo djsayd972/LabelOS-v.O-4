@@ -1213,8 +1213,10 @@ const AppWithAuth = () => {
     <BrowserRouter>
       <I18nProvider>
         <AuthProvider>
-          <AppRoutes />
-          <CookieBanner />
+          <WorkspaceModeProvider>
+            <AppRoutes />
+            <CookieBanner />
+          </WorkspaceModeProvider>
         </AuthProvider>
       </I18nProvider>
     </BrowserRouter>
