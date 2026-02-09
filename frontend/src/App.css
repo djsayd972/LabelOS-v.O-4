@@ -17,6 +17,58 @@
   --header-height: 60px;
 }
 
+/* ============== RTL SUPPORT ============== */
+[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
+[dir="rtl"] .main-wrapper {
+  margin-left: 0;
+  margin-right: var(--sidebar-width);
+}
+
+[dir="rtl"] .sidebar {
+  left: auto;
+  right: 0;
+  border-right: none;
+  border-left: 1px solid var(--border-color);
+}
+
+[dir="rtl"] .nav-item {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .header-right {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .search-container {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .search-icon {
+  left: auto;
+  right: 12px;
+}
+
+[dir="rtl"] .search-input {
+  padding-left: 12px;
+  padding-right: 40px;
+}
+
+[dir="rtl"] .page-title {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .back-btn {
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] .cyber-link svg {
+  transform: scaleX(-1);
+}
+
 /* ============== RESET & BASE ============== */
 * {
   box-sizing: border-box;
