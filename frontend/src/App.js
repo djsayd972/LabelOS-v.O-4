@@ -1229,11 +1229,13 @@ const AppWithAuth = () => {
 
 // ============== MAIN ROUTES COMPONENT ==============
 const AppRoutes = () => {
-  const { isAuthenticated, loading, user } = useAuth();
+  const { isAuthenticated, loading, user, token } = useAuth();
   const location = useLocation();
+  const [userStatus, setUserStatus] = useState(null);
+  const [statusLoading, setStatusLoading] = useState(false);
   
   // Public routes that don't require auth
-  const publicPaths = ['/login', '/register', '/forgot-password', '/reset-password', '/terms', '/privacy', '/cookies', '/invite/accept'];
+  const publicPaths = ['/login', '/register', '/forgot-password', '/reset-password', '/terms', '/privacy', '/cookies', '/invite/accept', '/activate'];
   const isPublicPath = publicPaths.some(p => location.pathname.startsWith(p));
   
   // Onboarding is a special authenticated route without sidebar
@@ -1242,7 +1244,31 @@ const AppRoutes = () => {
   // Check if user is an artist
   const isArtist = user?.role === 'artist' || user?.user_type === 'artist';
 
-  if (loading) {
+  // Fetch user status when authenticated
+  useEffect(() => {
+    const fetchUserStatus = async () => {
+      if (!isAuthenticated || !token) return;
+      
+      setStatusLoading(true);
+      try {
+        const res = await fetch(`${API}/enterprise/my-status`, {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (res.ok) {
+          const data = await res.json();
+          setUserStatus(data);
+        }
+      } catch (err) {
+        console.error('Failed to fetch user status:', err);
+      } finally {
+        setStatusLoading(false);
+      }
+    };
+    
+    fetchUserStatus();
+  }, [isAuthenticated, token]);
+
+  if (loading || statusLoading) {
     return (
       <div className="auth-loading">
         <div className="cyber-loader"></div>
@@ -1251,7 +1277,7 @@ const AppRoutes = () => {
     );
   }
 
-  // Show public routes (including invite accept)
+  // Show public routes (including invite accept and activate)
   if (isPublicPath) {
     return (
       <Routes>
@@ -1278,6 +1304,7 @@ const AppRoutes = () => {
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
         <Route path="/invite/accept" element={<InviteAcceptPage />} />
+        <Route path="/activate" element={<ActivateAccountPage />} />
         <Route path="/activate" element={<ActivateAccountPage />} />
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
