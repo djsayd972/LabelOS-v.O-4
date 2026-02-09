@@ -85,6 +85,9 @@ pms_router = create_pms_routes(db, audit_logger, rbac_checker)
 # Initialize Org Import routes (Team Matrix, Import)
 org_import_router = create_org_import_routes(db, audit_logger)
 
+# Initialize Enterprise Security V2 routes (Hardening)
+security_v2_router, admin_v2_router, security_v2_services = create_security_v2_routes(db)
+
 # ============== AUTH HELPER ==============
 async def get_current_user_optional(credentials: HTTPAuthorizationCredentials = Depends(security)):
     """Get current user from token, returns None if not authenticated"""
