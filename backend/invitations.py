@@ -177,6 +177,97 @@ def create_invite_routes(db):
         
         return {"invitations": invites}
     
+    @invite_router.post("/team")
+    async def invite_team_member(
+        data: TeamInvite,
+        user: dict = Depends(get_current_user)
+    ):
+        """Invite a team member (manager, viewer) to the workspace"""
+        # Check permission - only admin can invite
+        if user.get("role") not in ["admin", "super_admin", "owner"]:
+            raise HTTPException(status_code=403, detail="Only admins can invite team members")
+        
+        tenant_id = user.get("tenant_id")
+        
+        # Get workspace
+        workspace = await db.tenants.find_one({"id": tenant_id}, {"_id": 0})
+        if not workspace:
+            raise HTTPException(status_code=404, detail="Workspace not found")
+        
+        # Check if email already invited or registered
+        existing_invite = await db.invitations.find_one({
+            "email": data.email,
+            "tenant_id": tenant_id,
+            "status": "pending"
+        })
+        if existing_invite:
+            raise HTTPException(status_code=400, detail="This email has already been invited")
+        
+        existing_user = await db.users.find_one({"email": data.email, "tenant_id": tenant_id})
+        if existing_user:
+            raise HTTPException(status_code=400, detail="This email is already registered in your workspace")
+        
+        # Check user limit
+        user_count = await db.users.count_documents({"tenant_id": tenant_id})
+        limits = workspace.get("settings", {})
+        max_users = limits.get("max_users", 5)
+        
+        if user_count >= max_users:
+            raise HTTPException(
+                status_code=403, 
+                detail=f"Team member limit reached ({user_count}/{max_users}). Upgrade your plan."
+            )
+        
+        # Create invitation
+        invite_id = str(uuid.uuid4())
+        invite_token = secrets.token_urlsafe(32)
+        expires_at = datetime.now(timezone.utc) + timedelta(days=7)
+        
+        invitation = {
+            "id": invite_id,
+            "tenant_id": tenant_id,
+            "email": data.email,
+            "artist_name": data.name,  # Using same field for consistency
+            "role": data.role,
+            "user_type": "team" if data.role != "artist" else "artist",
+            "token": invite_token,
+            "invited_by": user["id"],
+            "inviter_name": user["name"],
+            "message": data.message,
+            "status": "pending",
+            "expires_at": expires_at.isoformat(),
+            "created_at": datetime.now(timezone.utc).isoformat()
+        }
+        
+        await db.invitations.insert_one(invitation)
+        
+        # Generate invite link
+        frontend_url = "https://artists-hub-2.preview.emergentagent.com"
+        invite_link = f"{frontend_url}/invite/accept?token={invite_token}"
+        
+        # Send real email
+        email_result = await email_service.send_invitation_email(
+            to_email=data.email,
+            invite_link=invite_link,
+            inviter_name=user["name"],
+            workspace_name=workspace["name"],
+            role=data.role
+        )
+        
+        if not email_result.get("success"):
+            print(f"Warning: Email failed to send: {email_result.get('error')}")
+        
+        return {
+            "id": invite_id,
+            "email": data.email,
+            "name": data.name,
+            "role": data.role,
+            "status": "pending",
+            "invite_link": invite_link,
+            "email_sent": email_result.get("success", False),
+            "expires_at": expires_at.isoformat()
+        }
+    
     @invite_router.delete("/{invite_id}")
     async def cancel_invite(invite_id: str, user: dict = Depends(get_current_user)):
         """Cancel a pending invitation"""
