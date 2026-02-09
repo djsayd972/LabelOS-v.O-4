@@ -49,28 +49,6 @@ class InviteResponse(BaseModel):
     expires_at: str
     created_at: str
 
-# ============== MOCK EMAIL SERVICE ==============
-class MockEmailService:
-    """Mock email service - logs to console instead of sending"""
-    
-    @staticmethod
-    def send_artist_invite(to_email: str, invite_link: str, artist_name: str, inviter_name: str, workspace_name: str):
-        print("\n" + "="*60)
-        print("📧 MOCK EMAIL - Artist Invitation")
-        print("="*60)
-        print(f"To: {to_email}")
-        print(f"Subject: You've been invited to join {workspace_name} on LabelOS")
-        print("-"*60)
-        print(f"Hi {artist_name},")
-        print(f"\n{inviter_name} has invited you to collaborate on {workspace_name}.")
-        print(f"\nClick the link below to accept the invitation:")
-        print(f"\n🔗 {invite_link}")
-        print(f"\nThis link expires in 7 days.")
-        print("="*60 + "\n")
-        return True
-
-email_service = MockEmailService()
-
 # ============== ROUTES FACTORY ==============
 def create_invite_routes(db):
     from auth_enhanced import decode_token, hash_password, create_access_token, create_refresh_token
