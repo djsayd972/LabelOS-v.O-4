@@ -199,6 +199,18 @@ const Sidebar = () => {
           </NavLink>
         )}
         
+        {/* Team Matrix - Admin only */}
+        {canAccessVault && (
+          <NavLink
+            to="/team-matrix"
+            className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}
+            data-testid="nav-team-matrix"
+          >
+            <Network size={18} />
+            <span>Team Matrix</span>
+          </NavLink>
+        )}
+        
         {/* Admin Panel - Super Admin Only */}
         {isSuperAdmin && (
           <NavLink
