@@ -303,6 +303,23 @@ def create_enhanced_auth_routes(db):
         await db.tenants.insert_one(tenant)
         await db.users.insert_one(user)
         
+        # Create workspace membership for owner (SYSTEM_ADMIN)
+        membership_id = str(uuid.uuid4())
+        membership = {
+            "id": membership_id,
+            "workspace_id": tenant_id,
+            "user_id": user_id,
+            "display_name": user_data.name,
+            "email": user_data.email,
+            "role": "SYSTEM_ADMIN",
+            "status": "ACTIVE",
+            "invited_by": None,
+            "approved_by": None,
+            "created_at": datetime.now(timezone.utc).isoformat(),
+            "updated_at": datetime.now(timezone.utc).isoformat()
+        }
+        await db.workspace_memberships.insert_one(membership)
+        
         # Create session
         client_info = get_client_info(request)
         session_id = str(uuid.uuid4())
