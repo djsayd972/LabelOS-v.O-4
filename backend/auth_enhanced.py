@@ -58,6 +58,8 @@ class UserResponse(BaseModel):
     email: str
     name: str
     role: str
+    system_role: Optional[str] = None
+    department: Optional[str] = None
     tenant_id: str
     subscription_status: str
     email_verified: bool
