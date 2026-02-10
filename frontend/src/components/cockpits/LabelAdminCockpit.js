@@ -1,0 +1,214 @@
+// LabelOS V3 - Label Admin Cockpit
+// Release pipeline, planning, approvals, team
+// NON-DESTRUCTIVE: New UI layer
+
+import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../Auth';
+import { 
+  Music, Calendar, Users, CheckSquare, Clock, TrendingUp,
+  Play, Pause, AlertCircle, ArrowRight, FolderKanban
+} from 'lucide-react';
+import './CockpitStyles.css';
+
+const API_URL = process.env.REACT_APP_BACKEND_URL;
+
+// Pipeline stage card
+const PipelineStage = ({ name, count, color, onClick }) => (
+  <div className={`pipeline-stage ${color}`} onClick={onClick}>
+    <span className="stage-count">{count}</span>
+    <span className="stage-name">{name}</span>
+  </div>
+);
+
+// Release card (mini)
+const ReleaseCard = ({ release, onClick }) => (
+  <div className="mini-release-card" onClick={onClick}>
+    <div className="release-cover">
+      {release.cover_url ? (
+        <img src={release.cover_url} alt={release.title} />
+      ) : (
+        <Music size={24} />
+      )}
+    </div>
+    <div className="release-info">
+      <h4>{release.title}</h4>
+      <p>{release.artist_name}</p>
+    </div>
+    <div className={`release-status ${release.status?.toLowerCase()}`}>
+      {release.status}
+    </div>
+  </div>
+);
+
+// Approval item
+const ApprovalItem = ({ item, onApprove, onReject }) => (
+  <div className="approval-item">
+    <div className="approval-content">
+      <span className="approval-type">{item.type}</span>
+      <span className="approval-title">{item.title}</span>
+      <span className="approval-requester">par {item.requester}</span>
+    </div>
+    <div className="approval-actions">
+      <button className="btn-approve-sm" onClick={() => onApprove(item.id)}>
+        <CheckSquare size={16} />
+      </button>
+    </div>
+  </div>
+);
+
+export const LabelAdminCockpit = ({ user }) => {
+  const navigate = useNavigate();
+  const { token } = useAuth();
+  const [releases, setReleases] = useState([]);
+  const [pipelineStats, setPipelineStats] = useState({
+    draft: 0,
+    inProgress: 0,
+    review: 0,
+    scheduled: 0,
+    released: 0
+  });
+  const [pendingApprovals, setPendingApprovals] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      if (!token) return;
+      
+      try {
+        // Fetch releases
+        const releasesRes = await fetch(`${API_URL}/api/pms/releases`, {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+
+        if (releasesRes.ok) {
+          const data = await releasesRes.json();
+          const releasesList = data.releases || [];
+          setReleases(releasesList.slice(0, 5)); // Last 5
+
+          // Calculate pipeline stats
+          setPipelineStats({
+            draft: releasesList.filter(r => r.status === 'DRAFT').length,
+            inProgress: releasesList.filter(r => r.status === 'IN_PROGRESS').length,
+            review: releasesList.filter(r => r.status === 'REVIEW').length,
+            scheduled: releasesList.filter(r => r.status === 'SCHEDULED').length,
+            released: releasesList.filter(r => r.status === 'RELEASED').length
+          });
+        }
+      } catch (err) {
+        console.error('Failed to fetch label data:', err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, [token]);
+
+  const totalActive = pipelineStats.draft + pipelineStats.inProgress + pipelineStats.review + pipelineStats.scheduled;
+
+  return (
+    <div className="cockpit label-admin" data-testid="label-admin-cockpit">
+      {/* Header */}
+      <header className="cockpit-header">
+        <div className="header-left">
+          <h1>Cockpit Label</h1>
+          <p>Pipeline de releases et gestion d'équipe</p>
+        </div>
+        <div className="header-right">
+          <button className="btn-primary-sm" onClick={() => navigate('/pms/releases/new')}>
+            <Music size={18} /> Nouvelle Release
+          </button>
+        </div>
+      </header>
+
+      {/* Pipeline Overview */}
+      <section className="pipeline-overview">
+        <h2>Pipeline des Releases</h2>
+        <div className="pipeline-stages">
+          <PipelineStage name="Brouillon" count={pipelineStats.draft} color="gray" onClick={() => navigate('/pms/releases?status=DRAFT')} />
+          <ArrowRight size={20} className="pipeline-arrow" />
+          <PipelineStage name="En cours" count={pipelineStats.inProgress} color="blue" onClick={() => navigate('/pms/releases?status=IN_PROGRESS')} />
+          <ArrowRight size={20} className="pipeline-arrow" />
+          <PipelineStage name="Review" count={pipelineStats.review} color="orange" onClick={() => navigate('/pms/releases?status=REVIEW')} />
+          <ArrowRight size={20} className="pipeline-arrow" />
+          <PipelineStage name="Planifié" count={pipelineStats.scheduled} color="purple" onClick={() => navigate('/pms/releases?status=SCHEDULED')} />
+          <ArrowRight size={20} className="pipeline-arrow" />
+          <PipelineStage name="Sorti" count={pipelineStats.released} color="green" onClick={() => navigate('/pms/releases?status=RELEASED')} />
+        </div>
+        <div className="pipeline-summary">
+          <span><strong>{totalActive}</strong> releases actives</span>
+        </div>
+      </section>
+
+      {/* Main Grid */}
+      <div className="cockpit-grid two-col">
+        {/* Recent Releases */}
+        <section className="cockpit-section">
+          <div className="section-header">
+            <h2>Releases Récentes</h2>
+            <button className="link-btn" onClick={() => navigate('/pms/releases')}>
+              Voir tout <ArrowRight size={14} />
+            </button>
+          </div>
+          <div className="releases-list">
+            {releases.length === 0 ? (
+              <div className="empty-state">
+                <Music size={32} />
+                <p>Aucune release</p>
+                <button onClick={() => navigate('/pms/releases/new')} className="btn-secondary-sm">
+                  Créer une release
+                </button>
+              </div>
+            ) : (
+              releases.map(release => (
+                <ReleaseCard 
+                  key={release.id} 
+                  release={release} 
+                  onClick={() => navigate(`/pms/releases/${release.id}`)}
+                />
+              ))
+            )}
+          </div>
+        </section>
+
+        {/* Quick Actions & Team */}
+        <section className="cockpit-section">
+          <h2>Actions Rapides</h2>
+          <div className="quick-links">
+            <button onClick={() => navigate('/pms/releases')} className="quick-link">
+              <FolderKanban size={20} />
+              <span>Toutes les releases</span>
+            </button>
+            <button onClick={() => navigate('/pms/artists')} className="quick-link">
+              <Users size={20} />
+              <span>Artistes</span>
+            </button>
+            <button onClick={() => navigate('/team-matrix')} className="quick-link">
+              <Users size={20} />
+              <span>Équipe</span>
+            </button>
+            <button onClick={() => navigate('/pms/calendar')} className="quick-link">
+              <Calendar size={20} />
+              <span>Calendrier</span>
+            </button>
+          </div>
+
+          {/* Pending Approvals */}
+          <h2 style={{ marginTop: '1.5rem' }}>En attente d'approbation</h2>
+          <div className="approvals-list">
+            {pendingApprovals.length === 0 ? (
+              <p className="no-items">Aucune approbation en attente</p>
+            ) : (
+              pendingApprovals.map(item => (
+                <ApprovalItem key={item.id} item={item} />
+              ))
+            )}
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+};
+
+export default LabelAdminCockpit;
