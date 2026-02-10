@@ -524,6 +524,9 @@ app.include_router(demo_router)
 # Include Communication router (comments, activity, notifications)
 app.include_router(communication_router)
 
+# Include Workflow Engine router (automation, triggers, analytics)
+app.include_router(workflow_router)
+
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
