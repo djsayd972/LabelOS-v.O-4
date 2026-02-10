@@ -517,6 +517,9 @@ app.include_router(enterprise_access_router)
 # Include Demo Data router (templates and sample data)
 app.include_router(demo_router)
 
+# Include Communication router (comments, activity, notifications)
+app.include_router(communication_router)
+
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
