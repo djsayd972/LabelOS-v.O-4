@@ -469,16 +469,20 @@ def create_membership_routes(db):
         
         if existing_user:
             user_id = existing_user["id"]
-            # Update existing user if needed
+            # Update existing user with workspace assignment
             await db.users.update_one(
                 {"id": user_id},
                 {"$set": {
                     "is_active": True,
+                    "tenant_id": membership["workspace_id"],
+                    "system_role": membership["role"],
+                    "role": membership["role"].lower().replace("_", "-"),
+                    "department": membership.get("department"),
                     "updated_at": now
                 }}
             )
         else:
-            # Create new user
+            # Create new user with full workspace assignment
             user_id = str(uuid.uuid4())
             user = {
                 "id": user_id,
@@ -488,6 +492,8 @@ def create_membership_routes(db):
                 "password": hash_password(data.password),
                 "role": membership["role"].lower().replace("_", "-"),
                 "system_role": membership["role"],
+                "tenant_id": membership["workspace_id"],  # Assign to workspace
+                "department": membership.get("department"),  # Team/department
                 "is_active": True,
                 "archived": False,
                 "email_verified": True,
