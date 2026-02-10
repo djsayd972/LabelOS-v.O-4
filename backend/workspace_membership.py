@@ -142,6 +142,7 @@ class InviteMemberRequest(BaseModel):
     display_name: str = Field(..., min_length=2, max_length=100)
     email: Optional[EmailStr] = None
     role: SystemRole = SystemRole.PARTNER_VIEW
+    department: Optional[str] = None  # Team/department name
 
 class RequestAccessRequest(BaseModel):
     display_name: str = Field(..., min_length=2, max_length=100)
