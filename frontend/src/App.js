@@ -1240,7 +1240,7 @@ const AppRoutes = () => {
   const [statusLoading, setStatusLoading] = useState(false);
   
   // Public routes that don't require auth
-  const publicPaths = ['/login', '/register', '/forgot-password', '/reset-password', '/terms', '/privacy', '/cookies', '/invite/accept', '/activate'];
+  const publicPaths = ['/login', '/register', '/forgot-password', '/reset-password', '/terms', '/privacy', '/cookies', '/invite/accept', '/activate', '/welcome'];
   const isPublicPath = publicPaths.some(p => location.pathname.startsWith(p));
   
   // Onboarding is a special authenticated route without sidebar
