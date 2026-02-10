@@ -678,6 +678,9 @@ def create_membership_routes(db):
         if data and data.role:
             update["role"] = data.role.value
         
+        if data and data.department:
+            update["department"] = data.department
+        
         await db.workspace_memberships.update_one(
             {"id": membership_id},
             {"$set": update}
