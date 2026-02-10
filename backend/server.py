@@ -134,6 +134,9 @@ async def get_current_user_required(credentials: HTTPAuthorizationCredentials = 
     except:
         raise HTTPException(status_code=401, detail="Invalid token")
 
+# Initialize Demo Data routes (now that auth helpers are defined)
+demo_router = create_demo_routes(db, get_current_user_required)
+
 # ============== MODELS ==============
 
 class ArtistBase(BaseModel):
