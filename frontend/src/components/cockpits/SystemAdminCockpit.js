@@ -120,6 +120,7 @@ export const SystemAdminCockpit = ({ user }) => {
           <p>Bienvenue, {user?.name}. Voici l'état de votre workspace.</p>
         </div>
         <div className="header-right">
+          <NotificationsCenter />
           <button className="notification-btn" onClick={() => navigate('/admin/requests')}>
             <Bell size={20} />
             {stats.pendingRequests > 0 && <span className="notif-badge">{stats.pendingRequests}</span>}
