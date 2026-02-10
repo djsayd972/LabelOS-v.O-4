@@ -6,6 +6,8 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../Auth';
 import { PendingRequestInbox } from '../entry/PendingRequestInbox';
+import { DemoDataControl } from '../templates';
+import '../templates/DemoDataControl.css';
 import { 
   Shield, Users, Activity, Settings, Bell, AlertTriangle,
   CheckCircle, Clock, TrendingUp, Lock, FileText, Database
