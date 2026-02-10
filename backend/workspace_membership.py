@@ -549,6 +549,8 @@ def create_membership_routes(db):
                 "name": membership["display_name"],
                 "email": membership.get("email"),
                 "role": membership["role"],
+                "system_role": membership["role"],
+                "department": membership.get("department"),
                 "workspace_id": membership["workspace_id"],
                 "workspace_name": workspace.get("name")
             }
