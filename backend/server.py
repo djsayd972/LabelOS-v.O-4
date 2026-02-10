@@ -508,6 +508,9 @@ app.include_router(workspace_mode_router)
 # Include Enterprise Access router (strict enterprise membership)
 app.include_router(enterprise_access_router)
 
+# Include Demo Data router (templates and sample data)
+app.include_router(demo_router)
+
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
