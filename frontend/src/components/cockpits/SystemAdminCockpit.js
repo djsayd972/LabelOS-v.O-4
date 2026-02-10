@@ -201,20 +201,7 @@ export const SystemAdminCockpit = ({ user }) => {
 
         {/* Recent Activity */}
         <section className="cockpit-section activity-section">
-          <h2>Activité Récente</h2>
-          <div className="activity-feed">
-            {recentActivity.length === 0 ? (
-              <p className="no-activity">Aucune activité récente</p>
-            ) : (
-              recentActivity.map((item, idx) => (
-                <div key={idx} className="activity-item">
-                  <Activity size={14} />
-                  <span>{item.message}</span>
-                  <span className="activity-time">{item.time}</span>
-                </div>
-              ))
-            )}
-          </div>
+          <ActivityFeed title="Activité Récente" limit={10} compact />
         </section>
 
         {/* Demo Data Control */}
