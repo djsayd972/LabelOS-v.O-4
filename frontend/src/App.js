@@ -1371,8 +1371,8 @@ const AppRoutes = () => {
         <main className="main-content">
           <PaywallCheck />
           <Routes>
-            {/* Dashboard */}
-            <Route path="/" element={<Dashboard />} />
+            {/* Role-based Cockpit Dashboard */}
+            <Route path="/" element={<CockpitRouter />} />
             
             {/* Artists Routes */}
             <Route path="/artists" element={
