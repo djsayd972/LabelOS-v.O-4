@@ -65,6 +65,7 @@ from security_enterprise import create_security_v2_routes
 from workspace_membership import create_membership_routes
 from workspace_mode import create_workspace_mode_routes, WorkspaceModeResolver
 from enterprise_access import create_enterprise_access_routes
+from demo_data.generator import create_demo_routes
 
 # Initialize SaaS routes with db
 auth_router = create_enhanced_auth_routes(db)
