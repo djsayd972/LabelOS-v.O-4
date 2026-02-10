@@ -101,6 +101,9 @@ workspace_mode_router, workspace_mode_resolver = create_workspace_mode_routes(db
 # Initialize Enterprise Access routes (strict enterprise membership)
 enterprise_access_router = create_enterprise_access_routes(db)
 
+# Initialize Demo Data routes (templates and sample data)
+demo_router = create_demo_routes(db, get_current_user)
+
 # ============== AUTH HELPER ==============
 async def get_current_user_optional(credentials: HTTPAuthorizationCredentials = Depends(security)):
     """Get current user from token, returns None if not authenticated"""
