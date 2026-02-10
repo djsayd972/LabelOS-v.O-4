@@ -500,6 +500,8 @@ def create_enhanced_auth_routes(db):
             email=user["email"],
             name=user["name"],
             role=user["role"],
+            system_role=user.get("system_role"),
+            department=user.get("department"),
             tenant_id=user.get("tenant_id", ""),
             subscription_status=user.get("subscription_status", "active"),
             email_verified=user.get("email_verified", False),
