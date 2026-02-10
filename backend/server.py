@@ -142,6 +142,9 @@ demo_router = create_demo_routes(db, get_current_user_required)
 # Initialize Communication routes (comments, activity, notifications)
 communication_router = create_communication_routes(db, get_current_user_required)
 
+# Initialize Workflow Engine routes (automation, triggers, analytics)
+workflow_router = create_workflow_routes(db, get_current_user_required)
+
 # ============== MODELS ==============
 
 class ArtistBase(BaseModel):
