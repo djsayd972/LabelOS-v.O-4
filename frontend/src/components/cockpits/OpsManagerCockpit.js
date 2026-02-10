@@ -164,6 +164,11 @@ export const OpsManagerCockpit = ({ user }) => {
         </div>
       </section>
 
+      {/* Risk Alerts Section */}
+      <section className="cockpit-section full-width" style={{ marginBottom: '1.5rem' }}>
+        <RiskAlerts daysAhead={14} compact={false} />
+      </section>
+
       {/* Main Grid */}
       <div className="cockpit-grid two-col">
         {/* Task Board */}
