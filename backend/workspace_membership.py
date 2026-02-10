@@ -343,6 +343,7 @@ def create_membership_routes(db):
             "display_name": data.display_name,
             "email": data.email,
             "role": data.role.value,
+            "department": data.department,  # Team/department
             "status": MembershipStatus.INVITED.value,
             "invite_token": invite_token,
             "invited_by": user["id"],
