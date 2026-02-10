@@ -138,6 +138,9 @@ async def get_current_user_required(credentials: HTTPAuthorizationCredentials = 
 # Initialize Demo Data routes (now that auth helpers are defined)
 demo_router = create_demo_routes(db, get_current_user_required)
 
+# Initialize Communication routes (comments, activity, notifications)
+communication_router = create_communication_routes(db, get_current_user_required)
+
 # ============== MODELS ==============
 
 class ArtistBase(BaseModel):
