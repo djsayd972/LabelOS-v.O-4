@@ -48,6 +48,10 @@ import { EntryScreen, PendingRequestInbox } from "@/components/entry";
 import "@/components/entry/EntryScreen.css";
 import "@/components/entry/PendingRequestInbox.css";
 
+// V3 Role Cockpits
+import { CockpitRouter } from "@/components/cockpits";
+import "@/components/cockpits/CockpitStyles.css";
+
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
 // ============== API HELPERS ==============
