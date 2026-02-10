@@ -156,6 +156,7 @@ class ActivateAccountRequest(BaseModel):
 
 class ApproveMemberRequest(BaseModel):
     role: Optional[SystemRole] = None
+    department: Optional[str] = None  # Team/department name
 
 class MembershipResponse(BaseModel):
     id: str
