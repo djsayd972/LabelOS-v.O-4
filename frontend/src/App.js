@@ -43,6 +43,11 @@ import { EnterpriseAdminPanel } from "@/components/EnterpriseAdminPanel";
 import "@/components/UnassignedUser.css";
 import "@/components/EnterpriseAdminPanel.css";
 
+// V3 Entry System Components
+import { EntryScreen, PendingRequestInbox } from "@/components/entry";
+import "@/components/entry/EntryScreen.css";
+import "@/components/entry/PendingRequestInbox.css";
+
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
 // ============== API HELPERS ==============
