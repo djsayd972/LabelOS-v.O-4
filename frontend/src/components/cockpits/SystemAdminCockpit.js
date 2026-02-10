@@ -212,6 +212,11 @@ export const SystemAdminCockpit = ({ user }) => {
             )}
           </div>
         </section>
+
+        {/* Demo Data Control */}
+        <section className="cockpit-section demo-section">
+          <DemoDataControl onDataChange={() => window.location.reload()} />
+        </section>
       </div>
     </div>
   );
