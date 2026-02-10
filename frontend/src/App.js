@@ -1286,6 +1286,7 @@ const AppRoutes = () => {
   if (isPublicPath) {
     return (
       <Routes>
+        <Route path="/welcome" element={<EntryScreen />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
