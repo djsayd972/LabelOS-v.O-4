@@ -498,8 +498,8 @@ def create_enhanced_auth_routes(db):
             email=user["email"],
             name=user["name"],
             role=user["role"],
-            tenant_id=user["tenant_id"],
-            subscription_status=user["subscription_status"],
+            tenant_id=user.get("tenant_id", ""),
+            subscription_status=user.get("subscription_status", "active"),
             email_verified=user.get("email_verified", False),
             created_at=datetime.fromisoformat(user["created_at"])
         )
