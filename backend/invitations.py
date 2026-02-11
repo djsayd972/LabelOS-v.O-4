@@ -139,7 +139,7 @@ def create_invite_routes(db):
         await db.invitations.insert_one(invitation)
         
         # Generate invite link (frontend URL)
-        frontend_url = "https://workflowpro-47.preview.emergentagent.com"
+        frontend_url = "https://labelmission.preview.emergentagent.com"
         invite_link = f"{frontend_url}/invite/accept?token={invite_token}"
         
         # Send real email
@@ -242,7 +242,7 @@ def create_invite_routes(db):
         await db.invitations.insert_one(invitation)
         
         # Generate invite link
-        frontend_url = "https://workflowpro-47.preview.emergentagent.com"
+        frontend_url = "https://labelmission.preview.emergentagent.com"
         invite_link = f"{frontend_url}/invite/accept?token={invite_token}"
         
         # Send real email
@@ -314,7 +314,7 @@ def create_invite_routes(db):
             }}
         )
         
-        frontend_url = "https://workflowpro-47.preview.emergentagent.com"
+        frontend_url = "https://labelmission.preview.emergentagent.com"
         invite_link = f"{frontend_url}/invite/accept?token={new_token}"
         
         # Send real email

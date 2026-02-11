@@ -213,5 +213,5 @@ Frontend: `/app/frontend/src/components/cockpits/CockpitTodayWidget.js`
 - Strategic Dashboards
 
 ## Access URLs
-- **App**: https://workflowpro-47.preview.emergentagent.com
-- **API**: https://workflowpro-47.preview.emergentagent.com/api
+- **App**: https://labelmission.preview.emergentagent.com
+- **API**: https://labelmission.preview.emergentagent.com/api
