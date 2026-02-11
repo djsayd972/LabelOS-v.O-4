@@ -91,11 +91,14 @@ export const CreativeCockpit = ({ user }) => {
           <p>Assets, validations et workflow créatif</p>
         </div>
         <div className="header-right">
-          <button className="btn-primary-sm" onClick={() => navigate('/assets/upload')}>
+          <button className="btn-primary-sm" onClick={() => navigate('/legal-vault?action=upload')}>
             <Upload size={18} /> Upload Asset
           </button>
         </div>
       </header>
+
+      {/* Today Widget - Assistant Creative */}
+      <CockpitTodayWidget roleName="Assistant Créatif" />
 
       {/* Stats Row */}
       <section className="stats-row">
