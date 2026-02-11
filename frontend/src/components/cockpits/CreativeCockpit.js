@@ -97,8 +97,8 @@ export const CreativeCockpit = ({ user }) => {
         </div>
       </header>
 
-      {/* Today Widget - Assistant Creative */}
-      <CockpitTodayWidget roleName="Assistant Créatif" />
+      {/* Today Widget - Assistant Creative V2 */}
+      <CockpitAssistantV2 />
 
       {/* Stats Row */}
       <section className="stats-row">
