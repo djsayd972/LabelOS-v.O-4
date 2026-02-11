@@ -44,6 +44,7 @@ const CounterPill = ({ label, value, variant = 'default' }) => (
 // Main widget component
 export const CockpitTodayWidget = ({ roleName = 'Assistant' }) => {
   const navigate = useNavigate();
+  const { token } = useAuth();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -51,30 +52,23 @@ export const CockpitTodayWidget = ({ roleName = 'Assistant' }) => {
 
   const API = process.env.REACT_APP_BACKEND_URL;
 
-  const fetchAssistantData = async (isRefresh = false) => {
+  const fetchAssistantData = useCallback(async (isRefresh = false) => {
+    // Use token from Auth context
+    const authToken = token || localStorage.getItem('accessToken');
+    
+    if (!authToken) {
+      setError('Non authentifié');
+      setLoading(false);
+      return;
+    }
+
     if (isRefresh) setRefreshing(true);
     else setLoading(true);
     
     try {
-      // Wait a bit for token to be available after login
-      const token = localStorage.getItem('accessToken');
-      if (!token) {
-        // Retry after a short delay
-        await new Promise(r => setTimeout(r, 1000));
-        const retryToken = localStorage.getItem('accessToken');
-        if (!retryToken) {
-          setError('Non authentifié');
-          setLoading(false);
-          setRefreshing(false);
-          return;
-        }
-      }
-      
-      const finalToken = localStorage.getItem('accessToken');
-
       const response = await fetch(`${API}/api/cockpits/assistant/today`, {
         headers: {
-          'Authorization': `Bearer ${finalToken}`,
+          'Authorization': `Bearer ${authToken}`,
           'Content-Type': 'application/json'
         }
       });
