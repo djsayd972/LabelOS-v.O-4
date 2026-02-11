@@ -134,8 +134,8 @@ export const OpsManagerCockpit = ({ user }) => {
         </div>
       </header>
 
-      {/* Today Widget - Assistant Ops */}
-      <CockpitTodayWidget roleName="Assistant Ops" />
+      {/* Today Widget - Assistant Ops V2 */}
+      <CockpitAssistantV2 />
 
       {/* Stats Row */}
       <section className="stats-row">
