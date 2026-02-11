@@ -124,8 +124,8 @@ export const LabelAdminCockpit = ({ user }) => {
         </div>
       </header>
 
-      {/* Today Widget - Assistant Label */}
-      <CockpitTodayWidget roleName="Assistant Label" />
+      {/* Today Widget - Assistant Label V2 */}
+      <CockpitAssistantV2 />
 
       {/* Pipeline Overview */}
       <section className="pipeline-overview">
