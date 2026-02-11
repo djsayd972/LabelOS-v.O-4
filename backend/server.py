@@ -68,6 +68,7 @@ from enterprise_access import create_enterprise_access_routes
 from demo_data.generator import create_demo_routes
 from communication import create_communication_routes
 from workflow_engine import create_workflow_routes
+from cockpit_assistants import create_cockpit_assistant_routes
 
 # Initialize SaaS routes with db
 auth_router = create_enhanced_auth_routes(db)
