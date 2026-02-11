@@ -3,8 +3,9 @@
  * NOT a chatbot - computed from real workspace data
  */
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../Auth';
 import { 
   AlertTriangle, 
   AlertCircle, 
