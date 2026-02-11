@@ -117,8 +117,8 @@ export const PartnerCockpit = ({ user }) => {
         </div>
       </header>
 
-      {/* Today Widget - Assistant Partenaire */}
-      <CockpitTodayWidget roleName="Assistant Partenaire" />
+      {/* Today Widget - Assistant Partenaire V2 */}
+      <CockpitAssistantV2 />
 
       {/* Access Notice */}
       <div className="access-notice">
