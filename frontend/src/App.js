@@ -52,6 +52,10 @@ import "@/components/entry/PendingRequestInbox.css";
 import { CockpitRouter } from "@/components/cockpits";
 import "@/components/cockpits/CockpitStyles.css";
 
+// AI Chat Assistant
+import { GlobalAIChat } from "@/components/ai";
+import "@/components/ai/AIChatAssistant.css";
+
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
 // ============== API HELPERS ==============
