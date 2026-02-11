@@ -135,7 +135,13 @@ Major upgrade from V1 to V2 with complete "cockpit assistant" system:
 
 ## Key API Endpoints
 
-### Cockpit Assistant (NEW)
+### Cockpit Assistant V2 (NEW - Feb 2026)
+- `GET /api/cockpits/v2/assistant` - Complete assistant with missions, risks, actions
+- `POST /api/cockpits/v2/handoffs` - Create handoff between departments
+- `POST /api/cockpits/v2/handoffs/{id}/accept` - Accept pending handoff
+- `GET /api/cockpits/v2/daily-closure` - Daily closure summary
+
+### Cockpit Assistant V1 (Legacy)
 - `GET /api/cockpits/assistant/today` - Get role-specific assistant messages
 
 ### Enterprise Access
