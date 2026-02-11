@@ -382,6 +382,13 @@ export const AIChatAssistant = ({
 
 // Global floating chat wrapper (for App.js)
 export const GlobalAIChat = () => {
+  const { isAuthenticated, token } = useAuth();
+  
+  // Only show for authenticated users
+  if (!isAuthenticated || !token) {
+    return null;
+  }
+  
   return <AIChatAssistant embedded={false} defaultOpen={false} />;
 };
 
