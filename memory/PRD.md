@@ -3,7 +3,7 @@
 ## Original Problem Statement
 Build LabelOS as a professional SaaS music label management platform with workspace-based multi-tenancy, artist collaboration, modular architecture, and enterprise-grade security.
 
-**Latest Priority (Dec 2025)**: Transform LabelOS into a controlled multi-workspace operating system with professional access-controlled membership architecture. Users belong to workspaces via memberships, trial is workspace-level only, admin controls all access with no uncontrolled self-deletion.
+**Latest Priority (Feb 2026)**: Transform LabelOS into a controlled multi-workspace operating system with professional access-controlled membership architecture. Each cockpit = a workstation with a deterministic department assistant.
 
 ## Architecture Overview
 
@@ -68,7 +68,35 @@ Build LabelOS as a professional SaaS music label management platform with worksp
 - Risk detection API: `/api/workflow/risks/deadlines`
 - Workflow templates system
 - Frontend `RiskAlerts.js` component integrated into `OpsManagerCockpit.js`
-- Shows overdue tasks, releases at risk, and upcoming deadlines
+
+### ✅ P0 — Cockpit Assistant Widgets (Complete - Feb 2026)
+**"Today" Widget - Deterministic Department Assistants**
+
+Each cockpit now has a compact widget at the top showing:
+- Role-specific actionable messages (not a chatbot - computed from real data)
+- CTA buttons linking to relevant pages
+- Counters showing key metrics for the role
+
+Backend: `/app/backend/cockpit_assistants.py`
+- `GET /api/cockpits/assistant/today` returns role-specific messages
+- Audit-logged with `ASSISTANT_TODAY_VIEWED`
+- Tenant-isolated queries
+
+Frontend: `/app/frontend/src/components/cockpits/CockpitTodayWidget.js`
+- Integrated into all 7 cockpits
+- Role-specific counters and messages
+- Refresh button + auto-refresh every 5 minutes
+
+**Role-Specific Messages:**
+| Role | Example Messages |
+|------|-----------------|
+| SYSTEM_ADMIN | Pending approvals, suspended users, session anomalies, overdue tasks |
+| LABEL_ADMIN | Releases needing QC, ready releases, pending approvals, upcoming releases |
+| OPS_MANAGER | Overdue tasks, my tasks, today's events, ready releases |
+| CREATIVE_USER | Tasks due soon, overdue tasks, accessible documents |
+| ARTIST_USER | Next release countdown, QC issues, my tasks |
+| FINANCE_RESTRICT | My tasks, finance tasks, legal documents |
+| PARTNER_VIEW | Shared documents, visible projects |
 
 ### 🟡 Phase 6: Human Error Safety (Upcoming)
 - Undo actions
@@ -79,7 +107,7 @@ Build LabelOS as a professional SaaS music label management platform with worksp
 
 ### Admin Account
 - **Email**: factorymaker.records@gmail.com
-- **Password**: LabelOS2025
+- **Password**: (User's password)
 
 ### Role-Based Test Accounts (All same password: `TestLabelOS2025!`)
 | Role | Email | Department |
@@ -93,6 +121,9 @@ Build LabelOS as a professional SaaS music label management platform with worksp
 | PARTNER_VIEW | partner@labelos.io | Partenaires |
 
 ## Key API Endpoints
+
+### Cockpit Assistant (NEW)
+- `GET /api/cockpits/assistant/today` - Get role-specific assistant messages
 
 ### Enterprise Access
 - `POST /api/enterprise/request-access` - Submit join request
@@ -121,6 +152,7 @@ Build LabelOS as a professional SaaS music label management platform with worksp
 
 ### Backend
 - `/app/backend/server.py` - Main server with all routers
+- `/app/backend/cockpit_assistants.py` - Cockpit assistant API (NEW)
 - `/app/backend/auth_enhanced.py` - Authentication with system_role support
 - `/app/backend/enterprise_access.py` - Enterprise access control
 - `/app/backend/workspace_membership.py` - Membership management with department
@@ -129,9 +161,13 @@ Build LabelOS as a professional SaaS music label management platform with worksp
 
 ### Frontend
 - `/app/frontend/src/components/cockpits/` - Role-specific cockpits
+- `/app/frontend/src/components/cockpits/CockpitTodayWidget.js` - Today widget (NEW)
 - `/app/frontend/src/components/entry/` - Onboarding flow
 - `/app/frontend/src/components/workflow/RiskAlerts.js` - Risk alerts component
 - `/app/frontend/src/components/communication/` - Communication components
+
+### Tests
+- `/app/backend/tests/test_cockpit_assistants.py` - 10 tests for cockpit assistants
 
 ## Database Collections
 
@@ -147,6 +183,7 @@ Build LabelOS as a professional SaaS music label management platform with worksp
 - `workflows` - Workflow automations
 - `workflow_logs` - Execution logs
 - `access_requests` - Join requests
+- `audit_logs` - All audit events including ASSISTANT_TODAY_VIEWED
 
 ## Known Issues
 
@@ -156,24 +193,19 @@ Build LabelOS as a professional SaaS music label management platform with worksp
 
 ## Remaining Work
 
-### P0 - Flesh Out Role Cockpits
-The 7 cockpit components need to be populated with their respective modules:
-- Label Admin: Release pipeline, team management
-- Ops Manager: Task board, logistics ✅ (RiskAlerts added)
-- Creative: Project overview, deliverables
-- Artist: My tasks, my releases
-- Finance: Financial overview
-- Partner: Shared content view
+### P1 - Notification Center Réel
+- Alertes → priorités → file d'attente
+- Actions depuis les notifications
 
-### P1 - Create Access in Team Matrix
-Implement direct access link creation from Team Matrix page
+### P2 - Department Workflow
+- Comment chaque département travaille en chaîne
+- Handoffs automatiques
 
-### P1 - Phase 6: Human Error Safety
+### P3 - Human Safety (Phase 6)
 - Undo actions
-- Soft delete
-- Recovery center
+- Soft delete + Recovery center
 
-### P2+ Future Phases
+### P4+ Future Phases
 - Stripe Billing integration
 - Royalties Engine
 - Sync Engine
