@@ -538,6 +538,9 @@ app.include_router(workflow_router)
 # Include Cockpit Assistant router (department assistants)
 app.include_router(cockpit_assistant_router)
 
+# Include Cockpit Assistant V2 router (enhanced with missions, risks, handoffs)
+app.include_router(cockpit_v2_router)
+
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
