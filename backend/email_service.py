@@ -1,5 +1,6 @@
 # Email Service for LabelOS
 # Real email sending using Resend API
+# In INTERNAL mode (no RESEND_API_KEY), emails are logged but not sent
 
 import os
 import asyncio
@@ -12,12 +13,18 @@ load_dotenv()
 
 logger = logging.getLogger(__name__)
 
-# Initialize Resend
-resend.api_key = os.environ.get("RESEND_API_KEY")
+# Initialize Resend (optional - may be empty in INTERNAL mode)
+RESEND_API_KEY = os.environ.get("RESEND_API_KEY", "").strip()
+resend.api_key = RESEND_API_KEY if RESEND_API_KEY else None
 SENDER_EMAIL = os.environ.get("SENDER_EMAIL", "onboarding@resend.dev")
 
+# Check if email service is available
+EMAIL_ENABLED = bool(RESEND_API_KEY)
+if not EMAIL_ENABLED:
+    logger.warning("RESEND_API_KEY not configured - emails will be logged only (INTERNAL mode)")
+
 class EmailService:
-    """Real email service using Resend"""
+    """Real email service using Resend - gracefully degrades in INTERNAL mode"""
     
     @staticmethod
     async def send_email(
@@ -26,7 +33,13 @@ class EmailService:
         html_content: str,
         text_content: Optional[str] = None
     ) -> dict:
-        """Send an email using Resend API"""
+        """Send an email using Resend API (or log if not configured)"""
+        
+        # If Resend not configured, just log the email
+        if not EMAIL_ENABLED:
+            logger.info(f"[EMAIL DISABLED] Would send to {to_email}: {subject}")
+            return {"success": True, "email_id": "disabled", "mode": "internal"}
+        
         params = {
             "from": f"LabelOS <{SENDER_EMAIL}>",
             "to": [to_email],
