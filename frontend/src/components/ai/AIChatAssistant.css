@@ -18,7 +18,7 @@
   cursor: pointer;
   box-shadow: 0 4px 20px rgba(139, 92, 246, 0.4);
   transition: all 0.3s ease;
-  z-index: 1000;
+  z-index: 9999;
 }
 
 .ai-chat-fab:hover {
