@@ -88,14 +88,19 @@ export const CockpitTodayWidget = ({ roleName = 'Assistant' }) => {
       setLoading(false);
       setRefreshing(false);
     }
-  };
+  }, [API, token]);
 
   useEffect(() => {
-    fetchAssistantData();
+    // Only fetch when we have a token
+    if (token) {
+      fetchAssistantData();
+    }
     // Refresh every 5 minutes
-    const interval = setInterval(() => fetchAssistantData(true), 5 * 60 * 1000);
+    const interval = setInterval(() => {
+      if (token) fetchAssistantData(true);
+    }, 5 * 60 * 1000);
     return () => clearInterval(interval);
-  }, []);
+  }, [token, fetchAssistantData]);
 
   const handleCTA = (href) => {
     if (href.startsWith('http')) {
