@@ -8,11 +8,11 @@ import { useAuth } from '../Auth';
 import { PendingRequestInbox } from '../entry/PendingRequestInbox';
 import { DemoDataControl } from '../templates';
 import { NotificationsCenter, ActivityFeed } from '../communication';
-import { CockpitTodayWidget } from './CockpitTodayWidget';
+import { CockpitAssistantV2 } from './CockpitAssistantV2';
 import '../templates/DemoDataControl.css';
 import '../communication/NotificationsCenter.css';
 import '../communication/ActivityFeed.css';
-import './CockpitTodayWidget.css';
+import './CockpitAssistantV2.css';
 import { 
   Shield, Users, Activity, Settings, Bell, AlertTriangle,
   CheckCircle, Clock, TrendingUp, Lock, FileText, Database
