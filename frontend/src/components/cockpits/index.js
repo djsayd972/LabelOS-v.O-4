@@ -2,6 +2,7 @@
 // Export all cockpit components
 
 export { CockpitRouter } from './CockpitRouter';
+export { CockpitTodayWidget } from './CockpitTodayWidget';
 export { SystemAdminCockpit } from './SystemAdminCockpit';
 export { LabelAdminCockpit } from './LabelAdminCockpit';
 export { OpsManagerCockpit } from './OpsManagerCockpit';
