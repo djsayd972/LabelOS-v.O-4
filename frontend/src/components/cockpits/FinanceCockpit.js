@@ -5,6 +5,8 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../Auth';
+import { CockpitTodayWidget } from './CockpitTodayWidget';
+import './CockpitTodayWidget.css';
 import { 
   DollarSign, TrendingUp, TrendingDown, FileText, 
   AlertCircle, Calendar, PieChart, ArrowRight, Lock
