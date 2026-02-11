@@ -10,6 +10,8 @@ import {
   ArrowRight, Flag, Truck, ListTodo, Target
 } from 'lucide-react';
 import { RiskAlerts } from '../workflow/RiskAlerts';
+import { CockpitTodayWidget } from './CockpitTodayWidget';
+import './CockpitTodayWidget.css';
 import './CockpitStyles.css';
 
 const API_URL = process.env.REACT_APP_BACKEND_URL;
