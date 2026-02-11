@@ -129,6 +129,9 @@ export const ArtistCockpit = ({ user }) => {
         </div>
       </header>
 
+      {/* Today Widget - Assistant Artiste */}
+      <CockpitTodayWidget roleName="Assistant Artiste" />
+
       {/* Stats */}
       <section className="artist-stats">
         <ArtistStat icon={Disc} value={stats.totalReleases} label="Releases" />
