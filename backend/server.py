@@ -154,6 +154,9 @@ cockpit_assistant_router = create_cockpit_assistant_routes(db)
 # Initialize Cockpit Assistant V2 routes (enhanced assistants with missions, risks, handoffs)
 cockpit_v2_router = create_cockpit_v2_routes(db)
 
+# Initialize AI Chat routes (conversational assistant powered by Claude)
+ai_chat_router = create_ai_chat_routes(db)
+
 # ============== MODELS ==============
 
 class ArtistBase(BaseModel):
