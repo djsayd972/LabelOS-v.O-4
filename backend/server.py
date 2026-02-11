@@ -146,6 +146,9 @@ communication_router = create_communication_routes(db, get_current_user_required
 # Initialize Workflow Engine routes (automation, triggers, analytics)
 workflow_router = create_workflow_routes(db, get_current_user_required)
 
+# Initialize Cockpit Assistant routes (department assistants)
+cockpit_assistant_router = create_cockpit_assistant_routes(db)
+
 # ============== MODELS ==============
 
 class ArtistBase(BaseModel):
