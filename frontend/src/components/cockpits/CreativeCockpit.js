@@ -5,8 +5,8 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../Auth';
-import { CockpitTodayWidget } from './CockpitTodayWidget';
-import './CockpitTodayWidget.css';
+import { CockpitAssistantV2 } from './CockpitAssistantV2';
+import './CockpitAssistantV2.css';
 import { 
   Image, FileAudio, Video, CheckCircle, Clock, 
   MessageSquare, Upload, Palette, ArrowRight
