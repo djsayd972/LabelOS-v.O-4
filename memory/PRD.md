@@ -69,34 +69,47 @@ Build LabelOS as a professional SaaS music label management platform with worksp
 - Workflow templates system
 - Frontend `RiskAlerts.js` component integrated into `OpsManagerCockpit.js`
 
-### ✅ P0 — Cockpit Assistant Widgets (Complete - Feb 2026)
-**"Today" Widget - Deterministic Department Assistants**
+### ✅ P0 — Cockpit Assistant Widgets V2 (Complete - Feb 2026)
+**"Aujourd'hui" Widget - Full Department Assistants with Missions, Risks, Actions**
 
-Each cockpit now has a compact widget at the top showing:
-- Role-specific actionable messages (not a chatbot - computed from real data)
-- CTA buttons linking to relevant pages
-- Counters showing key metrics for the role
+Major upgrade from V1 to V2 with complete "cockpit assistant" system:
 
-Backend: `/app/backend/cockpit_assistants.py`
-- `GET /api/cockpits/assistant/today` returns role-specific messages
-- Audit-logged with `ASSISTANT_TODAY_VIEWED`
-- Tenant-isolated queries
+**Backend V2**: `/app/backend/cockpit_assistants_v2.py`
+- `GET /api/cockpits/v2/assistant` - Complete assistant data with missions, risks, actions
+- `POST /api/cockpits/v2/handoffs` - Create handoff between departments
+- `POST /api/cockpits/v2/handoffs/{id}/accept` - Accept pending handoff
+- `GET /api/cockpits/v2/daily-closure` - Daily closure summary with audit logs
 
-Frontend: `/app/frontend/src/components/cockpits/CockpitTodayWidget.js`
-- Integrated into all 7 cockpits
-- Role-specific counters and messages
-- Refresh button + auto-refresh every 5 minutes
+**Frontend V2**: `/app/frontend/src/components/cockpits/CockpitAssistantV2.js`
+- **Missions Tab**: Role-specific daily missions with P0/P1/P2 priority badges and status
+- **Risks Tab**: Severity-based alerts (critical, warning, info) with CTAs
+- **Actions Tab**: Quick action buttons navigating to key pages
+- **Counters Row**: Role-specific metrics with warning/critical highlighting
+- **Handoffs Section**: Pending transfers between departments
+- **Footer**: Workspace name, department badge, timestamp
 
-**Role-Specific Messages:**
-| Role | Example Messages |
-|------|-----------------|
-| SYSTEM_ADMIN | Pending approvals, suspended users, session anomalies, overdue tasks |
-| LABEL_ADMIN | Releases needing QC, ready releases, pending approvals, upcoming releases |
-| OPS_MANAGER | Overdue tasks, my tasks, today's events, ready releases |
-| CREATIVE_USER | Tasks due soon, overdue tasks, accessible documents |
-| ARTIST_USER | Next release countdown, QC issues, my tasks |
-| FINANCE_RESTRICT | My tasks, finance tasks, legal documents |
-| PARTNER_VIEW | Shared documents, visible projects |
+**Role-Specific Features:**
+| Role | Greeting | Key Counters | Sample Missions |
+|------|----------|--------------|-----------------|
+| SYSTEM_ADMIN | "Bonjour Chef" | Active members, Sessions, Overdue tasks | Security audit, Pending approvals |
+| LABEL_ADMIN | "Bonjour Admin" | Releases pending, Total artists, Active tasks | Validate releases, Send to DSP |
+| OPS_MANAGER | "Bonjour Ops" | My tasks, Overdue, Today events | Handle overdue, Distribute releases |
+| CREATIVE_USER | "Bonjour Créatif" | Tasks due, Covers needed | Deliver tasks, Create covers |
+| ARTIST_USER | "Salut" | My releases, My tasks | Complete metadata, Next release |
+| FINANCE_RESTRICT | "Bonjour Finance" | Finance tasks, Documents | Process finance items |
+| PARTNER_VIEW | "Bienvenue" | Shared documents, Projects | View shared content |
+
+**Handoff System**: 
+- Departments can transfer work to each other
+- Receiving department sees pending handoffs in widget
+- Accept button to acknowledge receipt
+- Audit logged for traceability
+
+**Daily Closure**:
+- Summary of day's activity
+- Action breakdown by type
+- Unique active users count
+- Department summaries
 
 ### 🟡 Phase 6: Human Error Safety (Upcoming)
 - Undo actions
