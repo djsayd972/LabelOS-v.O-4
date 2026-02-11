@@ -128,11 +128,14 @@ export const OpsManagerCockpit = ({ user }) => {
           <p>Gestion des tâches, délais et production</p>
         </div>
         <div className="header-right">
-          <button className="btn-primary-sm" onClick={() => navigate('/pms/tasks/new')}>
+          <button className="btn-primary-sm" onClick={() => navigate('/pms?tab=tasks')}>
             <ListTodo size={18} /> Nouvelle Tâche
           </button>
         </div>
       </header>
+
+      {/* Today Widget - Assistant Ops */}
+      <CockpitTodayWidget roleName="Assistant Ops" />
 
       {/* Stats Row */}
       <section className="stats-row">
