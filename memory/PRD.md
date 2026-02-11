@@ -171,7 +171,8 @@ Major upgrade from V1 to V2 with complete "cockpit assistant" system:
 
 ### Backend
 - `/app/backend/server.py` - Main server with all routers
-- `/app/backend/cockpit_assistants.py` - Cockpit assistant API (NEW)
+- `/app/backend/cockpit_assistants_v2.py` - Cockpit assistant V2 API (NEW)
+- `/app/backend/cockpit_assistants.py` - Cockpit assistant V1 API
 - `/app/backend/auth_enhanced.py` - Authentication with system_role support
 - `/app/backend/enterprise_access.py` - Enterprise access control
 - `/app/backend/workspace_membership.py` - Membership management with department
@@ -180,7 +181,9 @@ Major upgrade from V1 to V2 with complete "cockpit assistant" system:
 
 ### Frontend
 - `/app/frontend/src/components/cockpits/` - Role-specific cockpits
-- `/app/frontend/src/components/cockpits/CockpitTodayWidget.js` - Today widget (NEW)
+- `/app/frontend/src/components/cockpits/CockpitAssistantV2.js` - Assistant V2 widget (NEW)
+- `/app/frontend/src/components/cockpits/CockpitAssistantV2.css` - V2 widget styles (NEW)
+- `/app/frontend/src/components/cockpits/CockpitTodayWidget.js` - V1 widget (legacy)
 - `/app/frontend/src/components/entry/` - Onboarding flow
 - `/app/frontend/src/components/workflow/RiskAlerts.js` - Risk alerts component
 - `/app/frontend/src/components/communication/` - Communication components
