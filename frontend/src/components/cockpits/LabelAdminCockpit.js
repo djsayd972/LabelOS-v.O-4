@@ -118,25 +118,28 @@ export const LabelAdminCockpit = ({ user }) => {
           <p>Pipeline de releases et gestion d'équipe</p>
         </div>
         <div className="header-right">
-          <button className="btn-primary-sm" onClick={() => navigate('/pms/releases/new')}>
+          <button className="btn-primary-sm" onClick={() => navigate('/dsp-ops')}>
             <Music size={18} /> Nouvelle Release
           </button>
         </div>
       </header>
 
+      {/* Today Widget - Assistant Label */}
+      <CockpitTodayWidget roleName="Assistant Label" />
+
       {/* Pipeline Overview */}
       <section className="pipeline-overview">
         <h2>Pipeline des Releases</h2>
         <div className="pipeline-stages">
-          <PipelineStage name="Brouillon" count={pipelineStats.draft} color="gray" onClick={() => navigate('/pms/releases?status=DRAFT')} />
+          <PipelineStage name="Brouillon" count={pipelineStats.draft} color="gray" onClick={() => navigate('/dsp-ops?status=DRAFT')} />
           <ArrowRight size={20} className="pipeline-arrow" />
-          <PipelineStage name="En cours" count={pipelineStats.inProgress} color="blue" onClick={() => navigate('/pms/releases?status=IN_PROGRESS')} />
+          <PipelineStage name="En cours" count={pipelineStats.inProgress} color="blue" onClick={() => navigate('/dsp-ops?status=IN_PROGRESS')} />
           <ArrowRight size={20} className="pipeline-arrow" />
-          <PipelineStage name="Review" count={pipelineStats.review} color="orange" onClick={() => navigate('/pms/releases?status=REVIEW')} />
+          <PipelineStage name="Review" count={pipelineStats.review} color="orange" onClick={() => navigate('/dsp-ops?status=REVIEW')} />
           <ArrowRight size={20} className="pipeline-arrow" />
-          <PipelineStage name="Planifié" count={pipelineStats.scheduled} color="purple" onClick={() => navigate('/pms/releases?status=SCHEDULED')} />
+          <PipelineStage name="Planifié" count={pipelineStats.scheduled} color="purple" onClick={() => navigate('/dsp-ops?status=SCHEDULED')} />
           <ArrowRight size={20} className="pipeline-arrow" />
-          <PipelineStage name="Sorti" count={pipelineStats.released} color="green" onClick={() => navigate('/pms/releases?status=RELEASED')} />
+          <PipelineStage name="Sorti" count={pipelineStats.released} color="green" onClick={() => navigate('/dsp-ops?status=RELEASED')} />
         </div>
         <div className="pipeline-summary">
           <span><strong>{totalActive}</strong> releases actives</span>
