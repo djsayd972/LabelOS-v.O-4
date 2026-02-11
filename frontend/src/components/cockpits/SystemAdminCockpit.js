@@ -130,6 +130,10 @@ export const SystemAdminCockpit = ({ user }) => {
         </div>
       </header>
 
+      {/* Today Widget - Assistant Admin */}
+      <CockpitTodayWidget roleName="Assistant Admin" />
+      </header>
+
       {/* Stats Row */}
       <section className="stats-row">
         <StatCard icon={Users} label="Membres" value={stats.totalMembers} color="blue" />
