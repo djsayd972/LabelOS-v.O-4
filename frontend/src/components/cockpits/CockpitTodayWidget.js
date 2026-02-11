@@ -55,15 +55,25 @@ export const CockpitTodayWidget = ({ roleName = 'Assistant' }) => {
     else setLoading(true);
     
     try {
+      // Wait a bit for token to be available after login
       const token = localStorage.getItem('accessToken');
       if (!token) {
-        setError('Non authentifié');
-        return;
+        // Retry after a short delay
+        await new Promise(r => setTimeout(r, 1000));
+        const retryToken = localStorage.getItem('accessToken');
+        if (!retryToken) {
+          setError('Non authentifié');
+          setLoading(false);
+          setRefreshing(false);
+          return;
+        }
       }
+      
+      const finalToken = localStorage.getItem('accessToken');
 
       const response = await fetch(`${API}/api/cockpits/assistant/today`, {
         headers: {
-          'Authorization': `Bearer ${token}`,
+          'Authorization': `Bearer ${finalToken}`,
           'Content-Type': 'application/json'
         }
       });
