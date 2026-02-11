@@ -18,8 +18,13 @@ from auth import decode_token, security
 
 billing_router = APIRouter(prefix="/api/billing", tags=["billing"])
 
-# Stripe Configuration
-STRIPE_API_KEY = os.environ.get('STRIPE_API_KEY', 'sk_test_emergent')
+# Stripe Configuration (optional in INTERNAL mode)
+STRIPE_API_KEY = os.environ.get('STRIPE_API_KEY', '').strip()
+BILLING_ENABLED = bool(STRIPE_API_KEY)
+
+if not BILLING_ENABLED:
+    import logging
+    logging.getLogger(__name__).warning("STRIPE_API_KEY not configured - billing disabled (INTERNAL mode)")
 
 # ============== SUBSCRIPTION PLANS ==============
 SUBSCRIPTION_PLANS = {
