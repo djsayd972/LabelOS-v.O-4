@@ -106,7 +106,19 @@ export const PartnerCockpit = ({ user }) => {
           <h1>Bienvenue, {user?.name}</h1>
           <p>Accès en lecture seule aux projets partagés</p>
         </div>
+        <div className="header-right">
+          <a 
+            href="mailto:contact@labelos.io?subject=Contact%20Partenaire" 
+            className="btn-secondary-sm"
+            data-testid="contact-label-btn"
+          >
+            <Mail size={16} /> Contacter le Label
+          </a>
+        </div>
       </header>
+
+      {/* Today Widget - Assistant Partenaire */}
+      <CockpitTodayWidget roleName="Assistant Partenaire" />
 
       {/* Access Notice */}
       <div className="access-notice">
