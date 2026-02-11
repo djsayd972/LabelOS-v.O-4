@@ -338,6 +338,16 @@ def create_enhanced_auth_routes(db):
         }
         await db.sessions.insert_one(session)
         
+        # Cleanup: Keep only last 5 sessions per user, delete older ones
+        user_sessions = await db.sessions.find(
+            {"user_id": user_id, "revoked": False},
+            {"_id": 0, "id": 1, "created_at": 1}
+        ).sort("created_at", -1).to_list(100)
+        
+        if len(user_sessions) > 5:
+            old_session_ids = [s["id"] for s in user_sessions[5:]]
+            await db.sessions.delete_many({"id": {"$in": old_session_ids}})
+        
         # Create tokens
         access_token = create_access_token(user_id, user["email"], user["role"], tenant_id, session_id)
         refresh_token = create_refresh_token(user_id, session_id)
