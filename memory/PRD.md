@@ -162,6 +162,12 @@ Major upgrade from V1 to V2 with complete "cockpit assistant" system:
 
 ## Key API Endpoints
 
+### AI Chat (NEW - Feb 2026)
+- `POST /api/ai/chat` - Send message to AI assistant
+- `GET /api/ai/conversations` - List user's conversations  
+- `GET /api/ai/conversations/{id}/messages` - Get conversation messages
+- `DELETE /api/ai/conversations/{id}` - Delete conversation
+
 ### Cockpit Assistant V2 (NEW - Feb 2026)
 - `GET /api/cockpits/v2/assistant` - Complete assistant with missions, risks, actions
 - `POST /api/cockpits/v2/handoffs` - Create handoff between departments
