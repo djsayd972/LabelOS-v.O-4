@@ -1233,6 +1233,7 @@ const AppWithAuth = () => {
           <WorkspaceModeProvider>
             <AppRoutes />
             <CookieBanner />
+            <GlobalAIChat />
           </WorkspaceModeProvider>
         </AuthProvider>
       </I18nProvider>
