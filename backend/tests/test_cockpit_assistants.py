@@ -134,6 +134,8 @@ class TestCockpitAssistantAPI:
         # Set up mock for overdue tasks
         mock_db.tasks.count_documents = AsyncMock(return_value=3)
         mock_db.pms_tasks.count_documents = AsyncMock(return_value=2)
+        mock_db.pms_planning.count_documents = AsyncMock(return_value=0)
+        mock_db.releases.count_documents = AsyncMock(return_value=0)
         
         generator = AssistantMessageGenerator(
             db=mock_db,
