@@ -114,8 +114,8 @@ export const FinanceCockpit = ({ user }) => {
         </div>
       </header>
 
-      {/* Today Widget - Assistant Finance */}
-      <CockpitTodayWidget roleName="Assistant Finance" />
+      {/* Today Widget - Assistant Finance V2 */}
+      <CockpitAssistantV2 />
 
       {/* Summary Stats */}
       <section className="finance-summary">
