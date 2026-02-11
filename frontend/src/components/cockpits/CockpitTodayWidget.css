@@ -1,0 +1,293 @@
+/* LabelOS - Cockpit Today Widget Styles */
+
+.cockpit-today-widget {
+  background: linear-gradient(135deg, rgba(30, 30, 40, 0.95) 0%, rgba(20, 20, 30, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.cockpit-today-widget.loading,
+.cockpit-today-widget.error {
+  min-height: 120px;
+}
+
+/* Header */
+.cockpit-today-widget .widget-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.cockpit-today-widget .header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.cockpit-today-widget .header-left h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.cockpit-today-widget .sunrise-icon {
+  color: #FFB347;
+  filter: drop-shadow(0 0 4px rgba(255, 179, 71, 0.4));
+}
+
+.cockpit-today-widget .assistant-name {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+  padding: 0.2rem 0.6rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+}
+
+.cockpit-today-widget .refresh-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 0.4rem;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.5);
+  transition: all 0.2s ease;
+}
+
+.cockpit-today-widget .refresh-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+}
+
+.cockpit-today-widget .refresh-btn.refreshing {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Loading & Error States */
+.cockpit-today-widget .widget-loading,
+.cockpit-today-widget .widget-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.cockpit-today-widget .widget-error {
+  color: #FF6B6B;
+}
+
+.cockpit-today-widget .retry-btn {
+  background: rgba(255, 107, 107, 0.15);
+  border: 1px solid rgba(255, 107, 107, 0.3);
+  color: #FF6B6B;
+  padding: 0.3rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s ease;
+}
+
+.cockpit-today-widget .retry-btn:hover {
+  background: rgba(255, 107, 107, 0.25);
+}
+
+/* Counters Row */
+.cockpit-today-widget .counters-row {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.cockpit-today-widget .counter-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  min-width: 80px;
+}
+
+.cockpit-today-widget .counter-pill .counter-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.cockpit-today-widget .counter-pill .counter-label {
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.cockpit-today-widget .counter-pill.warning .counter-value {
+  color: #FFB347;
+}
+
+.cockpit-today-widget .counter-pill.critical .counter-value {
+  color: #FF6B6B;
+}
+
+.cockpit-today-widget .counter-pill.success .counter-value {
+  color: #4ADE80;
+}
+
+/* Messages List */
+.cockpit-today-widget .messages-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.cockpit-today-widget .message-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.85rem;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 10px;
+  border-left: 3px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.cockpit-today-widget .message-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.cockpit-today-widget .message-item.severity-critical {
+  border-left-color: #FF6B6B;
+  background: rgba(255, 107, 107, 0.05);
+}
+
+.cockpit-today-widget .message-item.severity-warning {
+  border-left-color: #FFB347;
+  background: rgba(255, 179, 71, 0.05);
+}
+
+.cockpit-today-widget .message-item.severity-info {
+  border-left-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Severity Badges */
+.cockpit-today-widget .severity-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.cockpit-today-widget .severity-badge.badge-critical {
+  background: rgba(255, 107, 107, 0.15);
+  color: #FF6B6B;
+}
+
+.cockpit-today-widget .severity-badge.badge-warning {
+  background: rgba(255, 179, 71, 0.15);
+  color: #FFB347;
+}
+
+.cockpit-today-widget .severity-badge.badge-info {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.cockpit-today-widget .message-text {
+  flex: 1;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.4;
+}
+
+/* CTA Button */
+.cockpit-today-widget .cta-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.cockpit-today-widget .cta-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Footer */
+.cockpit-today-widget .widget-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.cockpit-today-widget .workspace-name {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.cockpit-today-widget .department-badge {
+  font-size: 0.7rem;
+  color: rgba(138, 180, 255, 0.8);
+  padding: 0.15rem 0.5rem;
+  background: rgba(138, 180, 255, 0.1);
+  border-radius: 4px;
+}
+
+/* Spin animation */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.cockpit-today-widget .spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .cockpit-today-widget {
+    padding: 1rem;
+  }
+  
+  .cockpit-today-widget .counters-row {
+    justify-content: center;
+  }
+  
+  .cockpit-today-widget .counter-pill {
+    min-width: 70px;
+    padding: 0.4rem 0.75rem;
+  }
+  
+  .cockpit-today-widget .message-item {
+    flex-wrap: wrap;
+  }
+  
+  .cockpit-today-widget .cta-btn {
+    margin-left: auto;
+    margin-top: 0.5rem;
+  }
+}
