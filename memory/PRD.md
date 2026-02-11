@@ -215,6 +215,8 @@ Major upgrade from V1 to V2 with complete "cockpit assistant" system:
 
 ### Frontend
 - `/app/frontend/src/components/cockpits/` - Role-specific cockpits
+- `/app/frontend/src/components/ai/AIChatAssistant.js` - AI Chat component (NEW)
+- `/app/frontend/src/components/ai/AIChatAssistant.css` - AI Chat styles (NEW)
 - `/app/frontend/src/components/cockpits/CockpitAssistantV2.js` - Assistant V2 widget (NEW)
 - `/app/frontend/src/components/cockpits/CockpitAssistantV2.css` - V2 widget styles (NEW)
 - `/app/frontend/src/components/cockpits/CockpitTodayWidget.js` - V1 widget (legacy)
