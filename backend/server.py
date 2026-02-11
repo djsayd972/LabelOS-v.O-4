@@ -531,6 +531,9 @@ app.include_router(communication_router)
 # Include Workflow Engine router (automation, triggers, analytics)
 app.include_router(workflow_router)
 
+# Include Cockpit Assistant router (department assistants)
+app.include_router(cockpit_assistant_router)
+
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
