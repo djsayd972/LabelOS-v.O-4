@@ -204,6 +204,7 @@ Major upgrade from V1 to V2 with complete "cockpit assistant" system:
 
 ### Backend
 - `/app/backend/server.py` - Main server with all routers
+- `/app/backend/ai_chat.py` - AI Chat Assistant API (NEW)
 - `/app/backend/cockpit_assistants_v2.py` - Cockpit assistant V2 API (NEW)
 - `/app/backend/cockpit_assistants.py` - Cockpit assistant V1 API
 - `/app/backend/auth_enhanced.py` - Authentication with system_role support
