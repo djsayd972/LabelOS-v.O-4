@@ -5,8 +5,8 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../Auth';
-import { CockpitTodayWidget } from './CockpitTodayWidget';
-import './CockpitTodayWidget.css';
+import { CockpitAssistantV2 } from './CockpitAssistantV2';
+import './CockpitAssistantV2.css';
 import { 
   Music, Disc, TrendingUp, Calendar, MessageCircle,
   Play, Clock, CheckCircle, ArrowRight, Headphones
