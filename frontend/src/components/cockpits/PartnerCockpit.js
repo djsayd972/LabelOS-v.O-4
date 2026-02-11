@@ -5,9 +5,11 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../Auth';
+import { CockpitTodayWidget } from './CockpitTodayWidget';
+import './CockpitTodayWidget.css';
 import { 
   Eye, FolderKanban, Music, FileText, Calendar,
-  Clock, Users, ArrowRight, ExternalLink
+  Clock, Users, ArrowRight, ExternalLink, Mail
 } from 'lucide-react';
 import './CockpitStyles.css';
 
