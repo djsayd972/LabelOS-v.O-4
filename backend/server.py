@@ -783,6 +783,9 @@ app.include_router(onboarding_router)
 # Include Phase 10 Production Readiness router
 app.include_router(production_router)
 
+# Include Telemetry router (Field Testing)
+app.include_router(telemetry_router)
+
 # Add Error Boundary Middleware (Phase 10) - catches all unhandled exceptions
 app.add_middleware(ErrorBoundaryMiddleware, db=db)
 
