@@ -294,9 +294,73 @@ Un export LCX est un bundle ZIP contenant :
 
 ---
 
-## Partie 5 : Sécurité & Confidentialité
+## Partie 5 : Gouvernance & Doctrine
 
-### 5.1 Sécurité des données
+### 5.1 Les 5 Principes Fondateurs
+
+LabelOS repose sur une doctrine immuable qui guide toutes les décisions :
+
+| Principe | Description | Implication |
+|----------|-------------|-------------|
+| **Souveraineté** | Vos données vous appartiennent | Export garanti, pas de lock-in |
+| **Résilience** | Le système survit aux individus | Documentation, procédures, traçabilité |
+| **Auditabilité** | Chaque action est traçable | Log immuable, exports certifiés |
+| **Simplicité** | Un outil complexe est inutilisé | UX épurée, fonctions essentielles |
+| **Pérennité** | Construit pour 10 ans | Architecture stable, formats ouverts |
+
+### 5.2 Ce que LabelOS N'est PAS
+
+- ❌ Une plateforme sociale
+- ❌ Un marché public
+- ❌ Un juge artistique
+- ❌ Un outil de surveillance
+- ❌ Une prison à données
+
+### 5.3 Neutralité Structurelle
+
+LabelOS ne juge pas :
+- La qualité artistique des œuvres
+- La valeur économique des projets
+- Les stratégies commerciales des labels
+- Les décisions créatives
+
+**LabelOS enregistre. Il ne décide pas.**
+
+### 5.4 Traçabilité Avant Visibilité
+
+L'industrie musicale a historiquement privilégié la vitrine avant la preuve. LabelOS inverse cet ordre :
+
+```
+1. Preuve          ← Priorité maximale
+2. Traçabilité
+3. Responsabilité
+4. Visibilité      ← Priorité minimale
+```
+
+### 5.5 IA Assistée, Jamais Décisionnaire
+
+L'intelligence artificielle dans LabelOS :
+- ✅ Assiste
+- ✅ Suggère
+- ✅ Organise
+- ❌ Ne décide jamais
+- ❌ Ne remplace pas la responsabilité humaine
+
+### 5.6 Anti-Capture
+
+LabelOS refuse toute architecture qui rendrait les utilisateurs captifs :
+- Formats ouverts
+- Migration toujours possible
+- Sortie sans pénalité technique
+- Absence de verrou contractuel
+
+> **Un outil qui empêche de partir n'est pas une infrastructure, c'est une prison.**
+
+---
+
+## Partie 6 : Sécurité & Confidentialité
+
+### 6.1 Sécurité des données
 
 - **Chiffrement** : TLS 1.3 en transit, AES-256 au repos
 - **Authentification** : JWT avec expiration courte
