@@ -1,0 +1,63 @@
+/**
+ * Badge Styles
+ */
+
+.los-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--font-medium);
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+
+/* Sizes */
+.los-badge--sm {
+  height: var(--badge-height-sm);
+  padding: 0 var(--badge-padding-sm);
+  font-size: 10px;
+}
+
+.los-badge--md {
+  height: var(--badge-height-md);
+  padding: 0 var(--badge-padding-md);
+  font-size: var(--text-xs);
+}
+
+/* Variants */
+.los-badge--default {
+  background: var(--bg-interactive);
+  color: var(--fg-secondary);
+}
+
+.los-badge--primary {
+  background: var(--color-brand-primary-muted);
+  color: var(--color-brand-primary);
+}
+
+.los-badge--success {
+  background: var(--color-status-success-muted);
+  color: var(--color-status-success);
+}
+
+.los-badge--warning {
+  background: var(--color-status-warning-muted);
+  color: var(--color-status-warning);
+}
+
+.los-badge--error {
+  background: var(--color-status-error-muted);
+  color: var(--color-status-error);
+}
+
+.los-badge--info {
+  background: var(--color-status-info-muted);
+  color: var(--color-status-info);
+}
+
+/* Outline variant */
+.los-badge--outline {
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  color: var(--fg-secondary);
+}
