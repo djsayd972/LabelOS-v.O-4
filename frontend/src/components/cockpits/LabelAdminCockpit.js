@@ -1,11 +1,12 @@
 // LabelOS V3 - Label Admin Cockpit
 // Release pipeline, planning, approvals, team
-// NON-DESTRUCTIVE: New UI layer
+// Phase 6: Integrated with Communication Core
 
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../Auth';
 import { CockpitAssistantV2 } from './CockpitAssistantV2';
+import { CommunicationFeed } from '../communication/CommunicationFeed';
 import './CockpitAssistantV2.css';
 import { 
   Music, Calendar, Users, CheckSquare, Clock, TrendingUp,
