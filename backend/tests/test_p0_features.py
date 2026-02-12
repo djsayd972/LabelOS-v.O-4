@@ -100,8 +100,8 @@ class TestPlanningAPI:
         headers = {"Authorization": f"Bearer {admin_token}"}
         event_data = {
             "title": "TEST_P0_Planning_Event",
-            "type": "milestone",
-            "start_date": "2026-03-01T10:00:00Z",
+            "event_type": "milestone",  # Correct field name
+            "start_date": "2026-03-01",  # ISO date format
             "description": "Test event for P0 testing"
         }
         response = requests.post(f"{BASE_URL}/api/pms/planning", json=event_data, headers=headers)
@@ -114,7 +114,11 @@ class TestPlanningAPI:
     def test_get_calendar_view(self, admin_token):
         """Test GET /api/pms/calendar returns calendar data"""
         headers = {"Authorization": f"Bearer {admin_token}"}
-        response = requests.get(f"{BASE_URL}/api/pms/calendar", headers=headers)
+        # Calendar requires start_date and end_date parameters
+        response = requests.get(
+            f"{BASE_URL}/api/pms/calendar?start_date=2026-01-01&end_date=2026-12-31", 
+            headers=headers
+        )
         assert response.status_code == 200
         data = response.json()
         assert "events" in data
@@ -265,13 +269,13 @@ class TestReleasesAPI:
         pytest.skip("Admin login failed")
     
     def test_get_releases(self, admin_token):
-        """Test GET /api/pms/releases"""
+        """Test GET /api/dsp-ops/releases (correct endpoint)"""
         headers = {"Authorization": f"Bearer {admin_token}"}
-        response = requests.get(f"{BASE_URL}/api/pms/releases", headers=headers)
+        response = requests.get(f"{BASE_URL}/api/dsp-ops/releases", headers=headers)
         assert response.status_code == 200
         data = response.json()
-        releases = data.get("releases", []) if isinstance(data, dict) else data
-        print(f"✓ GET /api/pms/releases returned {len(releases)} releases")
+        releases = data if isinstance(data, list) else data.get("releases", [])
+        print(f"✓ GET /api/dsp-ops/releases returned {len(releases)} releases")
 
 
 class TestNotificationsAPI:
