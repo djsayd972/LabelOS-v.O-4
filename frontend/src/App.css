@@ -211,6 +211,22 @@ body {
   box-shadow: 0 0 10px #a78bfa;
 }
 
+/* P0: Nav badge for notifications */
+.nav-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  background: #fbbf24;
+  color: #0a0f1c;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border-radius: 10px;
+  margin-left: auto;
+}
+
 .sidebar-decoration {
   padding: 20px;
   display: flex;
