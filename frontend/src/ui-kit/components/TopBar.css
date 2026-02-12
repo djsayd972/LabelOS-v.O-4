@@ -1,0 +1,40 @@
+/**
+ * TopBar Styles
+ */
+
+.los-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding: 0 var(--container-padding-desktop);
+}
+
+@media (max-width: 768px) {
+  .los-topbar {
+    padding: 0 var(--container-padding-mobile);
+  }
+}
+
+.los-topbar__left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.los-topbar__logo {
+  display: flex;
+  align-items: center;
+}
+
+.los-topbar__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.los-topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
