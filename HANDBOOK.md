@@ -363,23 +363,68 @@ LabelOS refuse toute architecture qui rendrait les utilisateurs captifs :
 ### 6.1 Sécurité des données
 
 - **Chiffrement** : TLS 1.3 en transit, AES-256 au repos
-- **Authentification** : JWT avec expiration courte
+- **Authentification** : JWT avec expiration courte (15 min access, 7 jours refresh)
 - **Mots de passe** : Hachage bcrypt, minimum 8 caractères
 - **Sessions** : Révocation possible, audit des connexions
 
-### 5.2 Isolation des données
+### 6.2 Isolation Multi-Tenant
 
-- Chaque tenant est isolé au niveau base de données
-- Aucun partage de données entre tenants
-- Les admins LabelOS n'accèdent pas aux données sans autorisation explicite
+```
+┌─────────────────────────────────────────────────────────┐
+│                 ISOLATION STRICTE                        │
+├─────────────────────────────────────────────────────────┤
+│                                                         │
+│  Workspace A          Workspace B          Workspace C  │
+│  ┌──────────┐         ┌──────────┐         ┌──────────┐│
+│  │ Données  │    ✗    │ Données  │    ✗    │ Données  ││
+│  │    A     │◀───────▶│    B     │◀───────▶│    C     ││
+│  └──────────┘         └──────────┘         └──────────┘│
+│                                                         │
+│  Aucun accès croisé possible                           │
+│                                                         │
+└─────────────────────────────────────────────────────────┘
+```
 
-### 5.3 Conformité
+**Garanties** :
+- Chaque requête est filtrée par `tenant_id`
+- Middleware de validation sur TOUTES les routes
+- Exports LCX isolés par tenant
+- Recherche automatiquement scopée
 
-- **RGPD** : Droit d'accès, de rectification, de suppression, de portabilité
-- **Export** : LCX garantit la portabilité des données
-- **Audit** : Logs d'audit conservés selon la politique de rétention
+### 6.3 Audit Log Immuable
 
-### 5.4 Signalement d'incident
+Chaque action significative est enregistrée dans un log immuable :
+
+```json
+{
+  "id": "uuid",
+  "action": "ARTIST_CREATED",
+  "user_id": "user_uuid",
+  "workspace_id": "tenant_uuid",
+  "timestamp": "2026-02-12T10:30:00Z",
+  "before_state": null,
+  "after_state": {"name": "DJ Test", "genre": "House"},
+  "hash": "sha256...",
+  "prev_hash": "sha256_previous...",
+  "immutable": true
+}
+```
+
+**Caractéristiques** :
+- Append-only (aucune modification possible)
+- Chaîne cryptographique (détection de tampering)
+- Rétention 7 ans (conformité SOX)
+- Export certifié via LCX
+
+### 6.4 Conformité
+
+| Réglementation | Support LabelOS |
+|----------------|-----------------|
+| **RGPD** | Droit d'accès, rectification, suppression, portabilité |
+| **SOX** | Audit log immuable, chaîne de preuve |
+| **SACEM/SABAM** | Exports certifiés format collecting society |
+
+### 6.5 Signalement d'incident
 
 En cas de suspicion de faille de sécurité :
 1. Ne pas tenter d'exploiter la faille
