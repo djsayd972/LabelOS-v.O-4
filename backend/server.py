@@ -102,6 +102,7 @@ from cockpit_assistants_v2 import create_cockpit_v2_routes
 from ai_chat import create_ai_chat_routes
 from entry_system import create_entry_routes
 from demo_system import create_demo_routes as create_demo_system_routes
+from finance_engine import create_finance_routes
 
 # Initialize SaaS routes with db
 auth_router = create_enhanced_auth_routes(db)
@@ -110,6 +111,9 @@ admin_router = create_admin_routes(db)
 settings_router = create_settings_routes(db)
 workspace_router = create_workspace_routes(db)
 invite_router = create_invite_routes(db)
+
+# Initialize Enterprise Finance Engine (Phase 5)
+finance_engine_router = create_finance_routes(db, event_bus, audit_service)
 
 # Initialize Phase B routes (Legal Vault + GDPR)
 legal_vault_router = create_legal_vault_routes(db, audit_logger, rbac_checker, file_handler)
