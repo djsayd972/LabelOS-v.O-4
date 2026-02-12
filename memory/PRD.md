@@ -788,6 +788,6 @@ lcx_{export_id}.zip/
 ---
 
 ## Access URLs
-- **App**: https://legalbundles.preview.emergentagent.com
-- **API**: https://legalbundles.preview.emergentagent.com/api
-- **LCX Exports**: https://legalbundles.preview.emergentagent.com/admin/exports
+- **App**: `${REACT_APP_BACKEND_URL}`
+- **API**: `${REACT_APP_BACKEND_URL}/api`
+- **LCX Exports**: `${REACT_APP_BACKEND_URL}/admin/exports`

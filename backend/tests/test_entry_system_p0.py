@@ -8,7 +8,7 @@ import json
 import uuid
 from datetime import datetime
 
-API_URL = "https://legalbundles.preview.emergentagent.com/api"
+API_URL = os.environ.get('REACT_APP_BACKEND_URL', 'http://localhost:8001') + "/api"
 
 # Test credentials
 ADMIN_EMAIL = "factorymaker.records@gmail.com"
