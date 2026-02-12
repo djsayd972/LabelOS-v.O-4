@@ -152,7 +152,7 @@ export const LabelAdminCockpit = ({ user }) => {
         <section className="cockpit-section">
           <div className="section-header">
             <h2>Releases Récentes</h2>
-            <button className="link-btn" onClick={() => navigate('/pms/releases')}>
+            <button className="link-btn" onClick={() => navigate('/dsp-ops')}>
               Voir tout <ArrowRight size={14} />
             </button>
           </div>
@@ -161,7 +161,7 @@ export const LabelAdminCockpit = ({ user }) => {
               <div className="empty-state">
                 <Music size={32} />
                 <p>Aucune release</p>
-                <button onClick={() => navigate('/pms/releases/new')} className="btn-secondary-sm">
+                <button onClick={() => navigate('/dsp-ops')} className="btn-secondary-sm">
                   Créer une release
                 </button>
               </div>
@@ -170,7 +170,7 @@ export const LabelAdminCockpit = ({ user }) => {
                 <ReleaseCard 
                   key={release.id} 
                   release={release} 
-                  onClick={() => navigate(`/pms/releases/${release.id}`)}
+                  onClick={() => navigate(`/dsp-ops`)}
                 />
               ))
             )}
@@ -181,11 +181,11 @@ export const LabelAdminCockpit = ({ user }) => {
         <section className="cockpit-section">
           <h2>Actions Rapides</h2>
           <div className="quick-links">
-            <button onClick={() => navigate('/pms/releases')} className="quick-link">
+            <button onClick={() => navigate('/dsp-ops')} className="quick-link">
               <FolderKanban size={20} />
               <span>Toutes les releases</span>
             </button>
-            <button onClick={() => navigate('/pms/artists')} className="quick-link">
+            <button onClick={() => navigate('/artists')} className="quick-link">
               <Users size={20} />
               <span>Artistes</span>
             </button>
@@ -193,9 +193,9 @@ export const LabelAdminCockpit = ({ user }) => {
               <Users size={20} />
               <span>Équipe</span>
             </button>
-            <button onClick={() => navigate('/pms/calendar')} className="quick-link">
+            <button onClick={() => navigate('/pms/planning')} className="quick-link">
               <Calendar size={20} />
-              <span>Calendrier</span>
+              <span>Planning</span>
             </button>
           </div>
 
