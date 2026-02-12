@@ -59,6 +59,12 @@ import "@/pages/PlanningPage.css";
 import { FinanceBudgetsPage } from "@/pages/FinanceBudgetsPage";
 import "@/pages/FinanceBudgetsPage.css";
 
+// P0 Pages - Billing & Subscription
+import PricingPage from "@/pages/PricingPage";
+import "@/pages/PricingPage.css";
+import CreateWorkspacePage from "@/pages/CreateWorkspacePage";
+import "@/pages/CreateWorkspacePage.css";
+
 // V3 Role Cockpits
 import { CockpitRouter } from "@/components/cockpits";
 import "@/components/cockpits/CockpitStyles.css";
