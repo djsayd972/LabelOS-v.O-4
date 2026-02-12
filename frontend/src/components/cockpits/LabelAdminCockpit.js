@@ -213,6 +213,16 @@ export const LabelAdminCockpit = ({ user }) => {
           </div>
         </section>
       </div>
+
+      {/* Phase 6: Communication Feed */}
+      <section className="cockpit-section full-width" style={{ marginTop: '1.5rem' }}>
+        <CommunicationFeed 
+          showFilters={true}
+          maxItems={15}
+          autoRefresh={true}
+          refreshInterval={30000}
+        />
+      </section>
     </div>
   );
 };
