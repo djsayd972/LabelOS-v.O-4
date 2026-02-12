@@ -44,13 +44,14 @@ import "@/components/UnassignedUser.css";
 import "@/components/EnterpriseAdminPanel.css";
 
 // V3 Entry System Components
-import { EntryScreen, PendingRequestInbox, WelcomeHubPage, JoinPage, MyRequestsPage, AdminApprovalsPage } from "@/components/entry";
+import { EntryScreen, PendingRequestInbox, WelcomeHubPage, JoinPage, MyRequestsPage, AdminApprovalsPage, DemoTunnel } from "@/components/entry";
 import "@/components/entry/EntryScreen.css";
 import "@/components/entry/PendingRequestInbox.css";
 import "@/components/entry/WelcomeHub.css";
 import "@/components/entry/JoinPage.css";
 import "@/components/entry/MyRequestsPage.css";
 import "@/components/entry/AdminApprovalsPage.css";
+import "@/components/entry/DemoTunnel.css";
 
 // P0 Pages - Planning & Finance
 import { PlanningPage } from "@/pages/PlanningPage";
