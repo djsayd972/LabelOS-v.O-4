@@ -266,6 +266,7 @@ Major implementation replacing the confusing "Demo vs Join vs Create" with a cle
 
 ### Backend
 - `/app/backend/server.py` - Main server with all routers
+- `/app/backend/entry_system.py` - P0 Entry Flow APIs (NEW - Feb 12, 2026)
 - `/app/backend/ai_chat.py` - AI Chat Assistant API (NEW)
 - `/app/backend/cockpit_assistants_v2.py` - Cockpit assistant V2 API (NEW)
 - `/app/backend/cockpit_assistants.py` - Cockpit assistant V1 API
