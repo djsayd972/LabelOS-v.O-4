@@ -193,17 +193,17 @@ def create_finance_routes(db, event_bus=None, audit_service=None):
         role = user.get("system_role") or user.get("role", "")
         
         # Roles that can read finance
-        read_roles = ["SYSTEM_ADMIN", "LABEL_ADMIN", "FINANCE_ADMIN", "FINANCE_RESTRICT", "OPS_MANAGER"]
+        read_roles = ["SYSTEM_ADMIN", "LABEL_ADMIN", "FINANCE_ADMIN", "FINANCE_RESTRICT", "OPS_MANAGER", "admin", "super_admin"]
         # Roles that can write/approve finance
-        write_roles = ["SYSTEM_ADMIN", "LABEL_ADMIN", "FINANCE_ADMIN"]
+        write_roles = ["SYSTEM_ADMIN", "LABEL_ADMIN", "FINANCE_ADMIN", "admin", "super_admin"]
         # Roles that can lock periods
-        admin_roles = ["SYSTEM_ADMIN", "FINANCE_ADMIN"]
+        admin_roles = ["SYSTEM_ADMIN", "FINANCE_ADMIN", "super_admin"]
         
         if action == "read" and role not in read_roles:
             raise HTTPException(status_code=403, detail="Finance read access denied")
-        if action in ["create", "update", "delete"] and role not in write_roles:
+        if action in ["create", "update", "delete", "approve"] and role not in write_roles:
             raise HTTPException(status_code=403, detail="Finance write access denied")
-        if action in ["approve", "lock"] and role not in admin_roles:
+        if action in ["lock"] and role not in admin_roles:
             raise HTTPException(status_code=403, detail="Finance admin access denied")
     
     async def check_period_locked(tenant_id: str, date_str: str):
