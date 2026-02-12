@@ -207,6 +207,21 @@
   text-decoration: underline;
 }
 
+.auth-back-welcome {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.auth-back-welcome a {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.9rem;
+}
+
+.auth-back-welcome a:hover {
+  color: var(--accent-cyan);
+}
+
 .auth-terms {
   text-align: center;
   margin-top: 16px;
