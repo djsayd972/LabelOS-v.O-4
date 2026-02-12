@@ -14,3 +14,6 @@ export * from './dashboard';
 
 // Artists Pages
 export * from './artists';
+
+// Projects Pages
+export * from './projects';
