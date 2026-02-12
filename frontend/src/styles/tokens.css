@@ -1,0 +1,323 @@
+/**
+ * LabelOS Design Tokens — CSS Variables
+ * Source: /app/design/tokens.json
+ * Version: 1.0.0
+ * 
+ * IMPORTANT: Ce fichier est dérivé de tokens.json
+ * Ne pas modifier manuellement — synchroniser depuis la source.
+ */
+
+:root {
+  /* ========================================
+   * COLORS — PRIMITIVE
+   * ======================================== */
+  
+  /* Black Scale */
+  --color-black-50: #F5F5F7;
+  --color-black-100: #E5E5E7;
+  --color-black-200: #D1D1D6;
+  --color-black-300: #A1A1AA;
+  --color-black-400: #71717A;
+  --color-black-500: #52525B;
+  --color-black-600: #3F3F46;
+  --color-black-700: #27272A;
+  --color-black-800: #1C1C1F;
+  --color-black-900: #0F0F12;
+  --color-black-950: #0B0B0D;
+  
+  /* Brand */
+  --color-brand-primary: #00D4AA;
+  --color-brand-primary-hover: #00B894;
+  --color-brand-primary-active: #009D7D;
+  --color-brand-primary-muted: rgba(0, 212, 170, 0.15);
+  
+  /* Status */
+  --color-status-success: #22C55E;
+  --color-status-success-muted: rgba(34, 197, 94, 0.15);
+  --color-status-warning: #F59E0B;
+  --color-status-warning-muted: rgba(245, 158, 11, 0.15);
+  --color-status-error: #EF4444;
+  --color-status-error-muted: rgba(239, 68, 68, 0.15);
+  --color-status-info: #3B82F6;
+  --color-status-info-muted: rgba(59, 130, 246, 0.15);
+  
+  /* ========================================
+   * COLORS — SEMANTIC
+   * ======================================== */
+  
+  /* Background */
+  --bg-app: #0B0B0D;
+  --bg-surface: #0F0F12;
+  --bg-surface-raised: #1C1C1F;
+  --bg-surface-overlay: #27272A;
+  --bg-interactive: #3F3F46;
+  --bg-interactive-hover: #52525B;
+  
+  /* Foreground */
+  --fg-primary: #F5F5F7;
+  --fg-secondary: #A1A1AA;
+  --fg-tertiary: #71717A;
+  --fg-muted: #52525B;
+  --fg-inverse: #0B0B0D;
+  
+  /* Border */
+  --border-default: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.05);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --border-focus: #00D4AA;
+  
+  /* ========================================
+   * TYPOGRAPHY
+   * ======================================== */
+  
+  /* Font Family */
+  --font-sans: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'SF Mono', 'Fira Code', 'Monaco', monospace;
+  
+  /* Font Size */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  
+  /* Font Weight */
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+  
+  /* Line Height */
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+  
+  /* Letter Spacing */
+  --tracking-tight: -0.025em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.025em;
+  --tracking-wider: 0.05em;
+  
+  /* ========================================
+   * SPACING
+   * ======================================== */
+  
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+  
+  /* ========================================
+   * RADIUS
+   * ======================================== */
+  
+  --radius-none: 0;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-full: 9999px;
+  
+  /* ========================================
+   * SHADOWS
+   * ======================================== */
+  
+  --shadow-none: none;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
+  --shadow-glow: 0 0 20px rgba(0, 212, 170, 0.3);
+  --shadow-glow-strong: 0 0 30px rgba(0, 212, 170, 0.5);
+  --shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.3);
+  
+  /* ========================================
+   * MOTION
+   * ======================================== */
+  
+  /* Duration */
+  --duration-instant: 50ms;
+  --duration-fast: 100ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+  --duration-slower: 500ms;
+  
+  /* Easing */
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  
+  /* ========================================
+   * Z-INDEX
+   * ======================================== */
+  
+  --z-hide: -1;
+  --z-base: 0;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-popover: 500;
+  --z-toast: 600;
+  --z-tooltip: 700;
+  --z-max: 9999;
+  
+  /* ========================================
+   * LAYOUT
+   * ======================================== */
+  
+  --max-width-content: 1200px;
+  --max-width-wide: 1320px;
+  --sidebar-width: 260px;
+  --topbar-height: 64px;
+  --container-padding-mobile: 1rem;
+  --container-padding-desktop: 2rem;
+  
+  /* ========================================
+   * COMPONENTS
+   * ======================================== */
+  
+  /* Button */
+  --btn-height-sm: 32px;
+  --btn-height-md: 40px;
+  --btn-height-lg: 48px;
+  --btn-padding-sm: 12px;
+  --btn-padding-md: 16px;
+  --btn-padding-lg: 24px;
+  
+  /* Input */
+  --input-height-sm: 32px;
+  --input-height-md: 40px;
+  --input-height-lg: 48px;
+  --input-padding-x: 12px;
+  
+  /* Card */
+  --card-padding-sm: 16px;
+  --card-padding-md: 24px;
+  --card-padding-lg: 32px;
+  
+  /* Table */
+  --table-row-height: 52px;
+  --table-header-height: 44px;
+  --table-cell-padding-x: 16px;
+  
+  /* Badge */
+  --badge-height-sm: 20px;
+  --badge-height-md: 24px;
+  --badge-padding-sm: 6px;
+  --badge-padding-md: 8px;
+  
+  /* Avatar */
+  --avatar-size-sm: 32px;
+  --avatar-size-md: 40px;
+  --avatar-size-lg: 56px;
+  --avatar-size-xl: 80px;
+}
+
+/* ========================================
+ * BASE STYLES
+ * ======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-app);
+  color: var(--fg-primary);
+}
+
+/* ========================================
+ * TYPOGRAPHY UTILITIES
+ * ======================================== */
+
+.text-xs { font-size: var(--text-xs); }
+.text-sm { font-size: var(--text-sm); }
+.text-base { font-size: var(--text-base); }
+.text-lg { font-size: var(--text-lg); }
+.text-xl { font-size: var(--text-xl); }
+.text-2xl { font-size: var(--text-2xl); }
+.text-3xl { font-size: var(--text-3xl); }
+.text-4xl { font-size: var(--text-4xl); }
+
+.font-normal { font-weight: var(--font-normal); }
+.font-medium { font-weight: var(--font-medium); }
+.font-semibold { font-weight: var(--font-semibold); }
+.font-bold { font-weight: var(--font-bold); }
+
+.text-primary { color: var(--fg-primary); }
+.text-secondary { color: var(--fg-secondary); }
+.text-tertiary { color: var(--fg-tertiary); }
+.text-muted { color: var(--fg-muted); }
+.text-brand { color: var(--color-brand-primary); }
+.text-success { color: var(--color-status-success); }
+.text-warning { color: var(--color-status-warning); }
+.text-error { color: var(--color-status-error); }
+
+/* ========================================
+ * FOCUS STYLES
+ * ======================================== */
+
+:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* ========================================
+ * SCROLLBAR (Dark Theme)
+ * ======================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-black-600);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-black-500);
+}
+
+/* ========================================
+ * SELECTION
+ * ======================================== */
+
+::selection {
+  background-color: var(--color-brand-primary-muted);
+  color: var(--fg-primary);
+}
