@@ -138,7 +138,7 @@ export const CreativeCockpit = ({ user }) => {
         <section className="cockpit-section">
           <div className="section-header">
             <h2>Assets Récents</h2>
-            <button className="link-btn" onClick={() => navigate('/assets')}>
+            <button className="link-btn" onClick={() => navigate('/legal-vault')}>
               Voir tout <ArrowRight size={14} />
             </button>
           </div>
@@ -147,7 +147,7 @@ export const CreativeCockpit = ({ user }) => {
               <div className="empty-state">
                 <Palette size={32} />
                 <p>Aucun asset</p>
-                <button onClick={() => navigate('/assets/upload')} className="btn-secondary-sm">
+                <button onClick={() => navigate('/legal-vault')} className="btn-secondary-sm">
                   Uploader un asset
                 </button>
               </div>
@@ -156,7 +156,7 @@ export const CreativeCockpit = ({ user }) => {
                 <AssetCard 
                   key={asset.id} 
                   asset={asset} 
-                  onClick={() => navigate(`/assets/${asset.id}`)}
+                  onClick={() => navigate(`/legal-vault`)}
                 />
               ))
             )}
@@ -185,14 +185,14 @@ export const CreativeCockpit = ({ user }) => {
           {/* Quick Links */}
           <h2 style={{ marginTop: '1.5rem' }}>Accès Rapide</h2>
           <div className="quick-links compact">
-            <button onClick={() => navigate('/assets?type=image')} className="quick-link">
-              <Image size={18} /> Images
+            <button onClick={() => navigate('/legal-vault')} className="quick-link">
+              <Image size={18} /> Documents
             </button>
-            <button onClick={() => navigate('/assets?type=audio')} className="quick-link">
-              <FileAudio size={18} /> Audio
+            <button onClick={() => navigate('/pms')} className="quick-link">
+              <FileAudio size={18} /> Mes Tâches
             </button>
-            <button onClick={() => navigate('/assets?type=video')} className="quick-link">
-              <Video size={18} /> Vidéo
+            <button onClick={() => navigate('/projects')} className="quick-link">
+              <Video size={18} /> Projets
             </button>
           </div>
         </section>
