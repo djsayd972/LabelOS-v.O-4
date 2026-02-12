@@ -295,19 +295,121 @@ L'équipe LabelOS
 
 ---
 
-## 5. Contacts d'Escalade
+## 5. Procédures Spécifiques LabelOS
 
-| Niveau | Contact | Méthode |
-|--------|---------|---------|
-| L1 | Admin on-call | Slack |
-| L2 | Tech Lead | Slack + SMS |
-| L3 | CTO | Téléphone |
+### 5.1 Workspace bloqué en état SUSPENDED
+
+**Symptôme**: Utilisateurs ne peuvent plus écrire de données
+
+```bash
+# 1. Vérifier l'état du workspace
+curl "$API_URL/api/subscription/state" \
+  -H "Authorization: Bearer $TOKEN"
+
+# 2. Si SUSPENDED, vérifier la raison
+# - Trial expiré
+# - Paiement échoué > 7 jours
+# - Annulation
+
+# 3. Pour réactiver (ADMIN uniquement)
+curl -X POST "$API_URL/api/subscription/transition" \
+  -H "Authorization: Bearer $ADMIN_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"target_state": "ACTIVE", "reason": "Ticket #XXX - reactivation"}'
+
+# 4. Vérifier que l'abonnement Stripe est actif
+# Dashboard Stripe > Customer > Subscription status
+```
+
+### 5.2 Export LCX bloqué en "processing"
+
+**Symptôme**: Export reste en status "processing" > 10 min
+
+```bash
+# 1. Vérifier le statut
+curl "$API_URL/api/exports/{job_id}" \
+  -H "Authorization: Bearer $TOKEN"
+
+# 2. Consulter les logs
+grep "export" /var/log/supervisor/backend.err.log | tail -50
+
+# 3. Causes possibles :
+# - Espace disque insuffisant
+# - Timeout sur collection volumineuse
+# - Erreur de sérialisation JSON
+
+# 4. Nettoyer et relancer
+rm -rf /tmp/labelos_exports/lcx_{job_id}*
+# Créer un nouvel export via l'UI
+```
+
+### 5.3 Fuite de données cross-tenant (CRITIQUE)
+
+**Symptôme**: Un utilisateur voit des données d'un autre workspace
+
+⚠️ **SÉVÉRITÉ CRITIQUE - ESCALADE IMMÉDIATE**
+
+```bash
+# 1. ISOLATION IMMÉDIATE
+# Désactiver l'utilisateur concerné
+
+# 2. Collecter les preuves
+# - Screenshot de ce qui a été vu
+# - Timestamp exact
+# - User ID et Tenant ID
+
+# 3. Analyser les logs d'audit
+db.audit_logs.find({
+  "user_id": "USER_ID",
+  "timestamp": {"$gte": "TIMESTAMP_INCIDENT"}
+}).sort({"timestamp": -1})
+
+# 4. Vérifier le middleware tenant
+# /app/backend/core/tenant.py
+
+# 5. ESCALADE L3 IMMÉDIATE
+```
+
+### 5.4 Échec paiement Stripe récurrent
+
+**Symptôme**: Webhook Stripe ne met pas à jour l'état workspace
+
+```bash
+# 1. Vérifier les webhooks Stripe
+# Dashboard Stripe > Developers > Webhooks > Logs
+
+# 2. Vérifier que l'endpoint répond
+curl -X POST "$API_URL/api/billing/webhook" \
+  -H "Content-Type: application/json" \
+  -d '{}'
+# Doit retourner 400 "Invalid signature" (preuve que ça fonctionne)
+
+# 3. Vérifier les événements récents
+db.billing_events.find({
+  "workspace_id": "WORKSPACE_ID"
+}).sort({"timestamp": -1}).limit(10)
+
+# 4. Forcer la synchronisation manuelle
+# Consulter Stripe pour l'état réel
+# Mettre à jour manuellement si nécessaire
+```
 
 ---
 
-## 6. Outils de Diagnostic
+## 6. Contacts d'Escalade
 
-### 6.1 Commandes utiles
+| Niveau | Contact | Méthode | Délai |
+|--------|---------|---------|-------|
+| L1 | Admin on-call | Slack | Immédiat |
+| L2 | Tech Lead | Slack + SMS | < 15 min |
+| L3 | CTO | Téléphone | < 30 min |
+| L3+ | Security Team | Téléphone direct | Immédiat (faille sécu) |
+
+---
+
+## 7. Outils de Diagnostic
+
+### 7.1 Commandes utiles
 
 ```bash
 # Statut des services
@@ -327,14 +429,77 @@ ps aux | grep python
 
 # Connexions réseau
 netstat -tlnp
+
+# Logs MongoDB (si local)
+tail -f /var/log/mongodb/mongod.log
 ```
 
-### 6.2 Endpoints de diagnostic
+### 7.2 Endpoints de diagnostic
 
-| Endpoint | Description |
-|----------|-------------|
-| `/api/health` | Health check général |
-| `/api/db/test` | Test connexion MongoDB |
+| Endpoint | Description | Réponse attendue |
+|----------|-------------|------------------|
+| `/api/health` | Health check général | `{"status": "ok"}` |
+| `/api/health/live` | Liveness probe K8s | `{"status": "live"}` |
+| `/api/health/ready` | Readiness probe K8s | `{"status": "ready"}` |
+| `/api/db/test` | Test connexion MongoDB | `{"connected": true}` |
+
+### 7.3 Requêtes MongoDB de diagnostic
+
+```javascript
+// Vérifier les workspaces suspendus
+db.tenants.find({subscription_state: "SUSPENDED"}).count()
+
+// Exports en cours depuis > 30 min
+db.export_jobs.find({
+  status: "processing",
+  created_at: {$lt: new Date(Date.now() - 30*60*1000).toISOString()}
+})
+
+// Utilisateurs bloqués (dernière connexion > 7 jours avec sessions actives)
+db.users.find({
+  status: "active",
+  last_login: {$lt: new Date(Date.now() - 7*24*60*60*1000).toISOString()}
+})
+
+// Audit logs récents
+db.audit_logs.find({}).sort({timestamp: -1}).limit(20)
+```
+
+---
+
+## 8. Templates de Communication
+
+### 8.1 Notification interne (Slack)
+
+```
+🚨 INCIDENT SEV-{LEVEL}
+
+Service: LabelOS
+Impact: {DESCRIPTION}
+Début: {TIMESTAMP}
+Assigné: {NAME}
+
+Status: 🔴 En cours
+```
+
+### 8.2 Communication client
+
+```
+Objet: [LabelOS] Incident en cours - {DATE}
+
+Bonjour,
+
+Nous avons identifié un problème technique affectant {SERVICE}.
+
+Impact: {DESCRIPTION_SIMPLE}
+Début: {HEURE}
+Statut: En cours de résolution
+
+Nous vous tiendrons informés de l'évolution.
+
+Cordialement,
+L'équipe LabelOS
+```
 
 ---
 
@@ -343,3 +508,4 @@ netstat -tlnp
 | Date | Version | Changements |
 |------|---------|-------------|
 | 2026-02-12 | 1.0 | Version initiale |
+| 2026-02-12 | 1.1 | Ajout procédures spécifiques LabelOS |
