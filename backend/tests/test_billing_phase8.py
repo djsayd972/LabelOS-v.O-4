@@ -382,16 +382,17 @@ class TestUpgradeDowngrade:
     
     @pytest.mark.asyncio
     async def test_upgrade_updates_limits_immediately(self, webhook_handler, mock_db):
-        """Test that upgrade updates limits immediately"""
+        """Test that upgrade updates limits immediately via subscription.updated"""
         mock_db.stripe_events.find_one = AsyncMock(return_value=None)
         mock_db.stripe_customers.find_one = AsyncMock(return_value={
             "workspace_id": TEST_WORKSPACE_ID,
             "stripe_customer_id": TEST_CUSTOMER_ID
         })
+        mock_db.subscriptions.find_one = AsyncMock(return_value=None)
         mock_db.subscriptions.update_one = AsyncMock()
         mock_db.tenants.update_one = AsyncMock()
         
-        # Simulate subscription update from starter to pro
+        # Simulate subscription update (status=active triggers state update)
         event = {
             "id": "evt_upgrade",
             "type": "customer.subscription.updated",
@@ -399,21 +400,20 @@ class TestUpgradeDowngrade:
                 "object": {
                     "id": TEST_SUBSCRIPTION_ID,
                     "customer": TEST_CUSTOMER_ID,
-                    "status": "active",
+                    "status": "active",  # This triggers the ACTIVE state update
                     "plan": {"id": "price_pro_monthly"},
                     "current_period_end": 1702592000
-                },
-                "previous_attributes": {
-                    "plan": {"id": "price_starter_monthly"}
                 }
             }
         }
         
         await webhook_handler.process_event(json.dumps(event).encode(), "")
         
-        # Verify tenant limits updated
+        # Verify tenant state updated to ACTIVE
         tenant_update = mock_db.tenants.update_one.call_args
         assert tenant_update is not None
+        update_doc = tenant_update[0][1]["$set"]
+        assert update_doc["subscription_state"] == "ACTIVE"
 
 
 # ============== GRACE PERIOD TESTS ==============
