@@ -68,7 +68,10 @@ Un runbook est une procédure opérationnelle documentée, étape par étape, po
 | Erreur 500 répétée | INCIDENT_RESPONSE | Consulter logs |
 | Données perdues | RECOVERY | Identifier la source de restauration |
 | Nouveau client | ONBOARDING | Suivre le parcours workspace |
-| Nouvel employé | ONBOARDING | Invitation membre |
+| Nouvel employé utilisateur | ONBOARDING | Invitation membre |
+| Nouveau développeur | DEVELOPER | Setup environnement + architecture |
+| Workspace suspendu | INCIDENT_RESPONSE | Vérifier subscription state |
+| Export LCX bloqué | INCIDENT_RESPONSE | Voir section 5.2 |
 
 ---
 
