@@ -460,16 +460,27 @@ Vos retours sont essentiels. Utilisez :
 
 ---
 
-## Partie 7 : Glossaire
+## Partie 8 : Glossaire
 
 | Terme | Définition |
 |-------|------------|
-| **Cockpit** | Espace de travail spécialisé dans LabelOS |
-| **LCX** | LabelOS Certified Export — Bundle de données certifié |
+| **Cockpit** | Espace de travail spécialisé par métier dans LabelOS |
+| **LCX** | LabelOS Certified Export — Bundle de données certifié avec intégrité cryptographique |
 | **Tenant** | Un workspace/label isolé dans la plateforme |
 | **Workspace** | Espace de travail d'un label (synonyme de tenant) |
-| **RBAC** | Role-Based Access Control — Contrôle d'accès par rôle |
-| **Merkle Root** | Empreinte cryptographique d'un ensemble de données |
+| **RBAC** | Role-Based Access Control — Contrôle d'accès par rôle à 3 niveaux |
+| **Merkle Root** | Empreinte cryptographique d'un ensemble de données pour vérification d'intégrité |
+| **Subscription State** | État du cycle de vie d'un workspace (DEMO, TRIAL, ACTIVE, etc.) |
+| **Audit Log** | Journal immuable de toutes les actions significatives |
+| **Redaction Mode** | Niveau de masquage des données personnelles dans les exports |
+| **Grace Period** | Période de grâce (7 jours) après échec de paiement |
+| **Event Bus** | Système de publication/souscription pour les événements système |
+| **SOX** | Sarbanes-Oxley Act — Réglementation américaine sur l'audit financier |
+| **SACEM** | Société des Auteurs, Compositeurs et Éditeurs de Musique |
+| **SABAM** | Société belge des Auteurs, Compositeurs et Éditeurs |
+| **DSP** | Digital Service Provider — Plateforme de streaming (Spotify, Apple Music, etc.) |
+| **PII** | Personally Identifiable Information — Données personnelles identifiantes |
+| **Hash Chain** | Chaîne de hachages cryptographiques pour garantir l'intégrité |
 
 ---
 
