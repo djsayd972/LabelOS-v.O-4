@@ -12,7 +12,7 @@ import requests
 import json
 from datetime import datetime
 
-API_URL = "https://labelentry.preview.emergentagent.com/api"
+API_URL = "https://architecto-app.preview.emergentagent.com/api"
 
 # Test credentials
 ADMIN_EMAIL = "factorymaker.records@gmail.com"

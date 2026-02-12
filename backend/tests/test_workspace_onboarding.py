@@ -13,7 +13,7 @@ import pytest
 import requests
 import os
 
-BASE_URL = os.environ.get('REACT_APP_BACKEND_URL', 'https://labelentry.preview.emergentagent.com')
+BASE_URL = os.environ.get('REACT_APP_BACKEND_URL', 'https://architecto-app.preview.emergentagent.com')
 
 # Test credentials
 TEST_EMAIL = "factorymaker.records@gmail.com"
