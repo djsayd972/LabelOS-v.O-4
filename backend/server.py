@@ -121,6 +121,9 @@ from demo_system import create_demo_routes as create_demo_system_routes
 from finance_engine import create_finance_routes
 from communication_core import create_communication_core_routes
 
+# Phase 8: Enterprise Billing Service
+from billing_service import create_billing_routes_v2, BillingService
+
 # Initialize SaaS routes with db
 auth_router = create_enhanced_auth_routes(db)
 billing_router, webhook_router = create_billing_routes(db)
@@ -128,6 +131,9 @@ admin_router = create_admin_routes(db)
 settings_router = create_settings_routes(db)
 workspace_router = create_workspace_routes(db)
 invite_router = create_invite_routes(db)
+
+# Initialize Phase 8 Enterprise Billing
+billing_router_v2, billing_admin_router, billing_webhook_router, billing_service, webhook_handler = create_billing_routes_v2(db)
 
 # Initialize Enterprise Finance Engine (Phase 5)
 finance_engine_router = create_finance_routes(db, event_bus, audit_service)
