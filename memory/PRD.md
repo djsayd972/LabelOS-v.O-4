@@ -219,6 +219,17 @@ Major implementation replacing the confusing "Demo vs Join vs Create" with a cle
 - `GET /api/ai/conversations/{id}/messages` - Get conversation messages
 - `DELETE /api/ai/conversations/{id}` - Delete conversation
 
+### P0 Entry System (NEW - Feb 12, 2026)
+- `GET /api/entry/workspaces/lookup` - Lookup workspace by code or name
+- `POST /api/entry/workspaces/{id}/join-request` - Create PENDING membership
+- `GET /api/entry/memberships/my-requests` - Get user's requests by status
+- `GET /api/entry/membership-status` - Check user's membership status
+- `GET /api/entry/admin/approvals` - Admin approval center
+- `POST /api/entry/admin/approvals/{id}/approve` - Approve request
+- `POST /api/entry/admin/approvals/{id}/reject` - Reject request
+- `GET /api/entry/admin/pending-count` - Badge count for sidebar
+- `GET /api/entry/notifications` - User notifications
+
 ### Cockpit Assistant V2 (NEW - Feb 2026)
 - `GET /api/cockpits/v2/assistant` - Complete assistant with missions, risks, actions
 - `POST /api/cockpits/v2/handoffs` - Create handoff between departments
