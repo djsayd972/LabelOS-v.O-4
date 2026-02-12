@@ -138,33 +138,50 @@ Major upgrade from V1 to V2 with complete "cockpit assistant" system:
 - Unique active users count
 - Department summaries
 
-### ✅ P0 — Entry Flow Blueprint (Complete - Feb 12, 2026)
-**Clean Entry System with /welcome Hub, Join Requests, Admin Approvals, Notifications**
+### ✅ P0 — Entry Flow Blueprint v1.1 (Complete - Feb 12, 2026)
+**Clean Entry System with /welcome Hub, Join Requests, Admin Approvals, Demo Tunnel**
 
-Major implementation replacing the confusing "Demo vs Join vs Create" with a clean `/welcome` hub:
+Major implementation with a clean `/welcome` hub and 3 distinct tunnels:
+
+**Entry Tunnels from /welcome**:
+| Tunnel | Action Button | Destination | Description |
+|--------|--------------|-------------|-------------|
+| **Découvrir la démo** | "Lancer la démo" | `/demo` → Dashboard | Creates demo workspace with pre-filled data |
+| **Créer mon label** | "Créer mon label" | `/register` | Standard account creation flow |
+| **Rejoindre un label** | "Rejoindre" | `/join` | Request access to existing workspace |
+
+**Bug Fixes Applied (Feb 12, 2026)**:
+1. ✅ "Créer mon label" button now navigates to `/register` (not `/create-label` which showed duplicate options)
+2. ✅ Demo tunnel stores token in localStorage before redirect (DemoTunnel.js lines 126-132)
+3. ✅ `/api/entry/membership-status` returns `mode` field in `primary_workspace`
+4. ✅ `CreateWorkspaceFlow.js` uses `window.location.href = '/'` for full page reload after registration
+5. ✅ `demo_system.py` calls `create_access_token()` with all required parameters
 
 **New Routes**:
 | Route | Purpose | Access |
 |-------|---------|--------|
-| `/welcome` | Entry hub with 3 options: Join, Create, Demo | Public |
+| `/welcome` | Entry hub with 3 tunnels | Public |
+| `/demo` | Demo mode selector (readonly/editable) | Public |
 | `/join` | Join workspace by code/name | Public |
 | `/requests` | View user's pending/approved requests | Authenticated |
 | `/admin/approvals` | Admin approval center | Admin only |
 
-**Backend**: `/app/backend/entry_system.py`
+**Backend**: `/app/backend/entry_system.py` + `/app/backend/demo_system.py`
 - `GET /api/entry/workspaces/lookup` - Lookup workspace by code or name
 - `POST /api/entry/workspaces/{id}/join-request` - Create PENDING membership
 - `GET /api/entry/memberships/my-requests` - Get user's requests by status
-- `GET /api/entry/membership-status` - Check user's membership status (for redirects)
-- `GET /api/entry/admin/approvals` - Admin approval center (pending requests, invites, members)
+- `GET /api/entry/membership-status` - Check user's membership status (for redirects) **+ mode field**
+- `GET /api/entry/admin/approvals` - Admin approval center
 - `POST /api/entry/admin/approvals/{id}/approve` - Approve with role assignment
 - `POST /api/entry/admin/approvals/{id}/reject` - Reject request
 - `GET /api/entry/admin/pending-count` - Badge count for sidebar
-- `GET /api/entry/notifications` - User notifications
-- `POST /api/entry/notifications/mark-read` - Mark notifications as read
+- `POST /api/demo/start` - Create demo workspace with JWT token
+- `POST /api/demo/reset` - Reset demo data
+- `GET /api/demo/status` - Check demo mode status
 
 **Frontend Components**:
-- `WelcomeHubPage.js` - 3-card entry hub with membership status banner
+- `WelcomeHubPage.js` - 3-card entry hub with auto-redirect for authenticated users
+- `DemoTunnel.js` - Demo mode selector with readonly/editable options
 - `JoinPage.js` - Code lookup → workspace preview → join request
 - `MyRequestsPage.js` - PENDING/ACTIVE/REJECTED requests with "Enter workspace" button
 - `AdminApprovalsPage.js` - Role selector, approve/reject buttons, invited users list
@@ -172,22 +189,12 @@ Major implementation replacing the confusing "Demo vs Join vs Create" with a cle
 **Membership Status Redirect Logic**:
 | Status | Redirect |
 |--------|----------|
-| Has ACTIVE membership | Dashboard (/) |
+| Has ACTIVE membership (not DEMO) | Dashboard (/) |
 | Has PENDING only | /requests |
 | No memberships | /welcome |
-| Demo mode | /demo with banner |
+| Demo mode | Dashboard with demo banner |
 
-**Sidebar Integration**:
-- "Approbations" link visible only for SYSTEM_ADMIN and LABEL_ADMIN
-- Badge showing pending approval count
-
-**Audit Logging**:
-- `MEMBERSHIP_REQUEST_CREATED` - Join request submitted
-- `MEMBERSHIP_APPROVED` - Request approved
-- `MEMBERSHIP_REJECTED` - Request rejected
-- `ROLE_ASSIGNED` - Role set on approval
-
-**Test Results**: 32/32 backend tests pass, all frontend routes render correctly.
+**Test Results**: 100% backend tests pass, all frontend tunnels verified (iteration_10.json).
 
 ### 🟡 Phase 6: Human Error Safety (Upcoming)
 - Undo actions
