@@ -151,6 +151,10 @@ onboarding_router, onboarding_service = create_onboarding_routes(db)
 # Initialize Phase 10 Production Readiness
 production_router, health_service, crash_recovery, task_runner = create_production_routes(db)
 
+# Field Testing: Telemetry
+from telemetry import create_telemetry_routes, TelemetryService
+telemetry_router, telemetry_service = create_telemetry_routes(db)
+
 # Initialize Enterprise Finance Engine (Phase 5)
 finance_engine_router = create_finance_routes(db, event_bus, audit_service)
 
