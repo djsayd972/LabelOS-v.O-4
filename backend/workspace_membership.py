@@ -357,7 +357,7 @@ def create_membership_routes(db):
         await db.workspace_memberships.insert_one(membership)
         
         # Generate activation URL
-        frontend_url = "https://legalbundles.preview.emergentagent.com"
+        frontend_url = os.environ.get('FRONTEND_URL', 'http://localhost:3000')
         activation_url = f"{frontend_url}/activate?token={invite_token}"
         
         return {
@@ -686,7 +686,7 @@ def create_membership_routes(db):
             {"$set": update}
         )
         
-        frontend_url = "https://legalbundles.preview.emergentagent.com"
+        frontend_url = os.environ.get('FRONTEND_URL', 'http://localhost:3000')
         activation_url = f"{frontend_url}/activate?token={invite_token}"
         
         return {
@@ -935,7 +935,7 @@ def create_membership_routes(db):
             {"$set": {"revoked": True}}
         )
         
-        frontend_url = "https://legalbundles.preview.emergentagent.com"
+        frontend_url = os.environ.get('FRONTEND_URL', 'http://localhost:3000')
         reset_url = f"{frontend_url}/reset-password?token={reset_token}"
         
         return {

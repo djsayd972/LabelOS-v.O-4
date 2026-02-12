@@ -373,7 +373,7 @@ def create_enterprise_access_routes(db):
         )
         
         # Generate activation URL
-        frontend_url = "https://legalbundles.preview.emergentagent.com"
+        frontend_url = os.environ.get('FRONTEND_URL', 'http://localhost:3000')
         activation_url = f"{frontend_url}/activate?token={activation_token}"
         
         return {
@@ -682,7 +682,7 @@ def create_enterprise_access_routes(db):
             request
         )
         
-        frontend_url = "https://legalbundles.preview.emergentagent.com"
+        frontend_url = os.environ.get('FRONTEND_URL', 'http://localhost:3000')
         activation_url = f"{frontend_url}/activate?token={activation_token}"
         
         return {
