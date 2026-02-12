@@ -1,0 +1,67 @@
+/**
+ * Progress Styles
+ */
+
+.los-progress {
+  width: 100%;
+}
+
+.los-progress__header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+
+.los-progress__label {
+  font-size: var(--text-sm);
+  color: var(--fg-secondary);
+}
+
+.los-progress__value {
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--fg-primary);
+}
+
+.los-progress__track {
+  width: 100%;
+  background: var(--bg-surface-raised);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+/* Sizes */
+.los-progress--sm .los-progress__track {
+  height: 4px;
+}
+
+.los-progress--md .los-progress__track {
+  height: 8px;
+}
+
+.los-progress--lg .los-progress__track {
+  height: 12px;
+}
+
+/* Fill */
+.los-progress__fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width var(--duration-slow) var(--ease-out);
+}
+
+.los-progress__fill--brand {
+  background: var(--color-brand-primary);
+}
+
+.los-progress__fill--success {
+  background: var(--color-status-success);
+}
+
+.los-progress__fill--warning {
+  background: var(--color-status-warning);
+}
+
+.los-progress__fill--error {
+  background: var(--color-status-error);
+}
