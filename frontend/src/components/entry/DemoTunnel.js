@@ -122,14 +122,15 @@ export const DemoTunnel = () => {
 
       const data = await res.json();
       
-      // If we got demo credentials, auto-login
+      // If we got demo credentials, store and redirect
       if (data.demo_token) {
-        // Store demo session
+        // Store demo token in localStorage first
+        localStorage.setItem('labelos_token', data.demo_token);
         localStorage.setItem('demo_mode', mode);
         localStorage.setItem('demo_workspace_id', data.workspace_id);
         
-        // Login with demo token or redirect
-        window.location.href = `${window.location.origin}/?demo=true&token=${data.demo_token}`;
+        // Full page reload to let AuthProvider pick up the token
+        window.location.href = '/';
       } else {
         // Redirect to dashboard with demo flag
         navigate('/?demo=true');
