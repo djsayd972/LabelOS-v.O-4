@@ -1,7 +1,7 @@
 // LabelOS - Create Workspace Page (After Subscription)
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../contexts/AuthContext';
+import { useAuth } from '@/components/Auth';
 import { Building2, ArrowRight, Loader2, CheckCircle } from 'lucide-react';
 import './CreateWorkspacePage.css';
 
