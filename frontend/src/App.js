@@ -59,10 +59,11 @@ import "@/pages/PlanningPage.css";
 import { FinanceBudgetsPage } from "@/pages/FinanceBudgetsPage";
 import "@/pages/FinanceBudgetsPage.css";
 
-// P0 Pages - Billing & Subscription
-import PricingPage from "@/pages/PricingPage";
+// P0 Pages - Billing & Subscription (Refactored TICKET 2)
+import { PricingPage, CreateWorkspacePage } from "@/pages/billing";
+
+// Legacy CSS (to be removed after full refactor)
 import "@/pages/PricingPage.css";
-import CreateWorkspacePage from "@/pages/CreateWorkspacePage";
 import "@/pages/CreateWorkspacePage.css";
 
 // V3 Role Cockpits
