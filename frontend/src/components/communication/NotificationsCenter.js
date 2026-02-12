@@ -70,10 +70,10 @@ export const NotificationsCenter = () => {
   const [loading, setLoading] = useState(false);
   const dropdownRef = useRef(null);
 
-  // Fetch notifications
+  // Fetch notifications from Phase 6 Communication Core
   const fetchNotifications = async () => {
     try {
-      const res = await fetch(`${API_URL}/api/communication/notifications?limit=20`, {
+      const res = await fetch(`${API_URL}/api/comm/notifications?limit=20`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
 
@@ -84,6 +84,21 @@ export const NotificationsCenter = () => {
       }
     } catch (err) {
       console.error('Failed to fetch notifications:', err);
+    }
+  };
+
+  // Fetch notification count separately (for real-time badge updates)
+  const fetchNotificationCount = async () => {
+    try {
+      const res = await fetch(`${API_URL}/api/comm/notifications/count`, {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setUnreadCount(data.unread || 0);
+      }
+    } catch (err) {
+      console.error('Failed to fetch notification count:', err);
     }
   };
 
