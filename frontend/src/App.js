@@ -1380,7 +1380,8 @@ const AppRoutes = () => {
         {/* P0: Welcome is the main entry point */}
         <Route path="/welcome" element={<WelcomeHubPage />} />
         <Route path="/join" element={<JoinPage />} />
-        <Route path="/demo" element={<EntryScreen />} />
+        <Route path="/demo" element={<DemoTunnel />} />
+        <Route path="/create-label" element={<EntryScreen />} />
         
         {/* Auth Routes */}
         <Route path="/login" element={<LoginPage />} />
