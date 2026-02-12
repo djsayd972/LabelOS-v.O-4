@@ -382,7 +382,7 @@ class TestUpgradeDowngrade:
     
     @pytest.mark.asyncio
     async def test_upgrade_updates_limits_immediately(self, webhook_handler, mock_db):
-        """Test that upgrade updates limits immediately via subscription.updated"""
+        """Test that upgrade via subscription.updated sets state to ACTIVE"""
         mock_db.stripe_events.find_one = AsyncMock(return_value=None)
         mock_db.stripe_customers.find_one = AsyncMock(return_value={
             "workspace_id": TEST_WORKSPACE_ID,
@@ -392,6 +392,9 @@ class TestUpgradeDowngrade:
         mock_db.subscriptions.update_one = AsyncMock()
         mock_db.tenants.update_one = AsyncMock()
         
+        # Mock the sync method to avoid Stripe API call
+        webhook_handler.billing.sync_subscription_from_stripe = AsyncMock(return_value={"status": "mock"})
+        
         # Simulate subscription update (status=active triggers state update)
         event = {
             "id": "evt_upgrade",
@@ -400,7 +403,7 @@ class TestUpgradeDowngrade:
                 "object": {
                     "id": TEST_SUBSCRIPTION_ID,
                     "customer": TEST_CUSTOMER_ID,
-                    "status": "active",  # This triggers the ACTIVE state update
+                    "status": "active",
                     "plan": {"id": "price_pro_monthly"},
                     "current_period_end": 1702592000
                 }
