@@ -559,6 +559,9 @@ app.include_router(ai_chat_router)
 # Include Entry System router (P0: /welcome hub, join requests, approvals)
 app.include_router(entry_router)
 
+# Include Demo System router (demo workspaces with pre-filled data)
+app.include_router(demo_system_router)
+
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
