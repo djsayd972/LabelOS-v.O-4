@@ -1,0 +1,32 @@
+/**
+ * Container Styles
+ */
+
+.los-container {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.los-container--default {
+  max-width: var(--max-width-content);
+}
+
+.los-container--wide {
+  max-width: var(--max-width-wide);
+}
+
+.los-container--full {
+  max-width: none;
+}
+
+.los-container--padded {
+  padding-left: var(--container-padding-desktop);
+  padding-right: var(--container-padding-desktop);
+}
+
+@media (max-width: 768px) {
+  .los-container--padded {
+    padding-left: var(--container-padding-mobile);
+    padding-right: var(--container-padding-mobile);
+  }
+}
