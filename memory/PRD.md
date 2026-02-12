@@ -187,9 +187,25 @@ DIRECTION, A&R, MARKETING, FINANCE, LEGAL, PRODUCTION, DISTRIBUTION, CREATIVE, S
 - Backup strategy
 - Disaster recovery plan
 
-### 🔵 Branding (TODO)
-- Remove all "Made with Emergent" references
-- Replace with LabelOS product identity
+### 🔵 Branding (COMPLETE - Feb 12, 2026)
+- ✅ Removed all "Made with Emergent" references
+- ✅ LabelOS sovereign product identity established
+
+---
+
+## Bug Fixes Verified - Feb 12, 2026
+
+### ✅ Critical: Auto-Admin on Join Bug (FIXED & VERIFIED)
+**Original Bug**: Users were automatically assigned admin role when joining a workspace
+**Root Cause**: Registration endpoint created workspace and membership automatically
+**Fix Applied**: 
+1. `/api/auth/register` now creates user with `tenant_id=None` (no workspace)
+2. Users must submit join request via `/api/entry/workspaces/{id}/join-request`
+3. Request stays `PENDING` until admin approves
+4. Admin approves with specific role (e.g., CREATIVE_USER)
+5. User gets exactly the role admin assigned (NOT auto-admin)
+
+**Verification**: 13/13 backend tests passed, all frontend flows verified (iteration_12.json)
 
 ---
 
