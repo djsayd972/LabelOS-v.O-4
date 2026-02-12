@@ -19,7 +19,7 @@ load_dotenv()
 ai_chat_router = APIRouter(prefix="/api/ai", tags=["ai-chat"])
 security = HTTPBearer(auto_error=False)
 
-# Get the Emergent LLM Key
+# Get the LLM API Key from environment
 EMERGENT_LLM_KEY = os.environ.get("EMERGENT_LLM_KEY")
 
 
