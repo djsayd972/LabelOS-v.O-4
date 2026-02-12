@@ -1,5 +1,5 @@
 /* LabelOS - AI Chat Assistant Component
- * Conversational AI interface powered by Claude Sonnet 4.5
+ * Conversational AI interface for workspace operations
  * Can be used in cockpits or as a global floating chat
  */
 
