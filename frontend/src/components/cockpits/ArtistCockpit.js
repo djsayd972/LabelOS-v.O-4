@@ -145,7 +145,7 @@ export const ArtistCockpit = ({ user }) => {
         <section className="cockpit-section">
           <div className="section-header">
             <h2>Mes Releases</h2>
-            <button className="link-btn" onClick={() => navigate('/artist/releases')}>
+            <button className="link-btn" onClick={() => navigate('/dsp-ops')}>
               Voir tout <ArrowRight size={14} />
             </button>
           </div>
@@ -160,7 +160,7 @@ export const ArtistCockpit = ({ user }) => {
                 <MyReleaseCard 
                   key={release.id} 
                   release={release} 
-                  onClick={() => navigate(`/artist/releases/${release.id}`)}
+                  onClick={() => navigate(`/dsp-ops`)}
                 />
               ))
             )}
