@@ -274,7 +274,14 @@ def create_demo_routes(db):
         demo_data = await create_demo_workspace(mode)
         
         # Create access token for demo user
-        token = create_access_token(demo_data["user_id"])
+        session_id = str(uuid.uuid4())
+        token = create_access_token(
+            user_id=demo_data["user_id"],
+            email=demo_data["email"],
+            role="admin",
+            tenant_id=demo_data["workspace_id"],
+            session_id=session_id
+        )
         
         return DemoStartResponse(
             workspace_id=demo_data["workspace_id"],
