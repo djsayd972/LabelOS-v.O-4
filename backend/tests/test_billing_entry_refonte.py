@@ -134,7 +134,7 @@ class TestBillingCheckout:
             headers={"Authorization": f"Bearer {auth_token}"},
             json={
                 "plan_id": "starter",
-                "origin_url": "https://legalbundles.preview.emergentagent.com"
+                "origin_url": "https://label-platform.preview.emergentagent.com"
             }
         )
         
@@ -164,7 +164,7 @@ class TestBillingCheckout:
             f"{BASE_URL}/api/billing/checkout/subscription",
             json={
                 "plan_id": "starter",
-                "origin_url": "https://legalbundles.preview.emergentagent.com"
+                "origin_url": "https://label-platform.preview.emergentagent.com"
             }
         )
         
@@ -178,7 +178,7 @@ class TestBillingCheckout:
             headers={"Authorization": f"Bearer {auth_token}"},
             json={
                 "plan_id": "invalid_plan",
-                "origin_url": "https://legalbundles.preview.emergentagent.com"
+                "origin_url": "https://label-platform.preview.emergentagent.com"
             }
         )
         
