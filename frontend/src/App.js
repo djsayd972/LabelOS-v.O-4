@@ -1353,6 +1353,17 @@ const AppRoutes = () => {
     );
   }
 
+  // P0 Entry System - My Requests page (authenticated but no sidebar)
+  if (isEntryPath) {
+    return (
+      <Routes>
+        <Route path="/requests" element={<MyRequestsPage />} />
+        <Route path="/create-workspace" element={<EntryScreen />} />
+        <Route path="*" element={<WelcomeHubPage />} />
+      </Routes>
+    );
+  }
+
   // Check if user is unassigned (no workspace) - Enterprise Access Control
   const isUnassigned = userStatus?.status === 'unassigned' && !userStatus?.has_active_workspace;
   
