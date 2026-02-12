@@ -1,0 +1,571 @@
+/**
+ * LabelOS Legal Cockpit Styles — Refactored
+ * TICKET 2: Apple-level UX, WCAG AA compliant
+ */
+@import '../../styles/tokens.css';
+
+/* ========================================
+ * LEGAL LAYOUT
+ * ======================================== */
+
+.los-legal {
+  padding: var(--space-8);
+  max-width: 1200px;
+  animation: los-legal-fade 0.3s var(--ease-default);
+}
+
+@keyframes los-legal-fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.los-legal--loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+}
+
+.los-legal__loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  color: var(--fg-secondary);
+}
+
+.los-legal__spinner {
+  width: 32px;
+  height: 32px;
+  animation: los-spin 0.8s linear infinite;
+}
+
+@keyframes los-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ========================================
+ * HEADER
+ * ======================================== */
+
+.los-legal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--space-8);
+  gap: var(--space-4);
+}
+
+.los-legal__title-group {
+  flex: 1;
+}
+
+.los-legal__title {
+  font-size: var(--text-3xl);
+  font-weight: var(--font-bold);
+  color: var(--fg-primary);
+  margin: 0 0 var(--space-1) 0;
+  letter-spacing: var(--tracking-tight);
+}
+
+.los-legal__subtitle {
+  font-size: var(--text-sm);
+  color: var(--fg-secondary);
+  margin: 0;
+}
+
+.los-legal__actions {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.los-legal__action-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-brand-primary);
+  color: var(--fg-inverse);
+  border: none;
+  border-radius: var(--radius-lg);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-default);
+}
+
+.los-legal__action-btn:hover {
+  background: var(--color-brand-primary-hover);
+}
+
+.los-legal__action-btn--secondary {
+  background: var(--bg-interactive);
+  color: var(--fg-primary);
+}
+
+.los-legal__action-btn--secondary:hover {
+  background: var(--bg-interactive-hover);
+}
+
+/* ========================================
+ * ALERT
+ * ======================================== */
+
+.los-legal__alert {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-status-error-muted);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: var(--radius-lg);
+  color: var(--color-status-error);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-6);
+}
+
+.los-legal__alert button {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  font-size: var(--text-lg);
+  line-height: 1;
+}
+
+/* ========================================
+ * STATS
+ * ======================================== */
+
+.los-legal__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.los-legal-stat {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+}
+
+.los-legal-stat--primary {
+  border-color: var(--color-brand-primary);
+}
+
+.los-legal-stat--success {
+  border-color: var(--color-status-success);
+}
+
+.los-legal-stat--warning {
+  border-color: #eab308;
+}
+
+.los-legal-stat__icon {
+  width: 44px;
+  height: 44px;
+  background: var(--bg-interactive);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fg-tertiary);
+}
+
+.los-legal-stat--primary .los-legal-stat__icon {
+  background: var(--color-brand-primary-muted);
+  color: var(--color-brand-primary);
+}
+
+.los-legal-stat--success .los-legal-stat__icon {
+  background: var(--color-status-success-muted);
+  color: var(--color-status-success);
+}
+
+.los-legal-stat--warning .los-legal-stat__icon {
+  background: rgba(234, 179, 8, 0.15);
+  color: #eab308;
+}
+
+.los-legal-stat__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.los-legal-stat__value {
+  font-size: var(--text-2xl);
+  font-weight: var(--font-bold);
+  color: var(--fg-primary);
+}
+
+.los-legal-stat__label {
+  font-size: var(--text-sm);
+  color: var(--fg-secondary);
+}
+
+/* ========================================
+ * FILTERS
+ * ======================================== */
+
+.los-legal__filters {
+  display: flex;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.los-legal__search {
+  position: relative;
+  flex: 1;
+  max-width: 400px;
+}
+
+.los-legal__search-icon {
+  position: absolute;
+  left: var(--space-4);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--fg-tertiary);
+  pointer-events: none;
+}
+
+.los-legal__search-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 var(--space-4) 0 calc(var(--space-4) + 16px + var(--space-3));
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  font-size: var(--text-sm);
+  color: var(--fg-primary);
+  transition: all var(--duration-fast) var(--ease-default);
+}
+
+.los-legal__search-input::placeholder {
+  color: var(--fg-muted);
+}
+
+.los-legal__search-input:focus {
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px var(--color-brand-primary-muted);
+}
+
+.los-legal__filter {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--fg-tertiary);
+}
+
+.los-legal__filter-select {
+  height: 44px;
+  padding: 0 var(--space-4);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  font-size: var(--text-sm);
+  color: var(--fg-primary);
+  cursor: pointer;
+}
+
+/* ========================================
+ * LIST
+ * ======================================== */
+
+.los-legal__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-8);
+}
+
+.los-legal__no-results {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-16);
+  color: var(--fg-tertiary);
+  gap: var(--space-4);
+}
+
+.los-legal__no-results p {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+/* ========================================
+ * CONTRACT ROW
+ * ======================================== */
+
+.los-contract-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  transition: all var(--duration-fast) var(--ease-default);
+}
+
+.los-contract-row:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.los-contract-row__icon {
+  width: 44px;
+  height: 44px;
+  background: var(--bg-interactive);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fg-tertiary);
+  flex-shrink: 0;
+}
+
+.los-contract-row__info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.los-contract-row__title {
+  font-size: var(--text-base);
+  font-weight: var(--font-semibold);
+  color: var(--fg-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.los-contract-row__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--fg-secondary);
+}
+
+.los-contract-row__type {
+  color: var(--fg-tertiary);
+  text-transform: capitalize;
+}
+
+.los-contract-row__separator {
+  color: var(--fg-muted);
+}
+
+.los-contract-row__date {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--fg-tertiary);
+}
+
+.los-contract-row__status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-xs);
+  font-weight: var(--font-medium);
+  border-radius: var(--radius-full);
+}
+
+.los-contract-row__status--gray {
+  background: var(--bg-interactive);
+  color: var(--fg-tertiary);
+}
+
+.los-contract-row__status--yellow {
+  background: rgba(234, 179, 8, 0.15);
+  color: #eab308;
+}
+
+.los-contract-row__status--green {
+  background: var(--color-status-success-muted);
+  color: var(--color-status-success);
+}
+
+.los-contract-row__status--red {
+  background: var(--color-status-error-muted);
+  color: var(--color-status-error);
+}
+
+.los-contract-row__arrow {
+  color: var(--fg-muted);
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-default);
+}
+
+.los-contract-row:hover .los-contract-row__arrow {
+  opacity: 1;
+}
+
+/* ========================================
+ * QUICK ACCESS
+ * ======================================== */
+
+.los-legal__quick-access {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+}
+
+.los-legal__quick-access h3 {
+  font-size: var(--text-lg);
+  font-weight: var(--font-semibold);
+  color: var(--fg-primary);
+  margin: 0 0 var(--space-4) 0;
+}
+
+.los-legal__quick-links {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.los-legal__quick-link {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--bg-surface-raised);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  color: var(--fg-primary);
+  transition: all var(--duration-fast) var(--ease-default);
+}
+
+.los-legal__quick-link:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-interactive);
+}
+
+.los-legal__quick-link span {
+  flex: 1;
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+}
+
+.los-legal__quick-link svg:first-child {
+  color: var(--color-brand-primary);
+}
+
+.los-legal__quick-link svg:last-child {
+  color: var(--fg-muted);
+}
+
+/* ========================================
+ * EMPTY STATE (reuse)
+ * ======================================== */
+
+.los-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-16);
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-default);
+  border-radius: var(--radius-2xl);
+  text-align: center;
+}
+
+.los-empty-state__icon {
+  width: 80px;
+  height: 80px;
+  background: var(--bg-interactive);
+  color: var(--fg-tertiary);
+  border-radius: var(--radius-2xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-6);
+}
+
+.los-empty-state__title {
+  font-size: var(--text-xl);
+  font-weight: var(--font-semibold);
+  color: var(--fg-primary);
+  margin: 0 0 var(--space-2) 0;
+}
+
+.los-empty-state__text {
+  font-size: var(--text-sm);
+  color: var(--fg-secondary);
+  margin: 0 0 var(--space-6) 0;
+  max-width: 300px;
+}
+
+.los-empty-state__btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  background: var(--color-brand-primary);
+  color: var(--fg-inverse);
+  border: none;
+  border-radius: var(--radius-lg);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  cursor: pointer;
+}
+
+.los-empty-state__btn:hover {
+  background: var(--color-brand-primary-hover);
+}
+
+/* ========================================
+ * RESPONSIVE
+ * ======================================== */
+
+@media (max-width: 768px) {
+  .los-legal {
+    padding: var(--space-4);
+  }
+  
+  .los-legal__header {
+    flex-direction: column;
+  }
+  
+  .los-legal__actions {
+    width: 100%;
+  }
+  
+  .los-legal__action-btn {
+    flex: 1;
+    justify-content: center;
+  }
+  
+  .los-legal__filters {
+    flex-direction: column;
+  }
+  
+  .los-legal__search {
+    max-width: none;
+  }
+  
+  .los-legal__quick-links {
+    flex-direction: column;
+  }
+}
