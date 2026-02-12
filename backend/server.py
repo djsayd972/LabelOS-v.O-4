@@ -155,6 +155,10 @@ production_router, health_service, crash_recovery, task_runner = create_producti
 from telemetry import create_telemetry_routes, TelemetryService
 telemetry_router, telemetry_service = create_telemetry_routes(db)
 
+# LCX: Certified Export System
+from certified_export import create_export_routes
+export_router, export_service = create_export_routes(db)
+
 # Initialize Enterprise Finance Engine (Phase 5)
 finance_engine_router = create_finance_routes(db, event_bus, audit_service)
 
