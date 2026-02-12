@@ -1301,7 +1301,7 @@ const AppRoutes = () => {
   const [statusLoading, setStatusLoading] = useState(false);
   
   // Public routes that don't require auth
-  const publicPaths = ['/login', '/register', '/forgot-password', '/reset-password', '/terms', '/privacy', '/cookies', '/invite/accept', '/activate', '/welcome', '/join', '/demo'];
+  const publicPaths = ['/login', '/register', '/forgot-password', '/reset-password', '/terms', '/privacy', '/cookies', '/invite/accept', '/activate', '/welcome', '/join', '/demo', '/create-label'];
   const isPublicPath = publicPaths.some(p => location.pathname.startsWith(p));
   
   // Routes that require auth but show simplified UI (no sidebar)
