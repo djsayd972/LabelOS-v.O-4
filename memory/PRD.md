@@ -292,6 +292,8 @@ Major implementation replacing the confusing "Demo vs Join vs Create" with a cle
 - `/app/frontend/src/components/communication/` - Communication components
 
 ### Tests
+- `/app/backend/tests/test_entry_system.py` - 12 tests for P0 entry system (NEW)
+- `/app/backend/tests/test_entry_system_p0.py` - 20 additional P0 tests (NEW)
 - `/app/backend/tests/test_cockpit_assistants.py` - 10 tests for cockpit assistants
 
 ## Database Collections
