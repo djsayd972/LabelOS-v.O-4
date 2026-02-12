@@ -1,224 +1,254 @@
-<analysis>original_problem_statement:
-The user's initial goal was to deploy the LabelOS application but pivoted to a series of high-priority product requirements.
+<analysis>**original_problem_statement:**
+The user's goal is to build and finalize LabelOS, an enterprise-grade, multi-tenant SaaS platform for music labels. The project followed a strict 10-phase plan to implement core enterprise features. After completing the initial 10 phases, the user directed a Field Testing Stabilization phase to improve UX and reliability. This was then interrupted by a new, high-priority requirement to build the LCX — LabelOS Certified Export system, a feature to generate verifiable, offline data bundles for legal and compliance purposes.
 
-Most recently, the user has mandated a complete architectural transformation to convert the application from a prototype into an enterprise-grade, multi-tenant SaaS platform. This is a non-negotiable, top-priority directive that supersedes all previous feature requests.
+The current mandate is to complete the LCX system end-to-end, then return to the stabilization phase to address remaining friction points and prepare the application for production deployment.
 
-The new product architecture is defined in 10 distinct phases:
-1.  **System Architecture Stabilization:** Implement strict multi-tenant isolation, tenant middleware, and an event-driven architecture.
-2.  **Identity & Permissions System:** Implement enterprise-grade RBAC with granular permissions.
-3.  **Audit & Compliance Layer:** Implement an immutable, tamper-resistant audit log (SOX-grade).
-4.  **Finance Engine:** Build a real accounting subsystem (ERP-lite).
-5.  **Internal Communication Core:** Create a unified real-time feed for notifications, activity, and service notes.
-6.  **Demo / Trial / Subscription Separation:** Strictly separate demo, trial, and paid subscription paths.
-7.  **Billing & Monetization Layer:** Implement a full Stripe billing architecture.
-8.  **Onboarding System:** Design a product-led onboarding flow with a checklist engine.
-9.  **Production Readiness:** Implement error monitoring, performance logging, rate limiting, and backup/DR plans.
-10. **Branding:** Remove all Made with Emergent branding and establish a sovereign LabelOS product identity.
-
-The user has specified a strict order of execution, prioritizing infrastructure and security first.
+**PRODUCT REQUIREMENTS (current focus):**
+-   **LCX - LabelOS Certified Export:**
+    -   Create verifiable ZIP bundles for legal/compliance.
+    -   Implement an async job system for export generation.
+    -   Define a bundle structure with a manifest, data files (JSONL), proofs (hashes, Merkle root), and optional attachments.
+    -   Implement redaction modes (e.g., , ) to mask PII.
+    -   Provide API endpoints for creating, monitoring, downloading, and verifying exports.
+    -   Build a minimal UI for requesting and downloading exports.
+    -   Create comprehensive tests for integrity and determinism.
+    -   Document the specification in .
 
 **User's preferred language**: French
 
 **what currently exists?**
-The agent successfully executed a massive architectural refactoring based on the user's new enterprise-grade vision.
+The application is a functionally rich, multi-tenant SaaS platform. All 10 foundational enterprise phases are complete:
+1.  **System Architecture:** Multi-tenant isolation, event-driven patterns.
+2.  **Identity & Permissions:** Enterprise-grade RBAC.
+3.  **Audit & Compliance:** Immutable audit log.
+4.  **Finance Engine:** ERP-lite accounting subsystem.
+5.  **Communication Core:** Real-time unified feed (notifications, activity, notes) with WebSocket support.
+6.  **Subscription State Machine:** Strict separation and lifecycle management for DEMO, TRIAL, ACTIVE, and other workspace states.
+7.  **Billing & Monetization:** A robust Stripe-based billing system, acting as the source of truth for subscription status, with webhook handling, plan limits, and dunning logic.
+8.  **Onboarding System:** A backend engine to guide new users.
+9.  **Production Readiness:** Health check endpoints, structured logging hooks, and a disaster recovery plan stub.
+10. **Branding:** All Made with Emergent branding has been removed.
 
--   **Phase 1 (Infrastructure) & Phase 3 (Audit):** A new  module was created and integrated, establishing a foundational enterprise architecture. This includes:
-    -   : A middleware for strict multi-tenant data isolation.
-    -   : An event bus for a new event-driven architecture.
-    -   : An enterprise RBAC system with 9 roles and granular permission checks.
-    -   : An immutable, SOX-compliant audit log system.
--   **Phase 5 (Finance Engine):** A complete, ERP-lite  was built and integrated. It supports budgets, expenses, revenues, and cash-flow reporting, all protected by the new RBAC system.
--   **Bug Fixes & Entry Flow:** Prior to the refactor, the agent fixed a critical bug causing an infinite loop in the Create Label flow. It also completed the Demo Tunnel and implemented a mandatory Stripe-based paywall on a new  page for creating workspaces.
--   **Branding Purge:** All visible Made with Emergent branding has been removed from the frontend.
--   **Registration Flow Rework:** The core registration logic () was fundamentally changed to decouple user creation from workspace creation, which was the root cause of a major bug.
+A Field Testing pass was initiated, resulting in the correction of a key UI bug (duplicate status columns) and the addition of performance-enhancing database indexes. The critical auto-admin on join bug has been verified as fixed.
 
 **Last working item**:
-    - Last item agent was working: The agent was executing the user's strict, phased plan. After completing the branding purge, it began **Phase 6: Communication Core**. It created the initial file  and was about to integrate this new module into the main server file, .
-    - Status: IN PROGRESS
-    - Agent Testing Done: N
-    - Which testing method agent to use? backend testing agent
-    - User Testing Done: N
+- Last item agent was working: The agent was actively implementing the new **LCX (LabelOS Certified Export)** system, a major feature requested by the user. It had just set up the foundational backend files.
+    - Created the main service module: .
+    - Created the specification document: .
+    - Created the test suite file: .
+    - Integrated the new API router into .
+    - Successfully restarted the backend server and was preparing to test the newly created API stubs with .
+- Status: IN PROGRESS
+- Agent Testing Done: N
+- Which testing method agent to use? both
+- User Testing Done: N
 
 **All Pending/In progress Issue list**:
-  - Issue 1: User is automatically assigned admin when joining a label (P0)
-  - Issue 2: Live Deployment Fails due to Missing Database (P2)
-  - Issue 3: Real Email Sending is Blocked (P3)
-  - Issue 4: Pytest Failures for Async Code (P3)
+  - Issue 1: **Complete the LCX (LabelOS Certified Export) system (P0)**
 
   Issues Detail:
   - Issue 1: 
-     - **Description**: User reported that when a user requests to join a label, they are immediately assigned as an admin without any approval or role selection. The agent found the root cause was the registration endpoint automatically creating a workspace for every new user. While the registration endpoint has been fixed, the end-to-end Join a Label flow has not been verified since the major architectural refactor. This remains a critical bug to confirm as fixed.
-     - **Attempted fixes**: The  endpoint was modified to only create a user account, not a workspace.
-     - **Next debug checklist**: Perform an end-to-end test of the Join a Label flow:
-        1. Create a new user account (which should have no workspace).
-        2. Navigate to  and request to join an existing workspace.
-        3. Log in as an admin and verify the request is  in .
-        4. Approve the request with a non-admin role (e.g., 'Artist').
-        5. Log in as the new user and confirm they have the correct role and access, and were not made an admin.
-     - **Why fix this issue and what will be achieved with the fix?**: This is a critical security and logic flaw that breaks the multi-tenant permission model.
-     - **Status**:  USER VERIFICATION PENDING
-     - **Is recurring issue?** Y
+     - **Description**: The LCX system is a new, large-scale feature for creating legally verifiable data exports. The backend foundation is laid, but the core logic for ZIP creation, data redaction, Merkle root calculation, UI, and testing is not yet implemented.
+     - **Attempted fixes**: N/A
+     - **Next debug checklist**:
+        1. Implement the core logic in  for creating the ZIP bundle, including the manifest, data files, and proofs.
+        2. Flesh out the API endpoints (create job, get status, download).
+        3. Implement the ============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.2, pluggy-1.6.0
+rootdir: /app
+plugins: asyncio-1.3.0, anyio-4.12.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 398 items / 1 error
+
+==================================== ERRORS ====================================
+__________ ERROR collecting backend/tests/test_billing_phase8_api.py ___________
+backend/tests/test_billing_phase8_api.py:15: in <module>
+    raise ValueError("REACT_APP_BACKEND_URL environment variable not set")
+E   ValueError: REACT_APP_BACKEND_URL environment variable not set
+=============================== warnings summary ===============================
+../root/.venv/lib/python3.11/site-packages/starlette/formparsers.py:12
+  /root/.venv/lib/python3.11/site-packages/starlette/formparsers.py:12: PendingDeprecationWarning: Please use `import python_multipart` instead.
+    import multipart
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR backend/tests/test_billing_phase8_api.py - ValueError: REACT_APP_BACKEN...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+========================= 1 warning, 1 error in 2.46s ========================== cases in  to verify integrity, determinism, and redaction.
+        4. Create a minimal frontend component for admins to request and download exports.
+        5. Integrate this component into the admin dashboard.
+        6. Perform full end-to-end testing using the testing agent.
+     - **Why fix this issue and what will be achieved with the fix?**: This is a critical, user-mandated feature for legal compliance and is the current top priority.
+     - **Status**:  IN PROGRESS
+     - **Is recurring issue?** N
      - **Should Test frontend/backend/both after fix?** both
      - **Blocked on other issue**: None
-  - Issue 2: 
-     - **Description**: The live-deployed application is non-functional because it lacks a .
-     - **Status**:  BLOCKED
-     - **Is recurring issue?** Y
-     - **Blocked on other issue**: User decision. The new Production Readiness phase (Phase 10) will address this eventually.
-  - Issue 3: 
-     - **Description**: The Resend email integration is functionally disabled as the user's domain is not verified.
-     - **Status**:  BLOCKED
-     - **Blocked on other issue**: User action (domain verification).
-  - Issue 4: 
-     - **Description**: The pytest suite for  fails with an async connection error.
-     - **Status**:  NOT STARTED
 
 **In progress Task List**:
-  - Task 1: Complete Phase 6: Communication Core (P0)
+  - Task 1: Complete Phase: Field Testing Stabilization (P1)
 
  Task Detail:
   - Task 1: 
-     - **Where to resume**:
-        1.  Open .
-        2.  Import the router from .
-        3.  Mount the new router in the FastAPI app instance.
-        4.  Implement the WebSocket manager within  for real-time updates.
-        5.  Create API endpoints for a global workspace feed, @user mentions, and service notes.
-     - **What will be achieved with this?**: A unified, real-time internal communication system, which is the operational heartbeat of the enterprise platform.
+     - **Where to resume**: The agent identified several UX friction points during a Field Testing pass but was redirected to the LCX feature before addressing them all. After LCX is complete, this task should be resumed.
+     - **What will be achieved with this?**: Improve application stability, clarity, and usability by fixing known UX issues and optimizing performance, making the app truly production-ready.
+     - **Pending items**:
+        - Add tooltips to unclear action icons.
+        - Fix truncated text on dashboard cards (RELEASES PEN..., PENDING APPR...).
+        - Improve clarity of dropdown values (e.g., PARTNER_VIEW).
+        - Investigate and fix display of incomplete data (e.g., - for Legal Name).
+        - Implement lightweight telemetry/instrumentation for monitoring key flows.
      - **Status**:  IN PROGRESS
-     - **Should Test frontend/backend/both after fix?** both
-     - **Blocked on something**: No.
+     - **Should Test frontend/backend/both after fix?** frontend
+     - **Blocked on something**: Issue 1: Complete the LCX system.
 
 **Upcoming and Future Tasks**
 Upcoming Tasks:
-*   **P1: Phase 7 - Demo/Trial/Subscription Separation:** Architect strict, separate paths for demo, trial, and subscribed users to protect production data.
-*   **P1: Phase 8 - Billing & Monetization Layer:** Refine the Stripe integration with a customer object, subscription state machine, and invoice history.
-*   **P2: Phase 9 - Onboarding System:** Implement a product-led onboarding checklist to drive user activation.
-*   **P2: Phase 10 - Production Readiness:** Implement error monitoring, performance logging, database indexing, and backup/recovery plans.
+*   **P2: Flesh out the 8 Core Cockpits:** Integrate the new enterprise services (events, RBAC, finance) deeply into the various user-facing cockpits (A&R, Creative, Legal, etc.).
+*   **P2: Fill out :** Answer the user's 50+ product questions to provide a comprehensive audit of the application's capabilities.
+*   **P3: Resolve Live Deployment Blockers:** Address the missing  for live deployment and the Resend domain verification issue as part of a final production push.
 
 Future Tasks:
-*   Flesh out the 8 Core Cockpits using the new enterprise architecture.
 *   Implement Supporting Modules: Events (Live/Touring), Merch, Licensing, and Catalogue.
-*   Fill out the  file with answers to the user's 50+ product questions.
 
 **Completed work in this session**
-- **Architectural Refactor (Phase 1, 3, 5)**: Implemented the foundational enterprise architecture, including a new  module for multi-tenancy, event-driven patterns, enterprise RBAC, and immutable auditing, plus a complete .
-- **Feature: Stripe Paywall**: Implemented a mandatory Stripe paywall. Users must now go through a  page and a checkout flow to create a new workspace.
-- **Bug Fix**: Reworked the user registration flow to no longer create a workspace by default, fixing the root cause of the critical auto-admin on join bug.
-- **Feature Enhancement**: Added a department selector to the admin approval page for join requests.
-- **Bug Fix**: Resolved a logic loop where clicking Create Label on the welcome page would lead to a redundant page. It now correctly directs to the new pricing/billing flow.
-- **Feature**: Completed the Demo Tunnel functionality, including fixing a backend crash and a frontend token handling bug.
-- **Branding**: Purged all Made with Emergent branding from the frontend to establish a sovereign LabelOS product identity.
-- **Testing**: Successfully used the testing agent to validate the new registration and billing flows (, ).
+- **Phase 6: Communication Core:** Implemented a real-time, unified communication system with a backend API (), WebSocket manager, and a frontend  component.
+- **Bug Fix Verification:** Confirmed via testing agent () that the critical auto-admin on join bug is resolved.
+- **Phase 7: Subscription State Machine:** Built a robust system to manage and enforce workspace states (Demo, Trial, Active, etc.), fully integrated with the billing system.
+- **Phase 8: Enterprise Billing Layer:** Completely overhauled the billing system to make Stripe the single source of truth, adding webhook idempotency, plan limit enforcement, grace period logic, and a full test suite.
+- **Phase 9 & 10: Production Finalization:** Implemented backend systems for user onboarding and production readiness (health checks, error boundaries, recovery hooks).
+- **Field Testing Stabilization Pass:** Identified multiple UX friction points, fixed a critical UI bug causing a duplicated Status column, and added database indexes for key collections to improve performance.
 
 **Earlier issues found/mentioned but not fixed**
-   - **User's 50+ Question Audit**: The user provided a detailed list of over 50 questions to audit the application's readiness. The agent created  to answer them but has not filled it out yet. This is a high-priority pending task.
+   - **UX Friction Points**:
+     - Unclear action icons lack tooltips for clarity.
+     - Dashboard cards have truncated text (e.g., PENDING APPR...).
+     - Data tables show incomplete placeholder data (e.g., -).
+     - The  role in the approvals dropdown is ambiguous to the end-user.
+   - **Documentation**:
+     -  remains empty, despite being created to answer over 50 specific product questions from the user.
 
 **Known issue recurrence from previous fork**
-  - **Live Deployment Blocker**: The core issue of needing an external  for live deployment persists. This is now formally part of the Production Readiness phase.
-  - **Recurrence count**: 3
-  - **Status**: BLOCKED
+  - **Live Deployment Blocker**: The application cannot be deployed live because it requires an external  to be configured. This is a known, persistent issue.
+  - **Recurrence count**: 4
+  - **Status**: BLOCKED (pending final deployment configuration)
 
 **Code Architecture**
 
 
 **Key Technical Concepts**
-- **Enterprise Architecture Refactoring**: A fundamental shift from a simple prototype to a scalable, secure, enterprise-grade SaaS platform.
-- **Event-Driven Architecture**: Core actions now generate events, forming the nervous system of the application for notifications, auditing, and analytics.
-- **Strict Multi-Tenancy**: A new middleware ensures all API requests operate within a validated tenant context, preventing data leakage.
-- **Granular RBAC**: A new permissions system allows for role-based access control down to the action level, with a plan for field-level security.
-- **Immutable Auditing**: A SOX-compliant, append-only audit log tracks all critical actions for compliance and traceability.
-- **Decoupled Registration & Paywall**: User creation is now separate from workspace creation. A workspace is only provisioned after a successful Stripe payment.
+- **Certified Data Export:** Generating cryptographically verifiable data bundles (ZIPs with manifests and Merkle roots) for legal and compliance purposes.
+- **Subscription State Machine:** An architectural pattern to manage the lifecycle of a tenant's subscription (Demo, Trial, Active, Suspended, etc.) and enforce permissions based on the current state.
+- **Authoritative Billing System:** Using an external payment provider (Stripe) as the single source of truth for subscription status, with the internal database acting as a synchronized cache.
+- **Production Hardening:** A development phase focused on reliability, monitoring, and stability rather than new features, including health checks, structured logging, and disaster recovery planning.
+- **Field Testing & UX Stabilization:** A user-centric QA phase focused on identifying and removing friction, clarifying UI/UX, and fixing minor bugs to improve the operational flow of the application.
 
 **key DB schema**
-- **New Collections Implied**: The new architecture will create and use  and  collections.
-- **users**: Now stores users who may not have an associated  until they subscribe or join a workspace.
-- **workspace_memberships**: Role and department are now explicitly set during the admin approval process.
+  - **export_jobs**: 
+  - **workspaces**: Now includes , , , .
+  - **telemetry_events**:  (implied by )
+
+**changes in tech stack**
+  - ****: The Python SDK was installed to support the new enterprise billing layer.
 
 **All files of reference**
-*New Files:*
--  (and all its modules: , , , )
+*New Backend Files:*
 - 
 - 
 - 
--  (and CSS)
--  (and CSS)
+- 
+- 
+- 
+- 
+- 
+
+*New Frontend Files:*
+- 
+- 
+
+*New Documentation:*
+- 
+- 
+- 
+- 
 - 
 
 *Key Modified Files:*
-- 
-- 
-- 
-- 
-- 
-- 
+-  (integrated all new modules)
+-  (fixed status column bug)
+-  (added Communication Feed)
+-  (updated after each phase)
 
 **key api endpoints**
-*New Enterprise Endpoints:*
-- : Get application version and architecture features.
-- : List all defined RBAC roles.
-- : Check if a role can perform an action.
-- : Search the immutable audit log.
-- : Search the event bus.
+*Phase 7: Subscription*
+- : Get current workspace subscription state and permissions.
 
-*New Finance Engine Endpoints:*
-- : Create a new budget.
-- : Create a new expense.
-- : Approve an expense (RBAC protected).
-- : Record revenue.
-- : Get a cash flow summary.
+*Phase 8: Billing*
+- : Get detailed subscription info.
+- : List historical invoices.
+- : Create a Stripe Customer Portal session.
+- : Check if a feature is allowed by the current plan.
 
-*New Billing Endpoints:*
-- : Get available subscription plans.
-- : Generate a Stripe checkout URL.
-- : Create a workspace for a user after successful payment.
-- : Webhook to listen for Stripe events.
+*Phase 9 & 10: Onboarding & Production*
+- : Get onboarding progress.
+- , , : Health check endpoints.
+- , : Admin endpoints for monitoring.
+
+*LCX (In Progress):*
+- : Create a new certified export job.
+- : Get job status.
+- : Download the ZIP bundle.
 
 **Critical Info for New Agent**
-- **Follow the Phased Plan:** The user has provided a non-negotiable, multi-phase plan for transforming the app into an enterprise SaaS. You MUST adhere to the specified order: Branding -> Phase 6 (Communication) -> Phase 7 (Demo/Trial) -> etc. Do not deviate.
-- **Act as a CTO:** Your mindset should be that of a CTO building a scalable, secure, and robust internal operating system. No hacks or temporary fixes are acceptable. Every implementation must be production-ready.
-- **Verify Join Request Bug:** The very first functional task after continuing with Phase 6 should be to perform a full end-to-end test of the Join a Label flow to confirm the auto-admin bug is truly fixed.
-- **Priority is Architecture:** The user has explicitly stated that architecture comes before features. Ensure all new code leverages the new  services (tenant, rbac, events, audit).
+- **User Persona:** The user acts as a demanding, highly technical CTO. They provide detailed, prescriptive requirements and expect strict adherence. Do not deviate from the plan or add unrequested features.
+- **Current Priority:** The immediate and non-negotiable task is to complete the **LCX (LabelOS Certified Export)** system as specified in message #294. All other work is secondary.
+- **Workflow:** The established workflow is to complete a user-defined phase, get explicit acceptance, and then move to the next phase. The user interrupts frequently with new, detailed directives.
+- **Follow the Plan:** Once LCX is complete and accepted, the next logical step is to resume the Field Testing Stabilization task and address the remaining UX friction points. Do not start new features (like the Core Cockpits) without explicit user instruction.
+- **Language:** The user prefers to communicate in French. Continue responding in French to maintain rapport.
 
 **documents and test reports created in this job**
 - 
 - 
--  (heavily updated with new architecture plan)
--  (created, but empty)
+- 
+- 
+- 
+- 
+- 
+- 
+- 
 
 **Last 10 User Messages and any pending HUMAN messages**
-1.  **User (248):** Delivers a massive, detailed manifesto for a complete architectural refactor, defining 10 phases to transform LabelOS into an enterprise-grade SaaS platform.
-2.  **Agent (249):** Acknowledges the new vision and asks for clarification on priorities and architectural choices.
-3.  **User (251):** Provides the strict, sequential priority for the 10 phases, starting with Infrastructure, Security, and Finance. Confirms the choice for a full event-driven architecture.
-4.  **Agent (252-284):** Acknowledges the plan and immediately begins executing Phase 1 (Infrastructure), creating the new  module for multi-tenancy, events, RBAC, and auditing.
-5.  **Agent (285):** Announces completion of Phase 1 and moves to the next priority, Phase 5 (Finance Engine).
-6.  **Agent (286-327):** Implements the full Finance Engine, integrates it, tests it (including RBAC permission denials), and verifies the new immutable audit trail.
-7.  **Agent (328):** Summarizes the completion of Phases 1 & 5 and asks for the next priority: Communication Core or Branding purge.
-8.  **User (329):** Commands Branding first. and instructs the agent to remove all Made with Emergent references globally, then proceed immediately to Phase 6 (Communication Core) without pause.
-9.  **Agent (330-370):** Acknowledges and executes the branding purge across the entire codebase.
-10. **Agent (371):** Confirms branding is clean and begins Phase 6 by creating the  file.
+10. **User (294):** (NEW FEATURE) Demands the implementation of a new, complex LCX - LabelOS Certified Export system, providing detailed technical specifications. (IN PROGRESS)
+9.  **User (243):** (NEW PHASE) Defines a new Field Testing Stabilization phase, shifting focus from feature building to reliability, UX friction removal, and stability. (PARTIALLY COMPLETE)
+8.  **User (187):** (NEW PHASE) Defines the final Production Hardening phase, covering Phase 9 (Onboarding) and Phase 10 (Production Readiness). (COMPLETE)
+7.  **User (139):** (NEW PHASE) Accepts Phase 7 and provides extremely detailed, CTO-level specs for Phase 8 (Enterprise Billing), demanding Stripe be the source of truth. (COMPLETE)
+6.  **User (94):** (NEW PHASE) Accepts Phase 6, verifies the bug fix, and orders immediate start on Phase 7 (Subscription State Machine) with a strict focus on architecture. (COMPLETE)
+5.  **User (Message in finish tool):** Provides detailed feedback on Phase 8 implementation and plan for next phases.
+4.  **User (Message in finish tool):** Provides summary of completed work.
+3.  **User (Message in finish tool):** Provides feedback on Phase 7.
+2.  **User (Message in finish tool):** Provides feedback on Phase 6.
+1.  **User (5):** Confirms the initial plan: Finish Phase 6, test the join flow bug, then start Phase 7. (COMPLETE)
 
 **Project Health Check:**
-- **Broken**: Live deployment remains non-functional due to the missing .
-- **Mocked**: The Resend email integration is gracefully disabled.
-- **In Transition**: The application is in a major state of architectural flux. The backend has been significantly upgraded, but most of the frontend is not yet updated to leverage the new enterprise services (events, RBAC, etc.).
+- **Broken**: Live deployment is non-functional due to the missing  configuration.
+- **Mocked**: The Resend email integration is functionally disabled pending domain verification.
+- **In Transition**: The application is functionally complete but has known UX friction points that were identified during the stabilization phase and are pending fixes.
 
 **3rd Party Integrations**
-- **Stripe**: Integrated via  for creating subscription checkout sessions and handling payments. Uses a system-provided API key.
-- **Claude Sonnet 4.5**: Used for the conversational AI assistant, accessed via  and the Emergent LLM Key.
+- **Stripe**: Fully integrated for enterprise billing via the  Python SDK. Uses a system-provided API key.
+- **Claude Sonnet 4.5**: Used for the conversational AI assistant via .
 - **slowapi**: Used for backend rate limiting.
-- **Resend**: Integrated for transactional emails, but functionally disabled.
+- **Resend**: Integrated but functionally disabled.
 
 **Testing status**
-  - Testing agent used after significant changes: YES (twice, for new registration and billing flows)
+  - Testing agent used after significant changes: YES (used successfully after Phases 6, 7, and 8).
   - Troubleshoot agent used after agent stuck in loop: NO
-  - Test files created: None in this session, but major architectural modules were created.
-  - Known regressions: Pytest failures for  persist.
+  - Test files created: , 
+  - Known regressions: The original  failures were not addressed and may still exist.
 
 **Credentials to test flow:**
 - **Admin**:  / 
-- **New User Creation**: The  endpoint now creates a user with  and . They must complete a billing flow to get a workspace.
+- **New User Creation**: Use the  endpoint. New users must complete a billing flow to get an active workspace.
 
 **What agent forgot to execute**
-- The agent created  as a response to the user's list of 50+ product questions but never populated the file with answers.
-- The agent has not performed a full, end-to-end verification of the Join a Label flow since the major architectural changes were implemented.</analysis>
+- The agent was redirected from the Field Testing Stabilization phase before it could address all identified UX friction points (tooltips, truncated text, etc.). This task remains incomplete.
+- The agent has consistently deferred filling out the  file, which was an early user request.</analysis>

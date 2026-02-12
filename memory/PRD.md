@@ -651,5 +651,5 @@ Major implementation with a clean `/welcome` hub and 3 distinct tunnels:
 - Strategic Dashboards
 
 ## Access URLs
-- **App**: https://architecto-app.preview.emergentagent.com
-- **API**: https://architecto-app.preview.emergentagent.com/api
+- **App**: https://legalbundles.preview.emergentagent.com
+- **API**: https://legalbundles.preview.emergentagent.com/api
