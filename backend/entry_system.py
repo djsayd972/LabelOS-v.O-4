@@ -623,7 +623,8 @@ def create_entry_routes(db):
             primary_workspace = {
                 "id": active[0]["workspace_id"],
                 "name": ws.get("name") if ws else "Unknown",
-                "role": active[0]["role"]
+                "role": active[0]["role"],
+                "mode": ws.get("workspace_mode", "COMMERCIAL") if ws else "COMMERCIAL"
             }
         
         return {
