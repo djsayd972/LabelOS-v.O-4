@@ -358,5 +358,5 @@ Major implementation replacing the confusing "Demo vs Join vs Create" with a cle
 - Strategic Dashboards
 
 ## Access URLs
-- **App**: https://soundbiz-control.preview.emergentagent.com
-- **API**: https://soundbiz-control.preview.emergentagent.com/api
+- **App**: https://labelentry.preview.emergentagent.com
+- **API**: https://labelentry.preview.emergentagent.com/api

@@ -7,7 +7,7 @@ import requests
 import os
 from datetime import datetime
 
-BASE_URL = os.environ.get('REACT_APP_BACKEND_URL', 'https://soundbiz-control.preview.emergentagent.com')
+BASE_URL = os.environ.get('REACT_APP_BACKEND_URL', 'https://labelentry.preview.emergentagent.com')
 
 # Test credentials for all 7 roles
 TEST_ACCOUNTS = {
