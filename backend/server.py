@@ -724,6 +724,9 @@ app.include_router(demo_system_router)
 # Include Finance Engine router (Phase 5: ERP-lite financial management)
 app.include_router(finance_engine_router)
 
+# Include Communication Core router (Phase 6: Real-time notifications, feed, mentions, WebSocket)
+app.include_router(communication_core_router)
+
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
