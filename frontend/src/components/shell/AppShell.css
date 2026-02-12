@@ -4,7 +4,7 @@
  */
 
 /* Import design tokens */
-@import '/app/design/tokens.css';
+@import '../../styles/tokens.css';
 
 /* ========================================
  * SHELL CONTAINER
