@@ -200,10 +200,9 @@ Major implementation replacing the confusing "Demo vs Join vs Create" with a cle
 - **Email**: factorymaker.records@gmail.com
 - **Password**: LabelOS2025!
 
-### Test Joiner Account (NEW - for testing join flow)
+### Test Joiner Account (for testing join flow)
 - **Email**: joiner.test@labelos.io
 - **Password**: TestJoin2025!
-- **Note**: User with no workspace - use for join request testing
 
 ### Workspace Info
 - **ID**: 82768f08-a031-417e-9857-18481bd99e69
@@ -211,6 +210,15 @@ Major implementation replacing the confusing "Demo vs Join vs Create" with a cle
 - **Invite Code**: FMS-D1A632
 
 ### Role-Based Test Accounts (All same password: `TestLabelOS2025!`)
+| Email | Role | Cockpit |
+|-------|------|---------|
+| admin.test@labelos.io | SYSTEM_ADMIN | CommandCockpit |
+| label.admin@labelos.io | LABEL_ADMIN | LabelAdminCockpit |
+| ops.manager@labelos.io | OPS_MANAGER | OpsManagerCockpit |
+| creative@labelos.io | CREATIVE_USER | CreativeCockpit |
+| artist@labelos.io | ARTIST_USER | ArtistCockpit |
+| finance@labelos.io | FINANCE_RESTRICT | FinanceCockpit |
+| partner@labelos.io | PARTNER_VIEW | PartnerCockpit |
 | Role | Email | Department |
 |------|-------|------------|
 | SYSTEM_ADMIN | admin.test@labelos.io | Direction |
