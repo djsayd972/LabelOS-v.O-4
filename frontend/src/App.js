@@ -44,9 +44,13 @@ import "@/components/UnassignedUser.css";
 import "@/components/EnterpriseAdminPanel.css";
 
 // V3 Entry System Components
-import { EntryScreen, PendingRequestInbox } from "@/components/entry";
+import { EntryScreen, PendingRequestInbox, WelcomeHubPage, JoinPage, MyRequestsPage, AdminApprovalsPage } from "@/components/entry";
 import "@/components/entry/EntryScreen.css";
 import "@/components/entry/PendingRequestInbox.css";
+import "@/components/entry/WelcomeHub.css";
+import "@/components/entry/JoinPage.css";
+import "@/components/entry/MyRequestsPage.css";
+import "@/components/entry/AdminApprovalsPage.css";
 
 // V3 Role Cockpits
 import { CockpitRouter } from "@/components/cockpits";
