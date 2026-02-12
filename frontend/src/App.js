@@ -1366,21 +1366,30 @@ const AppRoutes = () => {
     );
   }
 
-  // Redirect to login if not authenticated
+  // Redirect to welcome if not authenticated (P0: /welcome is the new entry point)
   if (!isAuthenticated) {
     return (
       <Routes>
+        {/* P0: Welcome is the main entry point */}
+        <Route path="/welcome" element={<WelcomeHubPage />} />
+        <Route path="/join" element={<JoinPage />} />
+        <Route path="/demo" element={<EntryScreen />} />
+        
+        {/* Auth Routes */}
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
         <Route path="/invite/accept" element={<InviteAcceptPage />} />
         <Route path="/activate" element={<ActivateAccountPage />} />
-        <Route path="/activate" element={<ActivateAccountPage />} />
+        
+        {/* Legal */}
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/cookies" element={<CookiesPage />} />
-        <Route path="*" element={<LoginPage />} />
+        
+        {/* Default: redirect to /welcome instead of /login */}
+        <Route path="*" element={<WelcomeHubPage />} />
       </Routes>
     );
   }
