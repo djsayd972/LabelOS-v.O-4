@@ -198,6 +198,9 @@ entry_router = create_entry_routes(db)
 # Initialize Demo System routes (demo workspaces with pre-filled data)
 demo_system_router = create_demo_system_routes(db)
 
+# Initialize Communication Core routes (Phase 6: Notifications, Feed, Mentions, WebSocket)
+communication_core_router = create_communication_core_routes(db, event_bus)
+
 # ============== MODELS ==============
 
 class ArtistBase(BaseModel):
