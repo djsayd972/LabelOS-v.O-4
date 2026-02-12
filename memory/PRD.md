@@ -219,20 +219,55 @@ DIRECTION, A&R, MARKETING, FINANCE, LEGAL, PRODUCTION, DISTRIBUTION, CREATIVE, S
 
 **Tested:** 37/37 tests passed - All billing flows verified
 
-### 🔵 Phase 9: Onboarding Polish (TODO)
-- Checklist engine
-- Progress bar in dashboard
-- Activation metrics
+### ✅ Phase 9: Onboarding System (COMPLETE - Feb 12, 2026)
+**Backend: `/app/backend/onboarding_system.py`**
 
-### 🔵 Phase 10: Production Readiness (TODO)
-- Error monitoring hooks
-- Performance logging
-- Background job system
-- Database indexing
-- Backup strategy
-- Disaster recovery plan
+**Onboarding Checklist Engine:**
+- 5 phases: workspace_setup → team_structure → first_artist → first_project → operational
+- Auto-detection of milestone completion (checks DB collections)
+- Manual milestone marking (complete/skip)
+- Progress tracking API
 
-### 🔵 Branding (COMPLETE - Feb 12, 2026)
+**Endpoints:**
+- `GET /api/onboarding/status` - Full onboarding status with progress %
+- `GET /api/onboarding/checklist` - Complete checklist definition
+- `GET /api/onboarding/first-day-guide` - Role-based operational guidance
+- `POST /api/onboarding/complete` - Mark onboarding finished
+- `POST /api/onboarding/skip` - Skip for experienced users
+- `GET /api/onboarding/department-missions/{dept}` - Department-specific tasks
+
+**Department Missions:**
+- DIRECTION, ARTISTIQUE, ADMIN_FINANCE, MARKETING, PRODUCTION
+- Role-based first day guidance
+
+### ✅ Phase 10: Production Readiness (COMPLETE - Feb 12, 2026)
+**Backend: `/app/backend/production_readiness.py`**
+
+**Health Endpoints:**
+- `GET /api/health` - Full health check (database, memory, disk)
+- `GET /api/health/live` - Kubernetes liveness probe
+- `GET /api/health/ready` - Kubernetes readiness probe
+
+**Error Boundary:**
+- `ErrorBoundaryMiddleware` - Global exception handler
+- Structured JSON logging
+- Request ID tracking
+- Error persistence to `error_logs` collection
+
+**Crash Recovery:**
+- `GET /api/admin/recovery/check` - List incomplete operations
+- `POST /api/admin/recovery/transactions` - Recover stale payments
+- `POST /api/admin/cleanup/demos` - Clean expired demos
+
+**Background Task Safety:**
+- Idempotent task runner
+- Task status tracking
+- Safe restart behavior
+
+**Documentation:**
+- `/app/DISASTER_RECOVERY.md` - Full DR procedures
+
+### ✅ Branding (COMPLETE - Feb 12, 2026)
 - ✅ Removed all "Made with Emergent" references
 - ✅ LabelOS sovereign product identity established
 
