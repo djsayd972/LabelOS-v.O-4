@@ -743,6 +743,9 @@ app.include_router(finance_engine_router)
 # Include Communication Core router (Phase 6: Real-time notifications, feed, mentions, WebSocket)
 app.include_router(communication_core_router)
 
+# Include Subscription State router (Phase 7: Demo/Trial/Production isolation)
+app.include_router(subscription_router)
+
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
