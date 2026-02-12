@@ -1,24 +1,31 @@
 // LabelOS V3 - Notifications Center Component
-// Bell icon with dropdown for notifications
-// NON-DESTRUCTIVE: New component
+// Phase 6: Communication Core - Bell icon with dropdown for notifications
+// Uses /api/comm/* endpoints
 
 import { useState, useEffect, useRef } from 'react';
 import { useAuth } from '../Auth';
 import { useNavigate } from 'react-router-dom';
 import { 
   Bell, Check, CheckCheck, MessageSquare, UserPlus, 
-  AlertCircle, Clock, X
+  AlertCircle, Clock, X, AtSign, FileText, DollarSign
 } from 'lucide-react';
 import './NotificationsCenter.css';
 
 const API_URL = process.env.REACT_APP_BACKEND_URL;
 
-// Notification type icons
+// Notification type icons mapping to Phase 6 types
 const NOTIF_ICONS = {
-  mention: MessageSquare,
-  assignment: UserPlus,
-  approval: Check,
-  alert: AlertCircle,
+  mention: AtSign,
+  task_assigned: UserPlus,
+  task_completed: Check,
+  approval_requested: AlertCircle,
+  approval_granted: Check,
+  expense_submitted: DollarSign,
+  expense_approved: DollarSign,
+  budget_alert: AlertCircle,
+  join_request: UserPlus,
+  service_note: FileText,
+  system_alert: Bell,
   default: Bell
 };
 
