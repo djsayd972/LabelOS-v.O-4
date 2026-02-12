@@ -407,6 +407,7 @@ def create_entry_routes(db):
         
         now = datetime.now(timezone.utc).isoformat()
         new_role = data.role if data and data.role else "PARTNER_VIEW"
+        new_department = data.department if data and data.department else "A&R"
         
         # Update membership to ACTIVE
         await db.workspace_memberships.update_one(
@@ -414,6 +415,7 @@ def create_entry_routes(db):
             {"$set": {
                 "status": MembershipStatus.ACTIVE.value,
                 "role": new_role,
+                "department": new_department,
                 "approved_at": now,
                 "approved_by": user["id"],
                 "updated_at": now
@@ -427,7 +429,9 @@ def create_entry_routes(db):
                 {"$set": {
                     "tenant_id": workspace_id,
                     "system_role": new_role,
-                    "role": new_role.lower().replace("_", "-")
+                    "department": new_department,
+                    "role": new_role.lower().replace("_", "-"),
+                    "needs_subscription": False
                 }}
             )
         
