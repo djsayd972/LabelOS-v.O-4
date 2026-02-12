@@ -1,0 +1,112 @@
+/**
+ * Select Styles
+ */
+
+.los-select {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.los-select__label {
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--fg-secondary);
+}
+
+.los-select__required {
+  color: var(--color-status-error);
+  margin-left: var(--space-1);
+}
+
+.los-select__wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.los-select__input {
+  width: 100%;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  color: var(--fg-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  padding: 0 var(--input-padding-x);
+  padding-right: calc(var(--input-padding-x) + 28px);
+  cursor: pointer;
+  appearance: none;
+  transition: all var(--duration-fast) var(--ease-default);
+}
+
+.los-select__input:hover:not(:disabled) {
+  border-color: var(--border-strong);
+}
+
+.los-select__input:focus {
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px var(--color-brand-primary-muted);
+}
+
+.los-select__input option {
+  background: var(--bg-surface-raised);
+  color: var(--fg-primary);
+}
+
+/* Sizes */
+.los-select--sm .los-select__input {
+  height: var(--input-height-sm);
+}
+
+.los-select--md .los-select__input {
+  height: var(--input-height-md);
+}
+
+.los-select--lg .los-select__input {
+  height: var(--input-height-lg);
+  font-size: var(--text-base);
+}
+
+/* Chevron */
+.los-select__chevron {
+  position: absolute;
+  right: var(--input-padding-x);
+  display: flex;
+  color: var(--fg-tertiary);
+  pointer-events: none;
+  transition: transform var(--duration-fast) var(--ease-default);
+}
+
+.los-select--focused .los-select__chevron {
+  transform: rotate(180deg);
+}
+
+/* States */
+.los-select--error .los-select__input {
+  border-color: var(--color-status-error);
+}
+
+.los-select--disabled {
+  opacity: 0.5;
+}
+
+.los-select--disabled .los-select__input {
+  cursor: not-allowed;
+  background: var(--bg-surface-raised);
+}
+
+/* Feedback */
+.los-select__error {
+  font-size: var(--text-xs);
+  color: var(--color-status-error);
+  margin: 0;
+}
+
+.los-select__hint {
+  font-size: var(--text-xs);
+  color: var(--fg-tertiary);
+  margin: 0;
+}
