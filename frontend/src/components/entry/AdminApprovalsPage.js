@@ -93,7 +93,7 @@ const PendingRequestCard = ({ request, onApprove, onReject }) => {
         <div className="role-select-wrap">
           <button 
             className="role-select-btn"
-            onClick={() => setShowRoleSelect(!showRoleSelect)}
+            onClick={() => { setShowRoleSelect(!showRoleSelect); setShowDeptSelect(false); }}
           >
             Rôle: {ROLES.find(r => r.value === selectedRole)?.label}
             {showRoleSelect ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
@@ -110,6 +110,33 @@ const PendingRequestCard = ({ request, onApprove, onReject }) => {
                   }}
                 >
                   {role.label}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Department selection */}
+        <div className="role-select-wrap">
+          <button 
+            className="role-select-btn"
+            onClick={() => { setShowDeptSelect(!showDeptSelect); setShowRoleSelect(false); }}
+          >
+            Dept: {DEPARTMENTS.find(d => d.value === selectedDepartment)?.label}
+            {showDeptSelect ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+          </button>
+          {showDeptSelect && (
+            <div className="role-dropdown">
+              {DEPARTMENTS.map(dept => (
+                <button
+                  key={dept.value}
+                  className={selectedDepartment === dept.value ? 'active' : ''}
+                  onClick={() => {
+                    setSelectedDepartment(dept.value);
+                    setShowDeptSelect(false);
+                  }}
+                >
+                  {dept.label}
                 </button>
               ))}
             </div>
