@@ -790,6 +790,9 @@ app.include_router(production_router)
 # Include Telemetry router (Field Testing)
 app.include_router(telemetry_router)
 
+# Include LCX Certified Export router
+app.include_router(export_router)
+
 # Add Error Boundary Middleware (Phase 10) - catches all unhandled exceptions
 app.add_middleware(ErrorBoundaryMiddleware, db=db)
 
