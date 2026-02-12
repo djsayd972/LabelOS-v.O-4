@@ -1362,6 +1362,7 @@ const AppRoutes = () => {
         <Route path="/join" element={<JoinPage />} />
         <Route path="/demo" element={<DemoTunnel />} />
         <Route path="/create-label" element={<EntryScreen />} />
+        <Route path="/pricing" element={<PricingPage />} />
         
         {/* Auth Routes */}
         <Route path="/login" element={<LoginPage />} />
@@ -1389,6 +1390,7 @@ const AppRoutes = () => {
         <Route path="/join" element={<JoinPage />} />
         <Route path="/demo" element={<DemoTunnel />} />
         <Route path="/create-label" element={<EntryScreen />} />
+        <Route path="/pricing" element={<PricingPage />} />
         
         {/* Auth Routes */}
         <Route path="/login" element={<LoginPage />} />
@@ -1405,6 +1407,21 @@ const AppRoutes = () => {
         
         {/* Default: redirect to /welcome instead of /login */}
         <Route path="*" element={<WelcomeHubPage />} />
+      </Routes>
+    );
+  }
+  
+  // Routes requiring authentication but no workspace yet (pricing, create-workspace)
+  const needsSubscription = user?.subscription_status === 'none' || user?.needs_subscription;
+  const needsWorkspace = !user?.tenant_id || user?.tenant_id === 'pending';
+  
+  if (needsSubscription || needsWorkspace) {
+    return (
+      <Routes>
+        <Route path="/pricing" element={<PricingPage />} />
+        <Route path="/billing/success" element={<PricingPage />} />
+        <Route path="/create-workspace" element={<CreateWorkspacePage />} />
+        <Route path="*" element={<PricingPage />} />
       </Routes>
     );
   }
