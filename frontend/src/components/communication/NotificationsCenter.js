@@ -123,12 +123,16 @@ export const NotificationsCenter = () => {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  // Mark notification as read
+  // Mark notification as read (Phase 6 API uses notification_ids array)
   const markAsRead = async (notificationId) => {
     try {
-      await fetch(`${API_URL}/api/communication/notifications/${notificationId}/read`, {
+      await fetch(`${API_URL}/api/comm/notifications/mark-read`, {
         method: 'POST',
-        headers: { 'Authorization': `Bearer ${token}` }
+        headers: { 
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ notification_ids: [notificationId] })
       });
 
       setNotifications(prev => 
@@ -143,9 +147,13 @@ export const NotificationsCenter = () => {
   // Mark all as read
   const markAllAsRead = async () => {
     try {
-      await fetch(`${API_URL}/api/communication/notifications/read-all`, {
+      await fetch(`${API_URL}/api/comm/notifications/mark-read`, {
         method: 'POST',
-        headers: { 'Authorization': `Bearer ${token}` }
+        headers: { 
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ mark_all: true })
       });
 
       setNotifications(prev => prev.map(n => ({ ...n, read: true })));
