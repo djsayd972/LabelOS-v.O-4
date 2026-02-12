@@ -241,7 +241,7 @@ export const AdminApprovalsPage = () => {
   }, [fetchApprovals]);
 
   // Handle approve
-  const handleApprove = async (membershipId, role) => {
+  const handleApprove = async (membershipId, role, department) => {
     try {
       const res = await fetch(`${API_URL}/api/entry/admin/approvals/${membershipId}/approve`, {
         method: 'POST',
@@ -249,7 +249,7 @@ export const AdminApprovalsPage = () => {
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${token}`
         },
-        body: JSON.stringify({ role })
+        body: JSON.stringify({ role, department })
       });
 
       if (!res.ok) {
