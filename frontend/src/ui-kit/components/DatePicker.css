@@ -1,0 +1,72 @@
+/**
+ * DatePicker Styles
+ */
+
+.los-datepicker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.los-datepicker__label {
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--fg-secondary);
+}
+
+.los-datepicker__required {
+  color: var(--color-status-error);
+  margin-left: var(--space-1);
+}
+
+.los-datepicker__wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.los-datepicker__icon {
+  position: absolute;
+  left: var(--input-padding-x);
+  color: var(--fg-tertiary);
+  pointer-events: none;
+}
+
+.los-datepicker__input {
+  width: 100%;
+  padding: 0 var(--input-padding-x);
+  padding-left: calc(var(--input-padding-x) + 28px);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  color: var(--fg-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  transition: all var(--duration-fast) var(--ease-default);
+}
+
+.los-datepicker__input::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  opacity: 0.5;
+  cursor: pointer;
+}
+
+.los-datepicker--sm .los-datepicker__input { height: var(--input-height-sm); }
+.los-datepicker--md .los-datepicker__input { height: var(--input-height-md); }
+.los-datepicker--lg .los-datepicker__input { height: var(--input-height-lg); }
+
+.los-datepicker__input:focus {
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px var(--color-brand-primary-muted);
+}
+
+.los-datepicker--error .los-datepicker__input {
+  border-color: var(--color-status-error);
+}
+
+.los-datepicker__error {
+  font-size: var(--text-xs);
+  color: var(--color-status-error);
+  margin: 0;
+}
