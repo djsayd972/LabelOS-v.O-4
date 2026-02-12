@@ -63,6 +63,22 @@ audit_service = create_audit_service(db)
 # Add Tenant Isolation Middleware
 app.add_middleware(TenantMiddleware)
 
+# ============== PHASE 7: SUBSCRIPTION STATE MACHINE ==============
+from subscription_state import (
+    create_subscription_routes,
+    SubscriptionStateMachine,
+    SubscriptionEnforcerMiddleware,
+    BillingLockService,
+    DemoIsolationService,
+    WorkspaceState
+)
+
+# Initialize Phase 7 services
+subscription_router, subscription_state_machine, billing_lock_service, demo_isolation_service = create_subscription_routes(db)
+
+# Add Subscription Enforcer Middleware (AFTER TenantMiddleware)
+app.add_middleware(SubscriptionEnforcerMiddleware, db=db)
+
 # ============== SECURITY MODULE (Phase A - Legacy) ==============
 from security import (
     create_security_routes, limiter, RATE_LIMITS,
