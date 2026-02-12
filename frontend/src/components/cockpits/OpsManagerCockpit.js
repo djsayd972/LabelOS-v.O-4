@@ -180,7 +180,7 @@ export const OpsManagerCockpit = ({ user }) => {
         <section className="cockpit-section">
           <div className="section-header">
             <h2>Mes Tâches</h2>
-            <button className="link-btn" onClick={() => navigate('/pms/tasks')}>
+            <button className="link-btn" onClick={() => navigate('/pms')}>
               Voir tout <ArrowRight size={14} />
             </button>
           </div>
@@ -195,7 +195,7 @@ export const OpsManagerCockpit = ({ user }) => {
                 <TaskCard 
                   key={task.id} 
                   task={task} 
-                  onClick={() => navigate(`/pms/tasks/${task.id}`)}
+                  onClick={() => navigate(`/pms`)}
                 />
               ))
             )}
@@ -206,8 +206,8 @@ export const OpsManagerCockpit = ({ user }) => {
         <section className="cockpit-section">
           <div className="section-header">
             <h2>Prochaines Échéances</h2>
-            <button className="link-btn" onClick={() => navigate('/pms/calendar')}>
-              Calendrier <ArrowRight size={14} />
+            <button className="link-btn" onClick={() => navigate('/pms/planning')}>
+              Planning <ArrowRight size={14} />
             </button>
           </div>
           <div className="deadlines-list">
@@ -223,10 +223,10 @@ export const OpsManagerCockpit = ({ user }) => {
           {/* Quick Links */}
           <h2 style={{ marginTop: '1.5rem' }}>Accès Rapide</h2>
           <div className="quick-links compact">
-            <button onClick={() => navigate('/pms/tasks?status=IN_PROGRESS')} className="quick-link">
+            <button onClick={() => navigate('/pms')} className="quick-link">
               <Clock size={18} /> En cours ({stats.inProgress})
             </button>
-            <button onClick={() => navigate('/pms/tasks?overdue=true')} className="quick-link alert">
+            <button onClick={() => navigate('/pms')} className="quick-link alert">
               <AlertTriangle size={18} /> En retard ({stats.overdue})
             </button>
           </div>
