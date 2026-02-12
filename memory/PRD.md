@@ -3,25 +3,34 @@
 ## Original Problem Statement
 Build LabelOS as a professional SaaS music label management platform with workspace-based multi-tenancy, artist collaboration, modular architecture, and enterprise-grade security.
 
-**Latest Priority (Feb 2026)**: Transform LabelOS into a controlled multi-workspace operating system with professional access-controlled membership architecture. Each cockpit = a workstation with a deterministic department assistant.
+**Latest Priority (Feb 2026)**: Paywall obligatoire avec Stripe avant accès workspace. Finance Cockpit v1 et Notification Center sont les prochaines priorités.
 
 ## Architecture Overview
 
 ### Core Principles
 - Multi-tenant strict isolation: each label = Workspace (tenant)
 - **Dual Workspace Modes**: INTERNAL (full OS, no SaaS) vs COMMERCIAL (billing + limits)
-- **Workspace owns subscription** (trial is workspace-level only)
+- **Paywall Obligatoire**: Utilisateurs doivent s'abonner via Stripe AVANT de créer un workspace
 - **Users belong to workspaces via memberships**
-- **Admin controls all access** - no self-deletion allowed
+- **Admin controls all access** - Approbation obligatoire avec choix rôle + département
 - Security by roles and scopes (SYSTEM_ADMIN/LABEL_ADMIN/OPS_MANAGER/etc.) + auditability
 - Onboarding stays structured (wizard + sample data) - never empty dashboard
-- SaaS is proprietary and modular: plug-in style modules, not monolith
 
-### Workspace Modes
-| Mode | Description | Billing | Limits | Trial UI |
-|------|-------------|---------|--------|----------|
-| **INTERNAL** | Full OS for Factory Maker Studio | ❌ Disabled | ❌ Disabled | ❌ Hidden |
-| **COMMERCIAL** | SaaS for external labels | ✅ Enabled | ✅ Enabled | ✅ Shown |
+### Entry Flow (NOUVEAU - Feb 12, 2026)
+```
+/welcome → 3 Tunnels:
+  1. "Découvrir la démo" → /demo → Workspace demo 3 jours
+  2. "Créer mon label" → /pricing → Stripe checkout → /create-workspace
+  3. "Rejoindre un label" → /join → Demande PENDING → Admin approuve avec rôle + département
+```
+
+### Subscription Plans (Stripe)
+| Plan | Prix | Durée | Features |
+|------|------|-------|----------|
+| Essai Gratuit | 0€ (1€ validation carte) | 3 jours | Accès complet |
+| Starter | 29€/mois | 30 jours | 5 users, 10 artistes |
+| Pro | 79€/mois | 30 jours | 15 users, 50 artistes |
+| Enterprise | 790€/an | 365 jours | Illimité |
 
 ### User Roles & Permissions (RBAC Matrix V2)
 | Role | Description | Key Permissions |
@@ -34,11 +43,32 @@ Build LabelOS as a professional SaaS music label management platform with worksp
 | FINANCE_RESTRICT | Finance only | Legal Vault, Documents, Finance |
 | PARTNER_VIEW | External read-only | Limited read access |
 
-## Implementation Status - LabelOS Architectural Upgrade
+### Departments (NOUVEAU)
+- DIRECTION, A&R, MARKETING, FINANCE, LEGAL, PRODUCTION, DISTRIBUTION, CREATIVE, SUPPORT
+
+## Implementation Status - LabelOS Feb 2026
+
+### ✅ Paywall Stripe & Entry Refonte (Complete - Feb 12, 2026)
+- **Register ne crée plus de workspace automatique**
+- `/pricing` page avec 4 plans + 3 credit packages
+- Stripe Checkout integration (`billing_system.py`)
+- `/create-workspace` page après paiement réussi
+- Admin approvals avec sélecteur rôle + département
+- Demo tunnel avec workspace isolé 3 jours
+
+**Backend Files:**
+- `/app/backend/billing_system.py` - Nouveau système Stripe
+- `/app/backend/auth_enhanced.py` - Register modifié (pas de workspace auto)
+- `/app/backend/entry_system.py` - Approve avec département
+
+**Frontend Files:**
+- `/app/frontend/src/pages/PricingPage.js` - Page pricing
+- `/app/frontend/src/pages/CreateWorkspacePage.js` - Création workspace
+- `/app/frontend/src/components/entry/AdminApprovalsPage.js` - Sélecteur département
 
 ### ✅ Phase 1: Entry System Rebuild (Complete - Feb 2026)
 - Professional onboarding flow with "Join a label," "Create a label," and "Explore demo" options
-- Admin dashboard for pending join requests at `/admin/requests`
+- Admin dashboard for pending join requests at `/admin/approvals`
 - Token-based activation flow (email-optional)
 
 ### ✅ Phase 2: Role Cockpits (Complete - Feb 2026)
