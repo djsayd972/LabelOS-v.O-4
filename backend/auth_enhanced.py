@@ -294,15 +294,15 @@ def create_enhanced_auth_routes(db):
         # Cleanup: Keep only last 5 sessions per user, delete older ones
         user_sessions = await db.sessions.find(
             {"user_id": user_id, "revoked": False},
-            {"_id": 0, "id": 1, "created_at": 1}
+            {"_id": 0, "session_id": 1, "created_at": 1}
         ).sort("created_at", -1).to_list(100)
         
         if len(user_sessions) > 5:
-            old_session_ids = [s["id"] for s in user_sessions[5:]]
-            await db.sessions.delete_many({"id": {"$in": old_session_ids}})
+            old_session_ids = [s["session_id"] for s in user_sessions[5:]]
+            await db.sessions.delete_many({"session_id": {"$in": old_session_ids}})
         
-        # Create tokens
-        access_token = create_access_token(user_id, user["email"], user["role"], tenant_id, session_id)
+        # Create tokens (tenant_id can be None for new users who haven't subscribed)
+        access_token = create_access_token(user_id, user["email"], user["role"], user.get("tenant_id") or "pending", session_id)
         refresh_token = create_refresh_token(user_id, session_id)
         
         return TokenResponse(
@@ -315,7 +315,7 @@ def create_enhanced_auth_routes(db):
                 role=user["role"],
                 system_role=user.get("system_role"),
                 department=user.get("department"),
-                tenant_id=tenant_id,
+                tenant_id=user.get("tenant_id") or "pending",
                 subscription_status=user["subscription_status"],
                 email_verified=user["email_verified"],
                 created_at=datetime.fromisoformat(user["created_at"])
