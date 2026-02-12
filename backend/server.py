@@ -158,6 +158,9 @@ cockpit_v2_router = create_cockpit_v2_routes(db)
 # Initialize AI Chat routes (conversational assistant powered by Claude)
 ai_chat_router = create_ai_chat_routes(db)
 
+# Initialize Entry System routes (P0: /welcome hub, join requests, approvals)
+entry_router = create_entry_routes(db)
+
 # ============== MODELS ==============
 
 class ArtistBase(BaseModel):
