@@ -1,0 +1,62 @@
+/**
+ * AppShell Styles
+ */
+
+.los-app-shell {
+  min-height: 100vh;
+  background: var(--bg-app);
+  display: flex;
+  flex-direction: column;
+}
+
+.los-app-shell__topbar {
+  position: sticky;
+  top: 0;
+  height: var(--topbar-height);
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-default);
+  z-index: var(--z-sticky);
+  flex-shrink: 0;
+}
+
+.los-app-shell__body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.los-app-shell__sidebar {
+  width: var(--sidebar-width);
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border-default);
+  flex-shrink: 0;
+  overflow-y: auto;
+  transition: width var(--duration-normal) var(--ease-default);
+}
+
+.los-app-shell--collapsed .los-app-shell__sidebar {
+  width: 72px;
+}
+
+.los-app-shell__main {
+  flex: 1;
+  overflow-y: auto;
+  min-width: 0;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .los-app-shell__sidebar {
+    position: fixed;
+    top: var(--topbar-height);
+    left: 0;
+    bottom: 0;
+    z-index: var(--z-overlay);
+    transform: translateX(-100%);
+    transition: transform var(--duration-normal) var(--ease-default);
+  }
+  
+  .los-app-shell--sidebar-open .los-app-shell__sidebar {
+    transform: translateX(0);
+  }
+}
