@@ -72,6 +72,7 @@ from cockpit_assistants import create_cockpit_assistant_routes
 from cockpit_assistants_v2 import create_cockpit_v2_routes
 from ai_chat import create_ai_chat_routes
 from entry_system import create_entry_routes
+from demo_system import create_demo_routes as create_demo_system_routes
 
 # Initialize SaaS routes with db
 auth_router = create_enhanced_auth_routes(db)
