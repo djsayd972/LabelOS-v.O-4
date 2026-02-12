@@ -1,0 +1,47 @@
+/**
+ * ConfirmDialog Styles
+ */
+
+.los-confirm-dialog__body {
+  text-align: center;
+  padding: var(--space-4) 0;
+}
+
+.los-confirm-dialog__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-full);
+  margin-bottom: var(--space-4);
+}
+
+.los-confirm-dialog--danger .los-confirm-dialog__icon {
+  background: var(--color-status-error-muted);
+  color: var(--color-status-error);
+}
+
+.los-confirm-dialog--warning .los-confirm-dialog__icon {
+  background: var(--color-status-warning-muted);
+  color: var(--color-status-warning);
+}
+
+.los-confirm-dialog--info .los-confirm-dialog__icon {
+  background: var(--color-status-info-muted);
+  color: var(--color-status-info);
+}
+
+.los-confirm-dialog__title {
+  font-size: var(--text-lg);
+  font-weight: var(--font-semibold);
+  color: var(--fg-primary);
+  margin: 0 0 var(--space-2) 0;
+}
+
+.los-confirm-dialog__message {
+  font-size: var(--text-sm);
+  color: var(--fg-secondary);
+  margin: 0;
+  line-height: var(--leading-relaxed);
+}
