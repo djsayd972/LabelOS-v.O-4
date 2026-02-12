@@ -104,8 +104,11 @@ export const NotificationsCenter = () => {
 
   // Load on mount and periodically
   useEffect(() => {
-    fetchNotifications();
-    const interval = setInterval(fetchNotifications, 60000); // Every minute
+    if (token) {
+      fetchNotifications();
+      fetchNotificationCount();
+    }
+    const interval = setInterval(fetchNotificationCount, 30000); // Every 30 seconds
     return () => clearInterval(interval);
   }, [token]);
 
