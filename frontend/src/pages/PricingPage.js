@@ -2,7 +2,7 @@
 // Stripe subscription checkout before workspace access
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { useAuth } from '../contexts/AuthContext';
+import { useAuth } from '@/components/Auth';
 import { Check, CreditCard, Zap, Building2, Crown, ArrowLeft, Loader2 } from 'lucide-react';
 import './PricingPage.css';
 
