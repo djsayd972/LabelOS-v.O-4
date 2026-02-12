@@ -1575,6 +1575,11 @@ const AppRoutes = () => {
             <Route path="/admin/members" element={<WorkspaceMembersPage />} />
             <Route path="/admin/enterprise" element={<EnterpriseAdminPanel />} />
             <Route path="/admin/requests" element={<PendingRequestInbox />} />
+            <Route path="/admin/approvals" element={<AdminApprovalsPage />} />
+            
+            {/* P0 Entry System - Authenticated Entry Routes */}
+            <Route path="/requests" element={<MyRequestsPage />} />
+            <Route path="/welcome" element={<WelcomeHubPage />} />
             
             {/* Team Matrix Route */}
             <Route path="/team-matrix" element={<TeamMatrixPage />} />
