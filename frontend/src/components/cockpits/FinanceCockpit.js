@@ -169,14 +169,14 @@ export const FinanceCockpit = ({ user }) => {
         {/* Recent Transactions & Docs */}
         <section className="cockpit-section">
           <div className="section-header">
-            <h2>Transactions Récentes</h2>
-            <button className="link-btn" onClick={() => navigate('/finance/transactions')}>
+            <h2>Projets</h2>
+            <button className="link-btn" onClick={() => navigate('/projects')}>
               Voir tout <ArrowRight size={14} />
             </button>
           </div>
           <div className="transactions-list">
             {transactions.length === 0 ? (
-              <p className="no-items">Aucune transaction récente</p>
+              <p className="no-items">Voir les projets pour le suivi budgétaire</p>
             ) : (
               transactions.map(tx => (
                 <TransactionItem key={tx.id} tx={tx} />
@@ -188,10 +188,12 @@ export const FinanceCockpit = ({ user }) => {
           <h2 style={{ marginTop: '1.5rem' }}>Documents Financiers</h2>
           <div className="finance-docs">
             {docs.length === 0 ? (
-              <p className="no-items">Aucun document</p>
+              <button className="link-btn" onClick={() => navigate('/legal-vault')}>
+                Voir les documents <ArrowRight size={14} />
+              </button>
             ) : (
               docs.map(doc => (
-                <FinanceDoc key={doc.id} doc={doc} onClick={() => navigate(`/legal-vault/${doc.id}`)} />
+                <FinanceDoc key={doc.id} doc={doc} onClick={() => navigate(`/legal-vault`)} />
               ))
             )}
           </div>
