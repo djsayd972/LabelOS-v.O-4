@@ -236,7 +236,7 @@ def create_enhanced_auth_routes(db):
     @apply_rate_limit("auth")
     async def register(request: Request, user_data: UserRegister):
         # Check if user exists
-        existing = await db.users.find_one({"email": user_data.email})
+        existing = await db.users.find_one({"email": user_data.email.lower()})
         if existing:
             raise HTTPException(status_code=400, detail="Email already registered")
         
@@ -244,83 +244,36 @@ def create_enhanced_auth_routes(db):
         total_users = await db.users.count_documents({})
         is_super_admin = total_users == 0
         
-        # Create tenant for new organization
-        tenant_id = str(uuid.uuid4())
-        tenant = {
-            "id": tenant_id,
-            "name": user_data.company_name or f"{user_data.name}'s Workspace",
-            "owner_id": None,  # Will be updated after user creation
-            "created_at": datetime.now(timezone.utc).isoformat(),
-            "updated_at": datetime.now(timezone.utc).isoformat(),
-            "subscription_status": "trialing",
-            "subscription_plan": None,
-            "trial_ends_at": (datetime.now(timezone.utc) + timedelta(days=14)).isoformat(),
-            "settings": {
-                "max_users": 5,
-                "max_artists": 5,
-                "max_projects": 10
-            },
-            "onboarding": {
-                "workspace_created": True,
-                "first_artist_added": False,
-                "first_project_created": False,
-                "team_invited": False,
-                "onboarding_completed": False,
-                "current_step": 1,
-                "demo_seeded": False,
-                "skipped": False
-            }
-        }
-        
-        # Create user
+        # Create user WITHOUT workspace - they must subscribe first
         user_id = str(uuid.uuid4())
         verification_token = generate_verification_token()
         
         user = {
             "id": user_id,
-            "email": user_data.email,
+            "email": user_data.email.lower(),
             "name": user_data.name,
             "password": hash_password(user_data.password),
-            "role": "super_admin" if is_super_admin else "admin",
-            "user_type": "owner",  # owner, team_member, or artist
-            "tenant_id": tenant_id,
+            "role": "super_admin" if is_super_admin else "user",  # Default to 'user' not 'admin'
+            "user_type": "pending",  # Not yet assigned to workspace
+            "tenant_id": None,  # No workspace yet - must subscribe
             "email_verified": False,
             "verification_token": verification_token,
-            "subscription_status": "trialing",
-            "trial_ends_at": (datetime.now(timezone.utc) + timedelta(days=14)).isoformat(),
+            "subscription_status": "none",  # Must subscribe
+            "trial_ends_at": None,
             "stripe_customer_id": None,
+            "card_registered": False,
             "created_at": datetime.now(timezone.utc).isoformat(),
             "updated_at": datetime.now(timezone.utc).isoformat(),
             "last_login": None,
             "login_count": 0,
             "data_consent": True,
             "marketing_consent": False,
-            "needs_onboarding": True
+            "needs_onboarding": True,
+            "needs_subscription": True  # Flag for paywall
         }
         
-        # Update tenant owner
-        tenant["owner_id"] = user_id
-        
-        # Save to DB
-        await db.tenants.insert_one(tenant)
+        # Save user to DB
         await db.users.insert_one(user)
-        
-        # Create workspace membership for owner (SYSTEM_ADMIN)
-        membership_id = str(uuid.uuid4())
-        membership = {
-            "id": membership_id,
-            "workspace_id": tenant_id,
-            "user_id": user_id,
-            "display_name": user_data.name,
-            "email": user_data.email,
-            "role": "SYSTEM_ADMIN",
-            "status": "ACTIVE",
-            "invited_by": None,
-            "approved_by": None,
-            "created_at": datetime.now(timezone.utc).isoformat(),
-            "updated_at": datetime.now(timezone.utc).isoformat()
-        }
-        await db.workspace_memberships.insert_one(membership)
         
         # Create session
         client_info = get_client_info(request)
@@ -328,7 +281,7 @@ def create_enhanced_auth_routes(db):
         session = {
             "session_id": session_id,
             "user_id": user_id,
-            "tenant_id": tenant_id,
+            "tenant_id": None,  # No tenant yet
             "device": client_info["device"],
             "ip_address": client_info["ip_address"],
             "user_agent": client_info["user_agent"],
