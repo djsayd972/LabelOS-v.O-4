@@ -612,7 +612,7 @@ def create_production_routes(db):
         if not user:
             raise HTTPException(status_code=401, detail="User not found")
         role = user.get("system_role") or user.get("role")
-        if role not in ["SYSTEM_ADMIN", "super_admin"]:
+        if role not in ["SYSTEM_ADMIN", "LABEL_ADMIN", "super_admin", "admin"]:
             raise HTTPException(status_code=403, detail="Admin required")
         return user
     
