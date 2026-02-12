@@ -717,6 +717,9 @@ app.include_router(entry_router)
 # Include Demo System router (demo workspaces with pre-filled data)
 app.include_router(demo_system_router)
 
+# Include Finance Engine router (Phase 5: ERP-lite financial management)
+app.include_router(finance_engine_router)
+
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
