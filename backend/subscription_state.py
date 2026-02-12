@@ -182,7 +182,8 @@ class SubscriptionStateMachine:
     VALID_TRANSITIONS: Dict[WorkspaceState, Set[WorkspaceState]] = {
         WorkspaceState.DEMO: set(),  # DEMO CANNOT TRANSITION - it's isolated
         WorkspaceState.TRIAL: {
-            WorkspaceState.ACTIVE,     # Upgrade
+            WorkspaceState.ACTIVE,     # Upgrade (payment successful)
+            WorkspaceState.SUSPENDED,  # Trial expired (auto)
             WorkspaceState.CANCELLED,  # Give up
         },
         WorkspaceState.ACTIVE: {
