@@ -487,6 +487,153 @@ Chaque action est enregistrée :
 
 ---
 
+## Module 8 : Fonctionnalités Avancées (45 min)
+
+### 8.1 Objectifs d'apprentissage
+
+À la fin de ce module, vous saurez :
+- [ ] Utiliser l'assistant IA
+- [ ] Configurer les notifications
+- [ ] Comprendre les états de workspace
+- [ ] Utiliser les cockpits par rôle
+
+### 8.2 L'Assistant IA
+
+LabelOS intègre un assistant IA (Claude Sonnet 4.5) pour vous aider.
+
+**Accès** : Bouton "Assistant IA" en bas à droite
+
+**Capacités** :
+- Répondre à vos questions sur LabelOS
+- Analyser vos données (tâches, releases, artistes)
+- Suggérer des actions prioritaires
+- Fournir de l'aide contextuelle
+
+**Exemples de questions** :
+- "Quelles sont mes tâches urgentes ?"
+- "Résume l'activité de mon workspace cette semaine"
+- "Comment créer un budget ?"
+
+**Limitations** :
+- L'IA suggère, elle ne décide jamais
+- Les réponses sont en français
+- Historique conservé par conversation
+
+### 8.3 Les États de Workspace
+
+Votre workspace traverse différents états :
+
+| État | Signification | Actions possibles |
+|------|---------------|-------------------|
+| **DEMO** | Mode découverte | Explorer, pas d'upgrade possible |
+| **TRIAL** | Période d'essai | Tout sauf exports certifiés |
+| **ACTIVE** | Abonnement actif | Toutes fonctionnalités |
+| **PAST_DUE** | Paiement en retard | Grâce de 7 jours |
+| **SUSPENDED** | Compte suspendu | Lecture seule + export |
+
+**Vérifier votre état** : Icône d'information dans le header
+
+### 8.4 Cockpits par Rôle
+
+Chaque rôle a un cockpit adapté à ses missions :
+
+| Rôle | Cockpit | Focus principal |
+|------|---------|-----------------|
+| Admin | Label Admin | Vue globale, approbations |
+| Ops | Ops Manager | Tâches, planning, releases |
+| Créatif | Creative | Projets assignés, livrables |
+| Artiste | Artist | Mes releases, mes tâches |
+| Finance | Finance | Budgets, dépenses |
+
+### 8.5 Notifications et Feed
+
+**Centre de notifications** (cloche en haut à droite) :
+- Approbations en attente
+- Mentions (@votreNom)
+- Alertes système
+- Échéances proches
+
+**Feed d'activité** (Communication) :
+- Actions récentes du workspace
+- Notes de service
+- Activité par département
+
+### 8.6 Exercice pratique #8
+
+**Objectif** : Explorer les fonctionnalités avancées
+
+1. Ouvrez l'assistant IA
+2. Posez la question : "Quelles sont les tâches urgentes ?"
+3. Consultez vos notifications
+4. Allez dans Communication pour voir l'activité
+5. Vérifiez l'état de votre workspace
+
+**Temps estimé** : 15 minutes
+
+---
+
+## Module 9 : Cas Pratiques Métier (60 min)
+
+### 9.1 Cas #1 : Sortie d'un Single
+
+**Scénario** : Vous préparez la sortie d'un single pour un artiste.
+
+**Workflow** :
+```
+1. Créer le projet (type: Single)
+   └─▶ Associer à l'artiste
+   
+2. Créer le budget
+   └─▶ Catégories: production, marketing
+   
+3. Ajouter les tâches
+   ├─▶ Mixage
+   ├─▶ Mastering  
+   ├─▶ Artwork
+   └─▶ Distribution
+   
+4. Upload des documents
+   ├─▶ Contrat
+   └─▶ Métadonnées
+   
+5. Passage en Production
+   └─▶ Suivi des dépenses
+   
+6. Finalisation
+   └─▶ Statut: Completed
+```
+
+**Exercice** : Créez un projet single complet pour DJ Test.
+
+### 9.2 Cas #2 : Onboarding d'un Artiste
+
+**Scénario** : Un nouvel artiste rejoint votre label.
+
+**Checklist** :
+- [ ] Créer la fiche artiste
+- [ ] Renseigner les réseaux sociaux
+- [ ] Uploader le contrat signé
+- [ ] Créer un premier projet
+- [ ] Inviter l'artiste sur le workspace (rôle: ARTIST_USER)
+
+**Exercice** : Onboardez un artiste fictif "Luna Nova".
+
+### 9.3 Cas #3 : Audit Financier
+
+**Scénario** : Un cabinet comptable demande l'historique financier Q1.
+
+**Procédure** :
+1. Aller dans Admin > Exports
+2. Créer un export `finance_pack`
+3. Mode: `legal_partner` (masque les données sensibles)
+4. Période: Q1 2026
+5. Télécharger le bundle
+6. Transmettre au cabinet
+
+**Exercice** : Créez un export financier pour Q1.
+
+---
+
 ## Évaluation Finale
 
 ### Quiz de validation
@@ -511,14 +658,29 @@ Répondez à ces questions pour valider votre formation :
 4. **Qui peut approuver une dépense > 1000€ ?**
    - [ ] Tout le monde
    - [ ] Manager uniquement
-   - [ ] Label Admin
+   - [ ] Label Admin ou Finance Admin
 
 5. **Comment vérifier l'intégrité d'un export LCX ?**
    - [ ] Ouvrir le ZIP
    - [ ] Cliquer sur l'icône de vérification dans Admin > Exports
    - [ ] Contacter le support
 
-**Réponses** : 2, 1, 2, 3, 2
+6. **L'assistant IA peut-il prendre des décisions pour vous ?**
+   - [ ] Oui, automatiquement
+   - [ ] Non, il suggère uniquement
+   - [ ] Oui, si autorisé
+
+7. **Quel mode de redaction utiliser pour un partenaire DSP ?**
+   - [ ] full_internal
+   - [ ] dsp_partner
+   - [ ] public_audit
+
+8. **Un workspace DEMO peut-il être converti en workspace payant ?**
+   - [ ] Oui, via upgrade
+   - [ ] Non, jamais
+   - [ ] Oui, après 24h
+
+**Réponses** : 2, 1, 2, 3, 2, 2, 2, 2
 
 ---
 
@@ -530,6 +692,19 @@ Répondez à ces questions pour valider votre formation :
 | Admin Playbook | Guide opérationnel admin |
 | Runbooks | Procédures d'urgence |
 | UI Kit Docs | Documentation technique |
+| Doctrine | Principes fondamentaux |
+
+---
+
+## Parcours de Certification
+
+Après cette formation de base, vous pouvez poursuivre avec :
+
+| Parcours | Public | Durée |
+|----------|--------|-------|
+| **Admin Certifié** | Admins | +4h |
+| **Finance Certifié** | Finance | +3h |
+| **Ops Certifié** | Ops Managers | +3h |
 
 ---
 
@@ -541,6 +716,7 @@ Vous avez terminé la formation LabelOS.
 1. Pratiquez sur votre workspace
 2. Consultez le Handbook pour approfondir
 3. Contactez le support si besoin
+4. Envisagez un parcours de certification
 
 ---
 
@@ -549,3 +725,4 @@ Vous avez terminé la formation LabelOS.
 | Date | Version | Changements |
 |------|---------|-------------|
 | 2026-02-12 | 1.0 | Version initiale |
+| 2026-02-12 | 1.1 | Ajout modules 8-9, cas pratiques |
