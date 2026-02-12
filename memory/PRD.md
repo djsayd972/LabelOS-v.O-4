@@ -278,6 +278,10 @@ Major implementation replacing the confusing "Demo vs Join vs Create" with a cle
 
 ### Frontend
 - `/app/frontend/src/components/cockpits/` - Role-specific cockpits
+- `/app/frontend/src/components/entry/WelcomeHubPage.js` - P0 Entry hub (NEW)
+- `/app/frontend/src/components/entry/JoinPage.js` - P0 Join workspace (NEW)
+- `/app/frontend/src/components/entry/MyRequestsPage.js` - P0 User requests (NEW)
+- `/app/frontend/src/components/entry/AdminApprovalsPage.js` - P0 Admin approvals (NEW)
 - `/app/frontend/src/components/ai/AIChatAssistant.js` - AI Chat component (NEW)
 - `/app/frontend/src/components/ai/AIChatAssistant.css` - AI Chat styles (NEW)
 - `/app/frontend/src/components/cockpits/CockpitAssistantV2.js` - Assistant V2 widget (NEW)
