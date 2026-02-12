@@ -1,0 +1,106 @@
+/**
+ * PlanCard Styles
+ */
+
+.los-plan-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-6);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-2xl);
+  transition: all var(--duration-fast) var(--ease-default);
+}
+
+.los-plan-card:hover {
+  border-color: var(--border-strong);
+}
+
+.los-plan-card--highlighted {
+  border-color: var(--color-brand-primary);
+  background: linear-gradient(
+    to bottom,
+    var(--color-brand-primary-muted),
+    var(--bg-surface)
+  );
+}
+
+.los-plan-card--current {
+  border-color: var(--color-brand-primary);
+}
+
+.los-plan-card__badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: var(--space-1) var(--space-4);
+  background: var(--color-brand-primary);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  color: var(--fg-inverse);
+}
+
+.los-plan-card__header {
+  text-align: center;
+  margin-bottom: var(--space-6);
+}
+
+.los-plan-card__name {
+  font-size: var(--text-lg);
+  font-weight: var(--font-semibold);
+  color: var(--fg-primary);
+  margin: 0 0 var(--space-3) 0;
+}
+
+.los-plan-card__price {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: var(--space-1);
+}
+
+.los-plan-card__amount {
+  font-size: var(--text-4xl);
+  font-weight: var(--font-bold);
+  color: var(--fg-primary);
+  letter-spacing: var(--tracking-tight);
+}
+
+.los-plan-card__period {
+  font-size: var(--text-sm);
+  color: var(--fg-tertiary);
+}
+
+.los-plan-card__description {
+  font-size: var(--text-sm);
+  color: var(--fg-secondary);
+  margin: var(--space-3) 0 0 0;
+}
+
+.los-plan-card__features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+}
+
+.los-plan-card__feature {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  font-size: var(--text-sm);
+  color: var(--fg-secondary);
+}
+
+.los-plan-card__feature svg {
+  flex-shrink: 0;
+  color: var(--color-status-success);
+}
+
+.los-plan-card__action {
+  margin-top: var(--space-6);
+}
