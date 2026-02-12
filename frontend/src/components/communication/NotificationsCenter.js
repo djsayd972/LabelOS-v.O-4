@@ -36,13 +36,15 @@ const NotificationItem = ({ notification, onRead, onClick }) => {
 
   return (
     <div 
-      className={`notification-item ${notification.read ? 'read' : 'unread'}`}
+      className={`notification-item ${notification.read ? 'read' : 'unread'} priority-${notification.priority || 'normal'}`}
       onClick={() => onClick(notification)}
+      data-testid={`notification-item-${notification.id}`}
     >
       <div className="notif-icon">
         <Icon size={16} />
       </div>
       <div className="notif-content">
+        <p className="notif-title">{notification.title}</p>
         <p className="notif-message">{notification.message}</p>
         <span className="notif-time">
           <Clock size={12} /> {timeAgo}
@@ -52,6 +54,7 @@ const NotificationItem = ({ notification, onRead, onClick }) => {
         <button 
           className="mark-read-btn"
           onClick={(e) => { e.stopPropagation(); onRead(notification.id); }}
+          title="Marquer comme lu"
         >
           <Check size={14} />
         </button>
