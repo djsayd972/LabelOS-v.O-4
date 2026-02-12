@@ -153,17 +153,23 @@ export const FinanceCockpit = () => {
       const headers = token ? { Authorization: `Bearer ${token}` } : {};
       
       const [budgetsRes, expensesRes] = await Promise.all([
-        axios.get(`${API}/api/finance/budgets`, { headers }).catch(() => ({ data: [] })),
-        axios.get(`${API}/api/finance/expenses`, { headers }).catch(() => ({ data: [] })),
+        axios.get(`${API}/api/finance/budgets`, { headers }).catch(() => ({ data: { budgets: [] } })),
+        axios.get(`${API}/api/finance/expenses`, { headers }).catch(() => ({ data: { expenses: [] } })),
       ]);
       
-      setBudgets(budgetsRes.data || []);
-      setExpenses(expensesRes.data || []);
+      // API returns { budgets: [...] } and { expenses: [...] }
+      const budgetsData = budgetsRes.data?.budgets || budgetsRes.data || [];
+      const expensesData = expensesRes.data?.expenses || expensesRes.data || [];
+      
+      setBudgets(Array.isArray(budgetsData) ? budgetsData : []);
+      setExpenses(Array.isArray(expensesData) ? expensesData : []);
       
       // Calculate stats
-      const totalBudget = (budgetsRes.data || []).reduce((sum, b) => sum + (b.total || 0), 0);
-      const totalSpent = (expensesRes.data || []).filter(e => e.status === 'approved').reduce((sum, e) => sum + (e.amount || 0), 0);
-      const pendingCount = (expensesRes.data || []).filter(e => e.status === 'pending').length;
+      const budgetsList = Array.isArray(budgetsData) ? budgetsData : [];
+      const expensesList = Array.isArray(expensesData) ? expensesData : [];
+      const totalBudget = budgetsList.reduce((sum, b) => sum + (b.total_amount || b.total || 0), 0);
+      const totalSpent = expensesList.filter(e => e.status === 'approved').reduce((sum, e) => sum + (e.amount || 0), 0);
+      const pendingCount = expensesList.filter(e => e.status === 'pending').length;
       
       setStats({ total_budget: totalBudget, total_spent: totalSpent, pending_count: pendingCount });
     } catch (err) {
