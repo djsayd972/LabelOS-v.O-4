@@ -1,0 +1,122 @@
+{
+  "summary": "LabelOS Entry Blueprint v1 Bug Fix Testing Complete - All features working correctly. Backend: 10/10 tests passed. Frontend: All 3 tunnels and redirect logic verified.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {
+        "endpoint": "/api/demo/status",
+        "issue": "Two demo routers registered with same prefix - demo_data/generator.py overrides demo_system.py for /status endpoint",
+        "priority": "LOW"
+      }
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_entry_blueprint_v1.py",
+    "/app/test_reports/pytest/pytest_entry_blueprint_v1.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "BUG FIX VERIFIED: 'Créer mon label' button now navigates to /register (line 144 in WelcomeHubPage.js)",
+    "BUG FIX VERIFIED: Demo tunnel stores token in localStorage before redirect (lines 126-132 in DemoTunnel.js)",
+    "BUG FIX VERIFIED: /api/entry/membership-status returns 'mode' field in primary_workspace (lines 623-627 in entry_system.py)",
+    "BUG FIX VERIFIED: Authenticated user with active workspace accessing /welcome is redirected to dashboard",
+    "POST /api/demo/start creates demo workspace with valid JWT token (lines 274-282 in demo_system.py)"
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_entry_blueprint_v1.py"
+  ],
+  "success_rate": {
+    "backend": "100% (10/10 tests passed)",
+    "frontend": "100% (all tunnels and redirects working)"
+  },
+  "test_credentials": {
+    "admin": {
+      "email": "factorymaker.records@gmail.com",
+      "password": "LabelOS2025!",
+      "role": "SYSTEM_ADMIN"
+    },
+    "artist": {
+      "email": "artist@labelos.io",
+      "password": "TestLabelOS2025!",
+      "role": "ARTIST_USER"
+    }
+  },
+  "seed_data_creation": "Demo workspaces created during testing (auto-expire after 24h)",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Entry Blueprint v1 bug fixes verified. All 3 tunnels work: Demo→/demo→dashboard, Create→/register, Join→/join. Authenticated users with active workspace are redirected from /welcome to dashboard. API /api/entry/membership-status returns mode field in primary_workspace.",
+  "features_tested": {
+    "tunnel_demo": {
+      "route": "/demo",
+      "status": "PASS",
+      "details": "Creates demo workspace, stores token in localStorage, redirects to dashboard"
+    },
+    "tunnel_create": {
+      "route": "/register",
+      "status": "PASS",
+      "details": "'Créer mon label' button navigates to /register (not /create-label)"
+    },
+    "tunnel_join": {
+      "route": "/join",
+      "status": "PASS",
+      "details": "'Rejoindre un label' button navigates to /join"
+    },
+    "auth_redirect": {
+      "status": "PASS",
+      "details": "Authenticated user with active workspace accessing /welcome is redirected to dashboard"
+    },
+    "api_demo_start": {
+      "endpoint": "POST /api/demo/start",
+      "status": "PASS",
+      "details": "Creates demo workspace with valid JWT token containing user_id, email, role, tenant_id, session_id"
+    },
+    "api_membership_status": {
+      "endpoint": "GET /api/entry/membership-status",
+      "status": "PASS",
+      "details": "Returns 'mode' field in primary_workspace (COMMERCIAL, INTERNAL, or DEMO)"
+    }
+  },
+  "api_endpoints_tested": {
+    "POST /api/demo/start (readonly)": "PASS - Creates demo workspace with token",
+    "POST /api/demo/start (editable)": "PASS - Creates editable demo workspace",
+    "GET /api/auth/me (demo token)": "PASS - Demo token is valid",
+    "GET /api/demo/status": "PASS - Returns demo data status",
+    "GET /api/entry/membership-status": "PASS - Returns mode in primary_workspace",
+    "GET /api/entry/membership-status (demo)": "PASS - Returns DEMO mode for demo workspace",
+    "POST /api/auth/login (admin)": "PASS",
+    "POST /api/auth/login (artist)": "PASS",
+    "GET /api/entry/workspaces/lookup": "PASS",
+    "GET /api/health": "PASS"
+  },
+  "mocked_apis": {
+    "has_mocked_apis": true,
+    "mocked_apis_list": ["Resend email", "Stripe billing"]
+  },
+  "bug_fixes_verified": [
+    {
+      "bug": "After label creation, user redirected to /welcome instead of dashboard",
+      "fix": "WelcomeHubPage.js line 75-78: Auto-redirect if has_active_membership and mode !== 'DEMO'",
+      "status": "VERIFIED"
+    },
+    {
+      "bug": "'Créer mon label' button navigated to /create-label",
+      "fix": "WelcomeHubPage.js line 144: onClick={() => navigate('/register')",
+      "status": "VERIFIED"
+    },
+    {
+      "bug": "Demo tunnel didn't store token before redirect",
+      "fix": "DemoTunnel.js lines 126-132: localStorage.setItem before window.location.href",
+      "status": "VERIFIED"
+    },
+    {
+      "bug": "/api/entry/membership-status didn't return 'mode' field",
+      "fix": "entry_system.py lines 623-627: primary_workspace includes mode from workspace",
+      "status": "VERIFIED"
+    }
+  ]
+}
