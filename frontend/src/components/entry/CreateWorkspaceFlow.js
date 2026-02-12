@@ -75,7 +75,10 @@ export const CreateWorkspaceFlow = ({ onBack }) => {
         }
       }
 
-      setState(CREATE_STATE.SUCCESS);
+      // Redirect directly to dashboard - the user now has an active workspace
+      // Use window.location to force full page reload so AuthProvider picks up new token
+      window.location.href = '/';
+      return;
     } catch (err) {
       setError(err.message);
       setState(CREATE_STATE.ERROR);
