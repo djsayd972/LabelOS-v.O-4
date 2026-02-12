@@ -1253,8 +1253,12 @@ const AppRoutes = () => {
   const [statusLoading, setStatusLoading] = useState(false);
   
   // Public routes that don't require auth
-  const publicPaths = ['/login', '/register', '/forgot-password', '/reset-password', '/terms', '/privacy', '/cookies', '/invite/accept', '/activate', '/welcome'];
+  const publicPaths = ['/login', '/register', '/forgot-password', '/reset-password', '/terms', '/privacy', '/cookies', '/invite/accept', '/activate', '/welcome', '/join', '/demo'];
   const isPublicPath = publicPaths.some(p => location.pathname.startsWith(p));
+  
+  // Routes that require auth but show simplified UI (no sidebar)
+  const entryPaths = ['/requests', '/create-workspace'];
+  const isEntryPath = entryPaths.some(p => location.pathname.startsWith(p));
   
   // Onboarding is a special authenticated route without sidebar
   const isOnboardingPath = location.pathname === '/onboarding';
