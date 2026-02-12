@@ -235,15 +235,53 @@ Accès: `/admin`
 
 ## 6. Exports Certifiés (LCX)
 
-### 6.1 Créer un export
+Le système LCX (LabelOS Certified Export) génère des bundles d'export certifiés avec intégrité cryptographique pour audit, conformité juridique et migration.
+
+### 6.1 Types d'Export
+
+| Type | Contenu | Cas d'usage |
+|------|---------|-------------|
+| `audit_trail` | Logs d'audit immuables | Conformité SOX, audit externe |
+| `contract_pack` | Contrats + signataires | Vérification juridique |
+| `work_registration` | Œuvres + artistes + ayants droit | Dépôt SACEM/SABAM |
+| `finance_pack` | Budgets + dépenses + revenus | Audit comptable |
+| `artist_portfolio` | Artiste + discographie | Management artistique |
+| `project_dossier` | Projet + tâches + documents | Audit de projet |
+| `full_tenant` | Export complet du workspace | Backup / Migration |
+
+### 6.2 Modes de Redaction PII
+
+| Mode | Champs masqués | Usage |
+|------|----------------|-------|
+| `full_internal` | Aucun | Backup interne uniquement |
+| `legal_partner` | IBAN, BIC, SSN | Partage avec cabinet juridique |
+| `collecting_society` | Email, tel, adresse, finance | Dépôt SACEM/SABAM |
+| `dsp_partner` | Tout PII + valeurs contrats | Livraison DSP |
+| `public_audit` | Maximum de redaction | Disclosure publique |
+
+### 6.3 Créer un export
 
 ```bash
 curl -X POST "$API_URL/api/exports" \
   -H "Authorization: Bearer $TOKEN" \
-  -H "Content-Type: application/json"
+  -H "Content-Type: application/json" \
+  -d '{
+    "export_type": "finance_pack",
+    "mode": "legal_partner",
+    "date_from": "2026-01-01",
+    "date_to": "2026-02-12",
+    "include_audit_trail": true
+  }'
 ```
 
-### 6.2 Vérifier le statut
+**Paramètres**:
+- `export_type`: Type d'export (voir tableau ci-dessus)
+- `mode`: Mode de redaction PII
+- `date_from`/`date_to`: Période (optionnel)
+- `entity_ids`: IDs spécifiques à inclure (optionnel)
+- `include_audit_trail`: Inclure la chaîne d'audit (défaut: true)
+
+### 6.4 Vérifier le statut
 
 ```bash
 curl "$API_URL/api/exports/{job_id}" \
@@ -251,36 +289,64 @@ curl "$API_URL/api/exports/{job_id}" \
 ```
 
 **Statuts possibles**:
-- `pending`: En cours de génération
+- `pending`: En file d'attente
+- `processing`: Génération en cours
 - `completed`: Prêt au téléchargement
-- `failed`: Échec (voir logs)
+- `failed`: Échec (voir champ `error`)
+- `expired`: Expiré (7 jours après création)
 
-### 6.3 Télécharger un export
+### 6.5 Télécharger un export
 
 ```bash
 curl -o export.zip "$API_URL/api/exports/{job_id}/download" \
   -H "Authorization: Bearer $TOKEN"
 ```
 
-### 6.4 Vérifier l'intégrité
+### 6.6 Vérifier l'intégrité
 
 ```bash
-curl "$API_URL/api/exports/{job_id}/verify" \
+curl -X POST "$API_URL/api/exports/{job_id}/verify" \
   -H "Authorization: Bearer $TOKEN"
 ```
 
 **Réponse**:
 ```json
 {
+  "export_id": "uuid",
   "valid": true,
-  "manifest": {
-    "tenant_id": "...",
-    "export_version": "1.0.0",
-    "merkle_root": "abc123...",
-    "collections": ["artists", "projects", "documents"]
-  }
+  "merkle_root_match": true,
+  "files_verified": 8,
+  "files_failed": [],
+  "timestamp": "2026-02-12T10:30:00Z"
 }
 ```
+
+### 6.7 Structure du Bundle LCX
+
+```
+lcx_{export_id}.zip/
+├── manifest.json           # Source de vérité (métadonnées)
+├── index.html              # Outil de vérification offline
+├── human/
+│   └── summary.html        # Résumé lisible humain
+├── machine/
+│   ├── entities.jsonl      # Données (format machine)
+│   ├── events.jsonl        # Trail d'audit
+│   └── mappings.json       # Schéma des données
+└── proofs/
+    ├── digests.json        # SHA-256 par fichier
+    ├── merkle_root.txt     # Racine Merkle
+    └── audit_chain.jsonl   # Chaîne d'audit immuable
+```
+
+### 6.8 Vérification Offline
+
+1. Dézipper le bundle
+2. Ouvrir `index.html` dans un navigateur
+3. Cliquer sur "Vérifier l'intégrité"
+4. Le script JavaScript vérifie chaque fichier localement
+
+**Note**: Aucune connexion internet requise pour la vérification.
 
 ---
 
