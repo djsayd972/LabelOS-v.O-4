@@ -211,6 +211,7 @@ export const LoginPage = () => {
           <div className="auth-footer">
             <p><a href="/forgot-password" onClick={(e) => { e.preventDefault(); navigate('/forgot-password'); }} className="auth-forgot-link" data-testid="forgot-password-link">Forgot your password?</a></p>
             <p>Don't have an account? <a href="/register" onClick={(e) => { e.preventDefault(); navigate('/register'); }}>Create one</a></p>
+            <p className="auth-back-welcome"><a href="/welcome" onClick={(e) => { e.preventDefault(); navigate('/welcome'); }}>← Retour à l'accueil</a></p>
           </div>
         </div>
 
