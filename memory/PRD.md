@@ -644,12 +644,83 @@ Major implementation with a clean `/welcome` hub and 3 distinct tunnels:
 - Soft delete + Recovery center
 
 ### P4+ Future Phases
-- Stripe Billing integration
 - Royalties Engine
 - Sync Engine
 - AI Agents
 - Strategic Dashboards
 
+---
+
+## ✅ LCX — LabelOS Certified Export System (COMPLETE - Feb 12, 2026)
+
+**Purpose**: Certification layer for creating integrity-sealed, verifiable data exports for legal, audit, and compliance purposes.
+
+### Backend: `/app/backend/certified_export.py`
+
+**API Endpoints:**
+- `POST /api/exports` - Create certified export job
+- `GET /api/exports` - List workspace exports
+- `GET /api/exports/{id}` - Get export status
+- `GET /api/exports/{id}/download` - Download ZIP bundle
+- `POST /api/exports/{id}/verify` - Server-side integrity verification
+
+**Export Types:**
+| Type | Content | Use Case |
+|------|---------|----------|
+| `audit_trail` | Immutable audit logs | Compliance audit |
+| `contract_pack` | Contracts + parties | Legal verification |
+| `work_registration` | Works + artists + rights holders | SACEM/SABAM registration |
+| `finance_pack` | Budgets + expenses + revenues | Financial audit |
+| `artist_portfolio` | Artist data + discography | Artist management |
+| `project_dossier` | Project + tasks + documents | Project audit |
+| `full_tenant` | Complete workspace export | Backup / Migration |
+
+**Redaction Modes:**
+| Mode | Redacted Fields | Use Case |
+|------|-----------------|----------|
+| `full_internal` | None | Internal backup |
+| `legal_partner` | IBAN, bank details, SSN | Legal partners |
+| `collecting_society` | Email, phone, address, financial | SACEM/SABAM |
+| `dsp_partner` | All PII + contract values | DSP delivery |
+| `public_audit` | Maximum redaction | Public disclosure |
+
+**Bundle Structure:**
+```
+lcx_{export_id}.zip/
+├── manifest.json           # Source of truth
+├── index.html              # Offline verification tool
+├── human/summary.html      # Human-readable summary
+├── machine/entities.jsonl  # Machine-readable data
+├── machine/events.jsonl    # Audit trail
+├── proofs/digests.json     # SHA-256 per file
+├── proofs/merkle_root.txt  # Root hash
+└── proofs/audit_chain.jsonl # Immutable audit chain
+```
+
+**Security Invariants:**
+1. **Tenant Isolation**: Exports only include data from requesting tenant
+2. **RBAC Enforcement**: Only LABEL_ADMIN+ can create exports
+3. **Determinism**: Same inputs produce same Merkle root (sorted file paths)
+4. **Tamper Detection**: Any modification invalidates verification
+5. **Offline Verification**: index.html allows browser-based integrity check
+
+### Frontend: `/app/frontend/src/components/admin/CertifiedExport.js`
+
+**Features:**
+- Export type grid selection (7 types with icons)
+- Redaction mode dropdown
+- Include audit trail checkbox
+- Export list with status badges
+- Download button (completed exports)
+- Verify button with integrity result modal
+
+**Test Results**: 34/34 tests passed (11 unit + 23 API)
+
+### Documentation: `/app/EXPORT_CERTIFIED_SPEC.md`
+
+---
+
 ## Access URLs
 - **App**: https://legalbundles.preview.emergentagent.com
 - **API**: https://legalbundles.preview.emergentagent.com/api
+- **LCX Exports**: https://legalbundles.preview.emergentagent.com/admin/exports
