@@ -166,15 +166,22 @@ export const NotificationsCenter = () => {
     }
   };
 
-  // Handle notification click
+  // Handle notification click - navigate to linked resource
   const handleNotificationClick = (notification) => {
     if (!notification.read) {
       markAsRead(notification.id);
     }
 
-    // Navigate to entity if available
-    if (notification.data?.entity_type && notification.data?.entity_id) {
-      const entityPath = getEntityPath(notification.data.entity_type, notification.data.entity_id);
+    // Navigate to linked resource if available
+    if (notification.link) {
+      navigate(notification.link);
+      setIsOpen(false);
+      return;
+    }
+
+    // Navigate to entity if available (Phase 6 uses resource_type/resource_id)
+    if (notification.resource_type && notification.resource_id) {
+      const entityPath = getEntityPath(notification.resource_type, notification.resource_id);
       if (entityPath) {
         navigate(entityPath);
         setIsOpen(false);
