@@ -25,6 +25,7 @@ Un runbook est une procédure opérationnelle documentée, étape par étape, po
 | [INCIDENT_RESPONSE.md](./INCIDENT_RESPONSE.md) | Gestion des incidents | Panne, bug critique, faille |
 | [RECOVERY.md](./RECOVERY.md) | Procédures de récupération | Restauration service/données |
 | [ONBOARDING.md](./ONBOARDING.md) | Intégration utilisateurs | Nouveau workspace/membre |
+| [DEVELOPER.md](./DEVELOPER.md) | Onboarding développeur | Nouveau dev rejoignant l'équipe |
 
 ---
 
