@@ -1,0 +1,406 @@
+# LabelOS — Admin Playbook
+
+```
+Version: 1.0
+Dernière mise à jour: 2026-02-12
+Classification: INTERNE — Usage opérationnel uniquement
+```
+
+---
+
+## 1. Introduction
+
+### 1.1 Objectif de ce document
+
+Ce playbook est le guide opérationnel quotidien pour les administrateurs LabelOS. Il couvre:
+- La gestion des tenants et workspaces
+- L'administration des utilisateurs et rôles
+- Le monitoring et la supervision
+- Les procédures d'escalade
+- Les tâches de maintenance courantes
+
+### 1.2 Audience cible
+
+| Rôle | Responsabilités |
+|------|-----------------|
+| **Super Admin** | Gestion globale de la plateforme, tous les tenants |
+| **Label Admin** | Gestion d'un workspace spécifique |
+| **Ops Engineer** | Maintenance technique et incidents |
+
+### 1.3 Prérequis
+
+- Accès au panel admin (`/admin`)
+- Compte avec rôle `SUPER_ADMIN` ou `LABEL_ADMIN`
+- Connaissance de base de l'architecture LabelOS
+
+---
+
+## 2. Architecture Système
+
+### 2.1 Vue d'ensemble
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                      LabelOS Platform                        │
+├─────────────────────────────────────────────────────────────┤
+│  Frontend (React)     │  Backend (FastAPI)   │  Database    │
+│  - Port 3000          │  - Port 8001         │  - MongoDB   │
+│  - Ingress /          │  - Ingress /api      │  - MONGO_URL │
+└─────────────────────────────────────────────────────────────┘
+```
+
+### 2.2 Collections MongoDB
+
+| Collection | Description | Tenant-isolé |
+|------------|-------------|--------------|
+| `users` | Comptes utilisateurs | Non |
+| `workspaces` | Workspaces/Labels | Oui |
+| `workspace_memberships` | Associations user-workspace | Oui |
+| `artists` | Fiches artistes | Oui |
+| `projects` | Projets musicaux | Oui |
+| `documents` | Documents et contrats | Oui |
+| `budgets` | Budgets financiers | Oui |
+| `expenses` | Dépenses | Oui |
+| `subscriptions` | Abonnements Stripe | Oui |
+| `export_jobs` | Jobs d'export LCX | Oui |
+| `audit_logs` | Logs d'audit | Oui |
+
+### 2.3 Isolation Multi-tenant
+
+**RÈGLE FONDAMENTALE**: Chaque requête authentifiée doit être filtrée par `tenant_id`.
+
+```python
+# Pattern obligatoire pour toute requête
+db.collection.find({"tenant_id": current_user.tenant_id, ...})
+```
+
+---
+
+## 3. Gestion des Utilisateurs
+
+### 3.1 Création d'un utilisateur
+
+**Via Panel Admin** (`/admin/users`):
+1. Cliquer sur "Nouvel utilisateur"
+2. Renseigner: Email, Nom, Rôle initial
+3. L'utilisateur reçoit un email d'invitation
+
+**Via API**:
+```bash
+curl -X POST "$API_URL/api/admin/users" \
+  -H "Authorization: Bearer $ADMIN_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "user@example.com",
+    "name": "Jean Dupont",
+    "role": "TEAM_MEMBER"
+  }'
+```
+
+### 3.2 Rôles et permissions
+
+| Rôle | Code | Permissions |
+|------|------|-------------|
+| **Super Admin** | `SUPER_ADMIN` | Accès total, tous tenants |
+| **Label Admin** | `LABEL_ADMIN` | Gestion complète d'un workspace |
+| **Manager** | `MANAGER` | CRUD artistes, projets, documents |
+| **Team Member** | `TEAM_MEMBER` | Lecture + création limitée |
+| **External** | `EXTERNAL` | Lecture seule, périmètre restreint |
+
+### 3.3 Modification de rôle
+
+```bash
+curl -X PATCH "$API_URL/api/admin/users/{user_id}/role" \
+  -H "Authorization: Bearer $ADMIN_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"role": "MANAGER"}'
+```
+
+### 3.4 Désactivation d'un utilisateur
+
+⚠️ **Ne jamais supprimer un utilisateur** — Désactiver uniquement.
+
+```bash
+curl -X PATCH "$API_URL/api/admin/users/{user_id}/status" \
+  -H "Authorization: Bearer $ADMIN_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"status": "inactive"}'
+```
+
+---
+
+## 4. Gestion des Workspaces
+
+### 4.1 Création d'un workspace
+
+**Via API**:
+```bash
+curl -X POST "$API_URL/api/workspaces" \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Factory Maker Records",
+    "mode": "COMMERCIAL"
+  }'
+```
+
+**Modes disponibles**:
+- `COMMERCIAL`: Workspace facturable (Stripe)
+- `INTERNAL`: Workspace interne (pas de facturation)
+
+### 4.2 Ajout d'un membre à un workspace
+
+```bash
+curl -X POST "$API_URL/api/workspaces/{workspace_id}/members" \
+  -H "Authorization: Bearer $ADMIN_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "user_id": "...",
+    "role": "TEAM_MEMBER"
+  }'
+```
+
+### 4.3 Suppression d'un membre
+
+```bash
+curl -X DELETE "$API_URL/api/workspaces/{workspace_id}/members/{user_id}" \
+  -H "Authorization: Bearer $ADMIN_TOKEN"
+```
+
+### 4.4 Changement de plan d'abonnement
+
+Via Stripe Customer Portal:
+```bash
+curl -X POST "$API_URL/api/billing/portal-session" \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"return_url": "https://app.labelos.io/billing"}'
+```
+
+---
+
+## 5. Monitoring & Supervision
+
+### 5.1 Health Check
+
+```bash
+# Backend health
+curl "$API_URL/api/health"
+
+# Database connectivity
+curl "$API_URL/api/db/test"
+```
+
+**Réponse attendue**:
+```json
+{
+  "status": "ok",
+  "service": "LabelOS API",
+  "db_connected": true
+}
+```
+
+### 5.2 Logs applicatifs
+
+```bash
+# Backend logs
+tail -f /var/log/supervisor/backend.err.log
+tail -f /var/log/supervisor/backend.out.log
+
+# Frontend logs
+tail -f /var/log/supervisor/frontend.err.log
+```
+
+### 5.3 Métriques clés à surveiller
+
+| Métrique | Seuil d'alerte | Action |
+|----------|----------------|--------|
+| Latence API | > 2s | Investiguer load |
+| Erreurs 5xx | > 1% | Voir logs backend |
+| Connexions DB | > 80% pool | Scale ou optimiser |
+| Espace disque | > 85% | Nettoyer exports |
+
+### 5.4 Dashboard Admin
+
+Accès: `/admin`
+
+**Sections disponibles**:
+- **Tenants**: Liste et gestion des workspaces
+- **Users**: Tous les utilisateurs de la plateforme
+- **Approvals**: Demandes en attente de validation
+- **Exports**: Exports certifiés LCX
+- **Enterprise**: Configuration entreprise
+
+---
+
+## 6. Exports Certifiés (LCX)
+
+### 6.1 Créer un export
+
+```bash
+curl -X POST "$API_URL/api/exports" \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json"
+```
+
+### 6.2 Vérifier le statut
+
+```bash
+curl "$API_URL/api/exports/{job_id}" \
+  -H "Authorization: Bearer $TOKEN"
+```
+
+**Statuts possibles**:
+- `pending`: En cours de génération
+- `completed`: Prêt au téléchargement
+- `failed`: Échec (voir logs)
+
+### 6.3 Télécharger un export
+
+```bash
+curl -o export.zip "$API_URL/api/exports/{job_id}/download" \
+  -H "Authorization: Bearer $TOKEN"
+```
+
+### 6.4 Vérifier l'intégrité
+
+```bash
+curl "$API_URL/api/exports/{job_id}/verify" \
+  -H "Authorization: Bearer $TOKEN"
+```
+
+**Réponse**:
+```json
+{
+  "valid": true,
+  "manifest": {
+    "tenant_id": "...",
+    "export_version": "1.0.0",
+    "merkle_root": "abc123...",
+    "collections": ["artists", "projects", "documents"]
+  }
+}
+```
+
+---
+
+## 7. Gestion des Abonnements (Stripe)
+
+### 7.1 Plans disponibles
+
+| Plan | Prix | Durée | Fonctionnalités |
+|------|------|-------|-----------------|
+| Trial | 0€ | 14 jours | Toutes (limité) |
+| Starter | 29€/mois | Mensuel | 5 artistes, 10 projets |
+| Pro | 79€/mois | Mensuel | Illimité, LCX, Support |
+| Enterprise | Sur devis | Annuel | Custom, SLA, Dédié |
+
+### 7.2 Vérifier un abonnement
+
+```bash
+curl "$API_URL/api/billing/subscription" \
+  -H "Authorization: Bearer $TOKEN"
+```
+
+### 7.3 Gérer les webhooks Stripe
+
+Les webhooks sont configurés sur `/api/billing/webhook`.
+
+**Événements gérés**:
+- `checkout.session.completed` → Activation abonnement
+- `customer.subscription.updated` → Changement de plan
+- `customer.subscription.deleted` → Annulation
+- `invoice.payment_failed` → Échec paiement
+
+---
+
+## 8. Procédures d'Urgence
+
+### 8.1 Utilisateur bloqué
+
+1. Vérifier le statut du compte: `/admin/users/{id}`
+2. Si `inactive`, réactiver via API
+3. Si problème de mot de passe, déclencher reset:
+   ```bash
+   curl -X POST "$API_URL/api/auth/password-reset" \
+     -H "Content-Type: application/json" \
+     -d '{"email": "user@example.com"}'
+   ```
+
+### 8.2 Workspace inaccessible
+
+1. Vérifier l'abonnement: `/api/billing/subscription`
+2. Si expiré, rediriger vers `/pricing`
+3. Si problème technique, vérifier les logs backend
+
+### 8.3 Export LCX échoué
+
+1. Vérifier le statut: `/api/exports/{job_id}`
+2. Consulter les logs: `grep "export" /var/log/supervisor/backend.err.log`
+3. Si erreur persistante, créer un nouveau job
+4. Escalader si le problème persiste après 3 tentatives
+
+### 8.4 Escalade
+
+| Niveau | Délai | Contact |
+|--------|-------|---------|
+| L1 | Immédiat | Admin on-call |
+| L2 | 15 min | Tech Lead |
+| L3 | 30 min | CTO |
+
+---
+
+## 9. Maintenance Planifiée
+
+### 9.1 Checklist quotidienne
+
+- [ ] Vérifier health check API
+- [ ] Consulter les logs d'erreur
+- [ ] Vérifier les demandes d'approbation en attente
+- [ ] Monitorer l'espace disque
+
+### 9.2 Checklist hebdomadaire
+
+- [ ] Revue des nouveaux utilisateurs
+- [ ] Vérifier les abonnements expirés
+- [ ] Analyser les métriques de performance
+- [ ] Backup vérification (si applicable)
+
+### 9.3 Checklist mensuelle
+
+- [ ] Audit des accès utilisateurs
+- [ ] Revue des exports LCX générés
+- [ ] Mise à jour de la documentation si nécessaire
+- [ ] Test de restauration (si applicable)
+
+---
+
+## 10. Contacts & Ressources
+
+### 10.1 Documentation
+
+| Document | Chemin |
+|----------|--------|
+| PRD | `/app/memory/PRD.md` |
+| Doctrine | `/app/DOCTRINE.md` |
+| UX Flows | `/app/UX_FLOWS.md` |
+| Blueprint | `/app/BLUEPRINT_INTERFACE.md` |
+| UI Kit | `/app/design/UI_KIT_DOCS.md` |
+
+### 10.2 Endpoints clés
+
+| Endpoint | Description |
+|----------|-------------|
+| `/api/health` | Health check |
+| `/api/db/test` | Test DB |
+| `/api/admin/*` | Admin APIs |
+| `/api/billing/*` | Stripe APIs |
+| `/api/exports/*` | LCX APIs |
+
+---
+
+## Changelog
+
+| Date | Version | Changements |
+|------|---------|-------------|
+| 2026-02-12 | 1.0 | Version initiale |
