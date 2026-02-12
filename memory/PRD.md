@@ -138,6 +138,57 @@ Major upgrade from V1 to V2 with complete "cockpit assistant" system:
 - Unique active users count
 - Department summaries
 
+### ✅ P0 — Entry Flow Blueprint (Complete - Feb 12, 2026)
+**Clean Entry System with /welcome Hub, Join Requests, Admin Approvals, Notifications**
+
+Major implementation replacing the confusing "Demo vs Join vs Create" with a clean `/welcome` hub:
+
+**New Routes**:
+| Route | Purpose | Access |
+|-------|---------|--------|
+| `/welcome` | Entry hub with 3 options: Join, Create, Demo | Public |
+| `/join` | Join workspace by code/name | Public |
+| `/requests` | View user's pending/approved requests | Authenticated |
+| `/admin/approvals` | Admin approval center | Admin only |
+
+**Backend**: `/app/backend/entry_system.py`
+- `GET /api/entry/workspaces/lookup` - Lookup workspace by code or name
+- `POST /api/entry/workspaces/{id}/join-request` - Create PENDING membership
+- `GET /api/entry/memberships/my-requests` - Get user's requests by status
+- `GET /api/entry/membership-status` - Check user's membership status (for redirects)
+- `GET /api/entry/admin/approvals` - Admin approval center (pending requests, invites, members)
+- `POST /api/entry/admin/approvals/{id}/approve` - Approve with role assignment
+- `POST /api/entry/admin/approvals/{id}/reject` - Reject request
+- `GET /api/entry/admin/pending-count` - Badge count for sidebar
+- `GET /api/entry/notifications` - User notifications
+- `POST /api/entry/notifications/mark-read` - Mark notifications as read
+
+**Frontend Components**:
+- `WelcomeHubPage.js` - 3-card entry hub with membership status banner
+- `JoinPage.js` - Code lookup → workspace preview → join request
+- `MyRequestsPage.js` - PENDING/ACTIVE/REJECTED requests with "Enter workspace" button
+- `AdminApprovalsPage.js` - Role selector, approve/reject buttons, invited users list
+
+**Membership Status Redirect Logic**:
+| Status | Redirect |
+|--------|----------|
+| Has ACTIVE membership | Dashboard (/) |
+| Has PENDING only | /requests |
+| No memberships | /welcome |
+| Demo mode | /demo with banner |
+
+**Sidebar Integration**:
+- "Approbations" link visible only for SYSTEM_ADMIN and LABEL_ADMIN
+- Badge showing pending approval count
+
+**Audit Logging**:
+- `MEMBERSHIP_REQUEST_CREATED` - Join request submitted
+- `MEMBERSHIP_APPROVED` - Request approved
+- `MEMBERSHIP_REJECTED` - Request rejected
+- `ROLE_ASSIGNED` - Role set on approval
+
+**Test Results**: 32/32 backend tests pass, all frontend routes render correctly.
+
 ### 🟡 Phase 6: Human Error Safety (Upcoming)
 - Undo actions
 - Soft delete with recovery center
