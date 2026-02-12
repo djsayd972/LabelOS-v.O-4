@@ -720,6 +720,73 @@ lcx_{export_id}.zip/
 
 ---
 
+## ✅ TICKET 1 — Design System & UI Kit (COMPLETE - Feb 12, 2026)
+
+**Objective**: Créer un langage visuel stable, dev-ready, Apple-level, servant de base à toute l'app.
+
+### Tokens de Design
+
+**Source de vérité**: `/app/design/tokens.json`
+
+| Token Category | Values |
+|----------------|--------|
+| **Colors** | Black scale (50-950), Brand (#00D4AA), Status (success/warning/error/info) |
+| **Typography** | Font: Inter, Sizes: xs-5xl, Weights: normal-bold |
+| **Spacing** | 0-32 (0.25rem - 8rem) |
+| **Radius** | none-full (0 - 9999px) |
+| **Shadows** | sm-xl, glow, inner |
+| **Motion** | Durations: instant-slower, Easings: default/spring |
+| **Z-index** | hide(-1) → max(9999) |
+| **Layout** | max-width: 1200px, sidebar: 260px, topbar: 64px |
+
+**CSS Variables**: `/app/design/tokens.css` (synchronisé depuis tokens.json)
+
+### UI Kit Components (33 composants)
+
+**Location**: `/app/frontend/src/ui-kit/components/`
+
+| Category | Components |
+|----------|------------|
+| **Layout** | AppShell, PageHeader, Card, Container |
+| **Navigation** | TopBar, SideNav, Breadcrumb |
+| **Forms** | Button, TextField, Select, Checkbox, DatePicker, CurrencyField, UploadDropzone |
+| **Data Display** | Table, StatusPill, Badge, Avatar, EmptyState, Stat |
+| **Feedback** | Toast, ConfirmDialog, Spinner, Progress |
+| **Overlay** | Modal, Dropdown, Tooltip |
+| **Specialized** | FilterBar, NotificationBell, ActivityFeed, ExportJobCard, RoleEditor, PlanCard |
+
+### Hooks
+
+| Hook | Usage |
+|------|-------|
+| `useClickOutside` | Détecte clics hors d'un élément |
+| `useKeyPress` | Détecte raccourcis clavier |
+| `useMediaQuery` | Responsive breakpoints |
+
+### Utils
+
+| Function | Usage |
+|----------|-------|
+| `cn()` | Merge conditionnel de classes |
+| `formatDate()` | "12/02/2026" |
+| `formatCurrency()` | "10 000 €" |
+| `formatBytes()` | "43.9 KB" |
+| `formatRelativeTime()` | "Il y a 5 min" |
+
+### Documentation
+
+- `/app/design/UI_KIT_DOCS.md` — Guide complet d'utilisation
+
+### Design Principles
+
+- **Dark-first**: Mode sombre par défaut
+- **Enterprise-grade**: Pro, pas startup flashy
+- **Accessible**: WCAG 2.1 AA
+- **Zero dependencies**: CSS pur, pas de runtime externe
+- **Typé**: JSDoc annotations
+
+---
+
 ## Access URLs
 - **App**: https://legalbundles.preview.emergentagent.com
 - **API**: https://legalbundles.preview.emergentagent.com/api
