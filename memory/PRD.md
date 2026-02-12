@@ -289,6 +289,19 @@ Implemented a full conversational AI assistant powered by Claude Sonnet 4.5:
 - `ai_conversations`: Conversation metadata (title, last_message, timestamps)
 - `ai_chat_messages`: Individual messages (role, content, timestamp)
 
+### ✅ Phase 6: Communication Core (Complete - Feb 12, 2026)
+**Backend: `/app/backend/communication_core.py`**
+- Unified feed API: `/api/comm/feed`
+- Notifications: `/api/comm/notifications/*`
+- Service Notes: `/api/comm/service-notes/*`
+- @Mentions: `/api/comm/mentions`
+- WebSocket: `/api/comm/ws` (real-time)
+- User search: `/api/comm/users/search`
+
+**Frontend:**
+- `CommunicationFeed.js` - Integrated in LabelAdminCockpit
+- `NotificationsCenter.js` - Updated for Phase 6 API
+
 ### ✅ P0 — Cockpit Assistant Widgets V2 (Complete - Feb 2026)
 **"Aujourd'hui" Widget - Full Department Assistants with Missions, Risks, Actions**
 
