@@ -17,3 +17,15 @@ export * from './artists';
 
 // Projects Pages
 export * from './projects';
+
+// Finance Pages
+export * from './finance';
+
+// Legal Pages
+export * from './legal';
+
+// Admin Pages
+export * from './admin';
+
+// Communication Pages
+export * from './communication';
