@@ -73,6 +73,10 @@ import "@/components/cockpits/CockpitStyles.css";
 import { GlobalAIChat } from "@/components/ai";
 import "@/components/ai/AIChatAssistant.css";
 
+// LCX Certified Export
+import { CertifiedExport } from "@/components/admin/CertifiedExport";
+import "@/components/admin/CertifiedExport.css";
+
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
 // ============== API HELPERS ==============
@@ -1672,6 +1676,7 @@ const AppRoutes = () => {
             <Route path="/admin/enterprise" element={<EnterpriseAdminPanel />} />
             <Route path="/admin/requests" element={<PendingRequestInbox />} />
             <Route path="/admin/approvals" element={<AdminApprovalsPage />} />
+            <Route path="/admin/exports" element={<CertifiedExport />} />
             
             {/* P0 Entry System - Authenticated Entry Routes */}
             <Route path="/requests" element={<MyRequestsPage />} />
