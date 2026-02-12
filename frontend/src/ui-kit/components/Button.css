@@ -1,0 +1,172 @@
+/**
+ * Button Styles
+ * Apple-level precision
+ */
+
+.los-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: none;
+  border-radius: var(--radius-lg);
+  font-family: var(--font-sans);
+  font-weight: var(--font-semibold);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-default);
+  white-space: nowrap;
+  user-select: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.los-btn:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* Sizes */
+.los-btn--sm {
+  height: var(--btn-height-sm);
+  padding: 0 var(--btn-padding-sm);
+  font-size: var(--text-sm);
+}
+
+.los-btn--md {
+  height: var(--btn-height-md);
+  padding: 0 var(--btn-padding-md);
+  font-size: var(--text-sm);
+}
+
+.los-btn--lg {
+  height: var(--btn-height-lg);
+  padding: 0 var(--btn-padding-lg);
+  font-size: var(--text-base);
+}
+
+/* Primary */
+.los-btn--primary {
+  background: var(--color-brand-primary);
+  color: var(--fg-inverse);
+}
+
+.los-btn--primary:hover:not(:disabled) {
+  background: var(--color-brand-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-glow);
+}
+
+.los-btn--primary:active:not(:disabled) {
+  background: var(--color-brand-primary-active);
+  transform: translateY(0);
+}
+
+/* Secondary */
+.los-btn--secondary {
+  background: transparent;
+  color: var(--fg-primary);
+  border: 1px solid var(--border-strong);
+}
+
+.los-btn--secondary:hover:not(:disabled) {
+  background: var(--bg-interactive);
+  border-color: var(--fg-tertiary);
+}
+
+.los-btn--secondary:active:not(:disabled) {
+  background: var(--bg-interactive-hover);
+}
+
+/* Ghost */
+.los-btn--ghost {
+  background: transparent;
+  color: var(--fg-secondary);
+}
+
+.los-btn--ghost:hover:not(:disabled) {
+  background: var(--bg-interactive);
+  color: var(--fg-primary);
+}
+
+/* Danger */
+.los-btn--danger {
+  background: var(--color-status-error);
+  color: var(--fg-primary);
+}
+
+.los-btn--danger:hover:not(:disabled) {
+  background: #DC2626;
+  transform: translateY(-1px);
+}
+
+/* States */
+.los-btn--disabled,
+.los-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.los-btn--full {
+  width: 100%;
+}
+
+.los-btn--loading {
+  cursor: wait;
+}
+
+/* Elements */
+.los-btn__label {
+  position: relative;
+  z-index: 1;
+}
+
+.los-btn__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.los-btn__icon svg {
+  width: 1em;
+  height: 1em;
+}
+
+.los-btn--sm .los-btn__icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.los-btn--md .los-btn__icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.los-btn--lg .los-btn__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Spinner */
+.los-btn__spinner {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.los-btn__spinner svg {
+  width: 20px;
+  height: 20px;
+  animation: los-spin 1s linear infinite;
+}
+
+.los-btn--loading .los-btn__label,
+.los-btn--loading .los-btn__icon {
+  opacity: 0;
+}
+
+@keyframes los-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
