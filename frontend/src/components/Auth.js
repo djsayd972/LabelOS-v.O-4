@@ -588,6 +588,7 @@ export const RegisterPage = () => {
 
           <div className="auth-footer">
             <p>Already have an account? <a href="/login" onClick={(e) => { e.preventDefault(); navigate('/login'); }}>Sign in</a></p>
+            <p className="auth-back-welcome"><a href="/welcome" onClick={(e) => { e.preventDefault(); navigate('/welcome'); }}>← Retour à l'accueil</a></p>
           </div>
 
           <div className="auth-terms">
