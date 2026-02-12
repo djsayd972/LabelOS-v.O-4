@@ -1,0 +1,104 @@
+/**
+ * StatusPill Styles
+ */
+
+.los-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-weight: var(--font-medium);
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+/* Sizes */
+.los-status-pill--sm {
+  height: var(--badge-height-sm);
+  padding: 0 var(--badge-padding-sm);
+  font-size: var(--text-xs);
+}
+
+.los-status-pill--md {
+  height: var(--badge-height-md);
+  padding: 0 var(--badge-padding-md);
+  font-size: var(--text-xs);
+}
+
+/* Colors */
+.los-status-pill--neutral {
+  background: var(--bg-interactive);
+  color: var(--fg-secondary);
+}
+
+.los-status-pill--success {
+  background: var(--color-status-success-muted);
+  color: var(--color-status-success);
+}
+
+.los-status-pill--warning {
+  background: var(--color-status-warning-muted);
+  color: var(--color-status-warning);
+}
+
+.los-status-pill--error {
+  background: var(--color-status-error-muted);
+  color: var(--color-status-error);
+}
+
+.los-status-pill--info {
+  background: var(--color-status-info-muted);
+  color: var(--color-status-info);
+}
+
+.los-status-pill--brand {
+  background: var(--color-brand-primary-muted);
+  color: var(--color-brand-primary);
+}
+
+/* Dot variant */
+.los-status-pill--dot {
+  background: transparent;
+  padding-left: 0;
+}
+
+.los-status-pill__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.los-status-pill--neutral .los-status-pill__dot {
+  background: var(--fg-muted);
+}
+
+.los-status-pill--success .los-status-pill__dot {
+  background: var(--color-status-success);
+}
+
+.los-status-pill--warning .los-status-pill__dot {
+  background: var(--color-status-warning);
+}
+
+.los-status-pill--error .los-status-pill__dot {
+  background: var(--color-status-error);
+}
+
+.los-status-pill--info .los-status-pill__dot {
+  background: var(--color-status-info);
+}
+
+.los-status-pill--brand .los-status-pill__dot {
+  background: var(--color-brand-primary);
+}
+
+/* Icon */
+.los-status-pill__icon {
+  display: flex;
+  align-items: center;
+}
+
+.los-status-pill__icon svg {
+  width: 12px;
+  height: 12px;
+}
