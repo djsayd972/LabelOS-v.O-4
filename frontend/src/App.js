@@ -158,12 +158,38 @@ const Header = () => {
 
 // ============== SIDEBAR WITH NAVLINK ==============
 const Sidebar = () => {
-  const { user } = useAuth();
+  const { user, token } = useAuth();
   const { t } = useI18n();
+  const [pendingCount, setPendingCount] = useState(0);
+  
   const isSuperAdmin = user?.role === 'super_admin';
+  const isAdmin = user?.system_role === 'SYSTEM_ADMIN' || user?.system_role === 'LABEL_ADMIN' || 
+                  user?.role === 'admin' || user?.role === 'super_admin';
   const canAccessVault = ['admin', 'super_admin', 'manager', 'viewer'].includes(user?.role);
   const canAccessDSPOps = ['admin', 'super_admin', 'manager', 'viewer'].includes(user?.role);
   const canAccessPMS = ['admin', 'super_admin', 'manager', 'viewer', 'artist'].includes(user?.role);
+  
+  // Fetch pending approvals count for admins
+  useEffect(() => {
+    const fetchPendingCount = async () => {
+      if (!isAdmin || !token) return;
+      try {
+        const res = await fetch(`${API}/entry/admin/pending-count`, {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (res.ok) {
+          const data = await res.json();
+          setPendingCount(data.count || 0);
+        }
+      } catch (err) {
+        console.error('Failed to fetch pending count:', err);
+      }
+    };
+    fetchPendingCount();
+    // Refresh every 60 seconds
+    const interval = setInterval(fetchPendingCount, 60000);
+    return () => clearInterval(interval);
+  }, [isAdmin, token]);
   
   const navItems = [
     { path: "/", icon: Home, labelKey: "nav.dashboard", end: true },
