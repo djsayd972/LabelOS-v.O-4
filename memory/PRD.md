@@ -121,12 +121,47 @@ DIRECTION, A&R, MARKETING, FINANCE, LEGAL, PRODUCTION, DISTRIBUTION, CREATIVE, S
 
 ## Remaining Phases
 
-### 🔵 Phase 6: Internal Communication Core (TODO)
-- Unified notification + activity + service notes feed
-- @mention system
-- Read/unread state
+### ✅ Phase 6: Internal Communication Core (COMPLETE - Feb 12, 2026)
+**Backend: `/app/backend/communication_core.py`**
+
+**Unified Feed (`GET /api/comm/feed`):**
+- Combines notifications + activity + service_notes
+- Type filtering (notification, activity, service_note)
+- Priority filtering (critical, high, normal, low)
+- Unread count tracking
+
+**Notifications:**
+- `GET /api/comm/notifications` - List user notifications
+- `POST /api/comm/notifications` - Create notifications (target by users/roles/departments)
+- `POST /api/comm/notifications/mark-read` - Mark as read (single or all)
+- `GET /api/comm/notifications/count` - Unread badge count
+
+**Service Notes (Admin only):**
+- `GET /api/comm/service-notes` - List visible notes
+- `POST /api/comm/service-notes` - Create note (visibility: all/admins/department)
+- `PUT /api/comm/service-notes/{id}` - Update note
+- `DELETE /api/comm/service-notes/{id}` - Delete note
+- `POST /api/comm/service-notes/{id}/acknowledge` - Acknowledge reading
+- Pinned notes support
 - Priority tagging
-- Real-time WebSocket support
+- Expiration dates
+
+**@Mentions:**
+- `POST /api/comm/mentions` - Create mention notification
+- `GET /api/comm/users/search` - Autocomplete for @mentions
+- Parses @username, @email, @[Full Name]
+
+**Real-time WebSocket:**
+- `WS /api/comm/ws?token=JWT` - WebSocket endpoint
+- `ConnectionManager` - Per-user, per-tenant connections
+- Broadcasts notifications and service notes in real-time
+- Presence tracking (online users)
+- Typing indicators
+
+**Frontend:**
+- `CommunicationFeed.js` - Unified feed component with filters
+- `NotificationsCenter.js` - Updated to use new /api/comm/* endpoints
+- Integrated into LabelAdminCockpit dashboard
 
 ### 🔵 Phase 7: Demo/Trial/Subscription Separation (TODO)
 - Strict isolation between demo/trial/production
