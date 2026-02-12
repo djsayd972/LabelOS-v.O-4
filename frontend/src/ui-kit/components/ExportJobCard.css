@@ -1,0 +1,84 @@
+/**
+ * ExportJobCard Styles
+ */
+
+.los-export-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  transition: all var(--duration-fast) var(--ease-default);
+}
+
+.los-export-card:hover {
+  border-color: var(--border-strong);
+}
+
+.los-export-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: var(--color-brand-primary-muted);
+  border-radius: var(--radius-lg);
+  color: var(--color-brand-primary);
+  flex-shrink: 0;
+}
+
+.los-export-card__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.los-export-card__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-1);
+}
+
+.los-export-card__type {
+  font-weight: var(--font-semibold);
+  color: var(--fg-primary);
+}
+
+.los-export-card__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--fg-tertiary);
+  flex-wrap: wrap;
+}
+
+.los-export-card__merkle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--color-brand-primary);
+}
+
+.los-export-card__merkle code {
+  font-family: var(--font-mono);
+}
+
+.los-export-card__error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--color-status-error);
+}
+
+.los-export-card__actions {
+  display: flex;
+  gap: var(--space-1);
+  flex-shrink: 0;
+}
