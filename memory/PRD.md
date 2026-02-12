@@ -163,10 +163,39 @@ DIRECTION, A&R, MARKETING, FINANCE, LEGAL, PRODUCTION, DISTRIBUTION, CREATIVE, S
 - `NotificationsCenter.js` - Updated to use new /api/comm/* endpoints
 - Integrated into LabelAdminCockpit dashboard
 
-### 🔵 Phase 7: Demo/Trial/Subscription Separation (TODO)
-- Strict isolation between demo/trial/production
-- Demo never touches billing
-- Trial conversion flow
+### ✅ Phase 7: Demo/Trial/Subscription Separation (COMPLETE - Feb 12, 2026)
+**Backend: `/app/backend/subscription_state.py`**
+
+**Workspace States:**
+- `DEMO`: Isolated sandbox. Cannot convert. Auto-deletes after 24h.
+- `TRIAL`: Time-limited (3-14 days). Can convert to ACTIVE.
+- `ACTIVE`: Paid subscription. Full access.
+- `PAST_DUE`: Payment failed. Grace period (7 days).
+- `SUSPENDED`: Grace period expired. Read-only.
+- `CANCELLED`: User cancelled. Data retained 30 days.
+
+**Key Endpoints:**
+- `GET /api/subscription/state` - Get workspace subscription state
+- `GET /api/subscription/permissions` - Get permissions based on state
+- `GET /api/subscription/valid-transitions` - Get valid state transitions
+- `GET /api/subscription/demo/is-demo` - Check if workspace is demo
+- `POST /api/subscription/transition` - Manual state transition (admin)
+
+**State Machine Rules:**
+- DEMO → nothing (completely isolated, no conversion)
+- TRIAL → ACTIVE | SUSPENDED | CANCELLED
+- ACTIVE → PAST_DUE | CANCELLED
+- PAST_DUE → ACTIVE | SUSPENDED
+- SUSPENDED → ACTIVE | CANCELLED
+- CANCELLED → ACTIVE (within 30 days)
+
+**Services:**
+- `SubscriptionStateMachine` - State transitions with validation
+- `SubscriptionEnforcerMiddleware` - Blocks write operations for suspended workspaces
+- `BillingLockService` - Grace period, payment failure handling
+- `DemoIsolationService` - Cleanup expired demos
+
+**Tested:** 19/19 tests passed (iteration_13.json)
 
 ### 🔵 Phase 8: Billing Layer Refinement (TODO)
 - Invoice history
