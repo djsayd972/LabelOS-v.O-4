@@ -791,3 +791,85 @@ lcx_{export_id}.zip/
 - **App**: `${REACT_APP_BACKEND_URL}`
 - **API**: `${REACT_APP_BACKEND_URL}/api`
 - **LCX Exports**: `${REACT_APP_BACKEND_URL}/admin/exports`
+
+
+
+---
+
+## 🔄 TICKET 2 — UX Flows & Blueprint (IN PROGRESS - Feb 12, 2026)
+
+**Objective**: Définir l'architecture UX et refactorer progressivement le frontend avec le Design System.
+
+### A) Documentation UX — COMPLET ✅
+
+**UX Flows**: `/app/UX_FLOWS.md`
+- 12 flows définis (F01-F12)
+- State machines avec transitions
+- Entry points et screen sequences
+- Edge cases et recovery paths
+- Copywriting français Apple-level
+
+**Interface Blueprint**: `/app/BLUEPRINT_INTERFACE.md`
+- Architecture globale (ASCII diagrams)
+- Layer stack Z-index
+- Navigation architecture
+- Route protection layers
+- Component hierarchy
+
+### B) Pages Refactorées (Phase 1) — EN COURS 🔄
+
+**Créées et prêtes**:
+| Page | Location | Status |
+|------|----------|--------|
+| Login | `/app/frontend/src/pages/auth/LoginPage.jsx` | ✅ Créé |
+| Register | `/app/frontend/src/pages/auth/RegisterPage.jsx` | ✅ Créé |
+| ForgotPassword | `/app/frontend/src/pages/auth/ForgotPasswordPage.jsx` | ✅ Créé |
+| ResetPassword | `/app/frontend/src/pages/auth/ResetPasswordPage.jsx` | ✅ Créé |
+| Pricing | `/app/frontend/src/pages/billing/PricingPage.jsx` | ✅ Créé + Actif |
+| CreateWorkspace | `/app/frontend/src/pages/billing/CreateWorkspacePage.jsx` | ✅ Créé + Actif |
+| Dashboard | `/app/frontend/src/pages/dashboard/DashboardHome.jsx` | ✅ Créé |
+| Artists | `/app/frontend/src/pages/artists/ArtistsPage.jsx` | ✅ Créé |
+| Projects | `/app/frontend/src/pages/projects/ProjectsPage.jsx` | ✅ Créé |
+
+**À créer**:
+- Finance (FinancePage refactoré)
+- Legal (LegalVaultPage refactoré)
+- Admin LCX (CertifiedExport refactoré)
+- Communication Feed
+
+### C) AppShell — EN COURS 🔄
+
+**Composant**: `/app/frontend/src/components/shell/AppShell.jsx`
+- Structure shell complète
+- Sidebar avec navigation par rôle
+- TopBar avec workspace switcher
+- Prêt pour intégration
+
+**Status**: Créé mais pas encore branché dans App.js
+
+### D) Tests TICKET 2
+
+**Test Report**: `/app/test_reports/iteration_16.json`
+- Success Rate: 100%
+- Tous les flows critiques fonctionnels
+- Pas de régression détectée
+
+### Prochaines Étapes TICKET 2
+
+1. ⏳ Intégrer les pages refactorées dans App.js
+2. ⏳ Créer les 4 pages restantes (Finance, Legal, Admin, Comm)
+3. ⏳ Brancher AppShell comme wrapper principal
+4. ⏳ Test complet de régression
+
+### Checklist Finale
+
+Voir `/app/TICKET2_CHECKLIST.md` pour le détail complet.
+
+---
+
+## Next Priority: TICKET 3 — Docs Ops + Training + Handbook
+
+Après completion de TICKET 2:
+1. `/app/ADMIN_PLAYBOOK.md` - Guide admin opérationnel
+2. `/app/RUNBOOKS/` - Procédures opérationnelles
+3. `/app/HANDBOOK.md` - Handbook produit complet
