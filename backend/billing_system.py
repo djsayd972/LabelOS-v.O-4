@@ -483,13 +483,20 @@ def create_billing_routes(db):
     
     @webhook_router.post("/api/webhook/stripe")
     async def handle_stripe_webhook(request: Request):
-        """Handle Stripe webhook events"""
+        """Handle Stripe webhook events - integrates with Phase 7 Billing Lock"""
         body = await request.body()
         signature = request.headers.get("Stripe-Signature")
         
         host_url = str(request.base_url)
         webhook_url = f"{host_url}api/webhook/stripe"
         stripe_checkout = StripeCheckout(api_key=STRIPE_API_KEY, webhook_url=webhook_url)
+        
+        # Import Phase 7 billing lock
+        try:
+            from subscription_state import BillingLockService
+            billing_lock = BillingLockService(db)
+        except ImportError:
+            billing_lock = None
         
         try:
             webhook_response = await stripe_checkout.handle_webhook(body, signature)
@@ -509,6 +516,27 @@ def create_billing_routes(db):
                     )
                     if user:
                         await process_successful_payment(db, transaction, user)
+                        
+                        # Phase 7: Reactivate workspace if payment succeeded
+                        if billing_lock and user.get("tenant_id"):
+                            await billing_lock.handle_payment_success(user["tenant_id"])
+            
+            # Handle payment failure
+            elif webhook_response.payment_status == "unpaid":
+                session_id = webhook_response.session_id
+                transaction = await db.payment_transactions.find_one(
+                    {"session_id": session_id},
+                    {"_id": 0}
+                )
+                
+                if transaction:
+                    user = await db.users.find_one(
+                        {"id": transaction["user_id"]},
+                        {"_id": 0, "password": 0}
+                    )
+                    if user and billing_lock and user.get("tenant_id"):
+                        # Phase 7: Start grace period on payment failure
+                        await billing_lock.handle_payment_failed(user["tenant_id"])
             
             return {"status": "success", "event_type": webhook_response.event_type}
             
