@@ -24,15 +24,30 @@ const ROLES = [
   { value: 'LABEL_ADMIN', label: 'Admin Label' }
 ];
 
+// Department options for approval
+const DEPARTMENTS = [
+  { value: 'DIRECTION', label: 'Direction' },
+  { value: 'A&R', label: 'A&R (Artists & Repertoire)' },
+  { value: 'MARKETING', label: 'Marketing' },
+  { value: 'FINANCE', label: 'Finance' },
+  { value: 'LEGAL', label: 'Juridique' },
+  { value: 'PRODUCTION', label: 'Production' },
+  { value: 'DISTRIBUTION', label: 'Distribution' },
+  { value: 'CREATIVE', label: 'Créatif' },
+  { value: 'SUPPORT', label: 'Support' }
+];
+
 // Pending Request Card
 const PendingRequestCard = ({ request, onApprove, onReject }) => {
   const [selectedRole, setSelectedRole] = useState('PARTNER_VIEW');
+  const [selectedDepartment, setSelectedDepartment] = useState('A&R');
   const [loading, setLoading] = useState(false);
   const [showRoleSelect, setShowRoleSelect] = useState(false);
+  const [showDeptSelect, setShowDeptSelect] = useState(false);
 
   const handleApprove = async () => {
     setLoading(true);
-    await onApprove(request.id, selectedRole);
+    await onApprove(request.id, selectedRole, selectedDepartment);
     setLoading(false);
   };
 
