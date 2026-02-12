@@ -12,3 +12,4 @@ export { WelcomeHubPage } from './WelcomeHubPage';
 export { JoinPage } from './JoinPage';
 export { MyRequestsPage } from './MyRequestsPage';
 export { AdminApprovalsPage } from './AdminApprovalsPage';
+export { DemoTunnel, DemoBanner } from './DemoTunnel';
