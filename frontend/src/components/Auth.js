@@ -481,8 +481,9 @@ export const RegisterPage = () => {
 
     try {
       await register(email, password, name);
-      // Redirect to onboarding wizard for new users
-      navigate('/onboarding', { replace: true });
+      // Redirect to dashboard - AuthProvider will handle proper routing
+      // Full page reload ensures AuthProvider has updated state
+      window.location.href = '/';
     } catch (err) {
       setError(err.response?.data?.detail || 'Registration failed. Please try again.');
     } finally {
