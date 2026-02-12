@@ -52,6 +52,12 @@ import "@/components/entry/JoinPage.css";
 import "@/components/entry/MyRequestsPage.css";
 import "@/components/entry/AdminApprovalsPage.css";
 
+// P0 Pages - Planning & Finance
+import { PlanningPage } from "@/pages/PlanningPage";
+import "@/pages/PlanningPage.css";
+import { FinanceBudgetsPage } from "@/pages/FinanceBudgetsPage";
+import "@/pages/FinanceBudgetsPage.css";
+
 // V3 Role Cockpits
 import { CockpitRouter } from "@/components/cockpits";
 import "@/components/cockpits/CockpitStyles.css";
