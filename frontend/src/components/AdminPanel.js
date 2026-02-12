@@ -6,7 +6,7 @@ import { useAuth } from './Auth';
 import {
   Shield, Users, Building, CreditCard, Activity, TrendingUp,
   RefreshCw, Search, Filter, MoreHorizontal, Eye, Edit, Trash2,
-  ChevronRight, BarChart3, PieChart, DollarSign, UserPlus
+  ChevronRight, BarChart3, PieChart, DollarSign, UserPlus, FileArchive
 } from 'lucide-react';
 
 const API = process.env.REACT_APP_BACKEND_URL;
@@ -180,6 +180,10 @@ export const AdminDashboard = () => {
         <button onClick={() => navigate('/billing')} className="quick-link">
           <CreditCard size={20} />
           <span>Billing Overview</span>
+        </button>
+        <button onClick={() => navigate('/admin/exports')} className="quick-link" data-testid="exports-link">
+          <FileArchive size={20} />
+          <span>Export Certifié (LCX)</span>
         </button>
       </div>
     </div>
