@@ -124,6 +124,16 @@ from communication_core import create_communication_core_routes
 # Phase 8: Enterprise Billing Service
 from billing_service import create_billing_routes_v2, BillingService
 
+# Phase 9: Onboarding System
+from onboarding_system import create_onboarding_routes
+
+# Phase 10: Production Readiness
+from production_readiness import (
+    create_production_routes,
+    ErrorBoundaryMiddleware,
+    prod_logger
+)
+
 # Initialize SaaS routes with db
 auth_router = create_enhanced_auth_routes(db)
 billing_router, webhook_router = create_billing_routes(db)
@@ -134,6 +144,12 @@ invite_router = create_invite_routes(db)
 
 # Initialize Phase 8 Enterprise Billing
 billing_router_v2, billing_admin_router, billing_webhook_router, billing_service, webhook_handler = create_billing_routes_v2(db)
+
+# Initialize Phase 9 Onboarding
+onboarding_router, onboarding_service = create_onboarding_routes(db)
+
+# Initialize Phase 10 Production Readiness
+production_router, health_service, crash_recovery, task_runner = create_production_routes(db)
 
 # Initialize Enterprise Finance Engine (Phase 5)
 finance_engine_router = create_finance_routes(db, event_bus, audit_service)
