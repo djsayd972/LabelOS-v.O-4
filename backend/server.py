@@ -22,7 +22,11 @@ client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
 # Create the main app
-app = FastAPI(title="LabelOS API", version="1.0.0")
+app = FastAPI(
+    title="LabelOS API", 
+    version="2.0.0",
+    description="Enterprise Music Label Management Platform"
+)
 
 # Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
@@ -34,14 +38,39 @@ logger = logging.getLogger(__name__)
 # Security
 security = HTTPBearer(auto_error=False)
 
-# ============== SECURITY MODULE (Phase A) ==============
+# ============== ENTERPRISE CORE (Phase 1) ==============
+from core import (
+    TenantMiddleware,
+    TenantContext,
+    get_tenant_context,
+    require_tenant,
+    get_tenant_query,
+    EventBus,
+    EventType,
+    create_event_bus,
+    RBACEngine,
+    create_rbac_engine,
+    ImmutableAuditService,
+    create_audit_service,
+    AuditCategory
+)
+
+# Initialize Enterprise Core Services
+event_bus = create_event_bus(db)
+rbac_engine = create_rbac_engine(db)
+audit_service = create_audit_service(db)
+
+# Add Tenant Isolation Middleware
+app.add_middleware(TenantMiddleware)
+
+# ============== SECURITY MODULE (Phase A - Legacy) ==============
 from security import (
     create_security_routes, limiter, RATE_LIMITS,
     AuditLogger, AuditAction, RBACChecker, Permission, Scope,
     SecureFileHandler
 )
 
-# Initialize security components
+# Initialize security components (legacy, to be migrated)
 security_router, audit_logger, rbac_checker, file_handler = create_security_routes(db)
 
 # Add rate limiter to app
