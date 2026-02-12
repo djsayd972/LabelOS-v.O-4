@@ -141,7 +141,7 @@ export const WelcomeHubPage = () => {
             ]}
             buttonText="Créer mon label"
             buttonVariant="primary"
-            onClick={() => navigate('/register')}
+            onClick={() => navigate('/pricing')}
             testId="entry-create"
           />
 
