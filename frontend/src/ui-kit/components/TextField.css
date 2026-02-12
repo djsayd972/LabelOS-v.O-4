@@ -1,0 +1,129 @@
+/**
+ * TextField Styles
+ */
+
+.los-textfield {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.los-textfield__label {
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--fg-secondary);
+}
+
+.los-textfield__required {
+  color: var(--color-status-error);
+  margin-left: var(--space-1);
+}
+
+.los-textfield__wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.los-textfield__input {
+  width: 100%;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  color: var(--fg-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  padding: 0 var(--input-padding-x);
+  transition: all var(--duration-fast) var(--ease-default);
+}
+
+.los-textfield__input::placeholder {
+  color: var(--fg-muted);
+}
+
+.los-textfield__input:hover:not(:disabled) {
+  border-color: var(--border-strong);
+}
+
+.los-textfield__input:focus {
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px var(--color-brand-primary-muted);
+}
+
+/* Sizes */
+.los-textfield--sm .los-textfield__input {
+  height: var(--input-height-sm);
+}
+
+.los-textfield--md .los-textfield__input {
+  height: var(--input-height-md);
+}
+
+.los-textfield--lg .los-textfield__input {
+  height: var(--input-height-lg);
+  font-size: var(--text-base);
+}
+
+/* With icon */
+.los-textfield__icon {
+  position: absolute;
+  left: var(--input-padding-x);
+  display: flex;
+  color: var(--fg-tertiary);
+  pointer-events: none;
+}
+
+.los-textfield__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.los-textfield__icon + .los-textfield__input {
+  padding-left: calc(var(--input-padding-x) + 26px);
+}
+
+/* Suffix */
+.los-textfield__suffix {
+  position: absolute;
+  right: var(--input-padding-x);
+  font-size: var(--text-sm);
+  color: var(--fg-tertiary);
+  pointer-events: none;
+}
+
+.los-textfield:has(.los-textfield__suffix) .los-textfield__input {
+  padding-right: calc(var(--input-padding-x) + 40px);
+}
+
+/* States */
+.los-textfield--error .los-textfield__input {
+  border-color: var(--color-status-error);
+}
+
+.los-textfield--error .los-textfield__input:focus {
+  box-shadow: 0 0 0 3px var(--color-status-error-muted);
+}
+
+.los-textfield--disabled {
+  opacity: 0.5;
+}
+
+.los-textfield--disabled .los-textfield__input {
+  cursor: not-allowed;
+  background: var(--bg-surface-raised);
+}
+
+/* Feedback */
+.los-textfield__error {
+  font-size: var(--text-xs);
+  color: var(--color-status-error);
+  margin: 0;
+}
+
+.los-textfield__hint {
+  font-size: var(--text-xs);
+  color: var(--fg-tertiary);
+  margin: 0;
+}
