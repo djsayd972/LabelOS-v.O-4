@@ -753,7 +753,10 @@ const ListPage = ({ title, icon: Icon, fetchFn, createFn, deleteFn, fields, enti
                 {fields.slice(0, 4).map((field) => (
                   <th key={field.name}>{field.label}</th>
                 ))}
-                <th>Status</th>
+                {/* Only add Status column if not already in first 4 fields */}
+                {!fields.slice(0, 4).some(f => f.name === 'status') && (
+                  <th>Status</th>
+                )}
                 <th>Actions</th>
               </tr>
             </thead>
@@ -768,18 +771,25 @@ const ListPage = ({ title, icon: Icon, fetchFn, createFn, deleteFn, fields, enti
                         role="button"
                         tabIndex={0}
                       >
-                        {item[field.name] || '-'}
+                        {field.name === 'status' ? (
+                          <span className={`status-pill ${item[field.name]}`}>{item[field.name] || 'active'}</span>
+                        ) : (
+                          item[field.name] || '-'
+                        )}
                       </span>
                     </td>
                   ))}
-                  <td>
-                    <span className={`status-pill ${item.status}`}>{item.status || 'active'}</span>
-                  </td>
+                  {/* Only add Status cell if not already in first 4 fields */}
+                  {!fields.slice(0, 4).some(f => f.name === 'status') && (
+                    <td>
+                      <span className={`status-pill ${item.status}`}>{item.status || 'active'}</span>
+                    </td>
+                  )}
                   <td className="actions-cell">
                     <button 
                       className="action-btn" 
                       onClick={() => handleView(item.id)}
-                      title="View"
+                      title="Voir les détails"
                       data-testid={`view-${item.id}`}
                     >
                       <Eye size={14} />
@@ -787,7 +797,7 @@ const ListPage = ({ title, icon: Icon, fetchFn, createFn, deleteFn, fields, enti
                     <button 
                       className="action-btn" 
                       onClick={() => handleEdit(item.id)}
-                      title="Edit"
+                      title="Modifier"
                       data-testid={`edit-${item.id}`}
                     >
                       <Edit size={14} />
@@ -795,7 +805,7 @@ const ListPage = ({ title, icon: Icon, fetchFn, createFn, deleteFn, fields, enti
                     <button 
                       className="action-btn danger" 
                       onClick={() => handleDelete(item.id)}
-                      title="Delete"
+                      title="Supprimer"
                       data-testid={`delete-${item.id}`}
                     >
                       <Trash2 size={14} />
