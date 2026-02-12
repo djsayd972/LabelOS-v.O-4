@@ -270,7 +270,7 @@ export const FinanceBudgetsPage = () => {
             <TrendingUp size={24} />
           </div>
           <div className="summary-content">
-            <span className="summary-label">À risque (>80%)</span>
+            <span className="summary-label">À risque (&gt;80%)</span>
             <span className="summary-value">{summary.atRiskCount}</span>
           </div>
         </div>
