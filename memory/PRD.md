@@ -3,7 +3,84 @@
 ## Original Problem Statement
 Build LabelOS as a professional SaaS music label management platform with workspace-based multi-tenancy, artist collaboration, modular architecture, and enterprise-grade security.
 
-**Latest Priority (Feb 2026)**: Paywall obligatoire avec Stripe avant accès workspace. Finance Cockpit v1 et Notification Center sont les prochaines priorités.
+**Latest Priority (Feb 2026)**: Enterprise Architecture Transformation - Building internal operating system for music companies with SOX-grade compliance.
+
+---
+
+## 🏗️ ENTERPRISE ARCHITECTURE (Phase 1-10)
+
+### ✅ Phase 1: Infrastructure & Security Foundation (COMPLETE - Feb 12, 2026)
+
+**1.1 Multi-tenant Middleware (`/app/backend/core/tenant.py`)**
+- `TenantMiddleware` - Validates tenant context on EVERY request
+- `TenantContext` - Immutable tenant context object
+- `TenantQueryBuilder` - Safe query builder with automatic tenant isolation
+- `PUBLIC_ROUTES` / `PENDING_TENANT_ROUTES` - Route classification
+- Zero cross-tenant data leakage possible
+
+**1.2 Event-driven Architecture (`/app/backend/core/events.py`)**
+- `EventBus` - Central event publishing and consumer management
+- 61 event types across 12 categories
+- Built-in consumers:
+  - `AuditLogConsumer` - Writes to immutable audit log
+  - `NotificationConsumer` - Creates user notifications
+  - `ActivityFeedConsumer` - Populates workspace activity feed
+- Event replay capability for debugging/recovery
+
+**1.3 Enterprise RBAC (`/app/backend/core/rbac.py`)**
+- 9 default roles with granular permissions
+- Module-level, Action-level, Field-level permissions
+- `RESTRICTED_FIELDS` - Finance/Legal field protection
+- Role inheritance support
+- Custom role creation per workspace
+- Permissions matrix export for documentation
+
+**1.4 Immutable Audit System (`/app/backend/core/audit.py`)**
+- SOX-compliant append-only audit log
+- Cryptographic hash chain (blockchain-like)
+- Full before/after state capture
+- Integrity verification API
+- Compliance export capability
+- 7-year retention (2555 days default)
+
+### ✅ Phase 5: Finance Engine (COMPLETE - Feb 12, 2026)
+
+**Backend: `/app/backend/finance_engine.py`**
+
+**Budgets:**
+- `POST /api/finance/budgets` - Create project budget with category allocations
+- `GET /api/finance/budgets` - List with spent/remaining calculations
+- `GET /api/finance/budgets/{id}` - Details with expense breakdown
+- `PUT /api/finance/budgets/{id}` - Update (if not locked)
+- Alert thresholds for overspending
+
+**Expenses:**
+- `POST /api/finance/expenses` - Create expense (auto-PENDING status)
+- `GET /api/finance/expenses` - List with filters
+- `PUT /api/finance/expenses/{id}` - Update (if not approved)
+- `POST /api/finance/expenses/{id}/approve` - Approve/Reject workflow
+- `POST /api/finance/expenses/{id}/receipt` - Upload receipt
+
+**Revenues:**
+- `POST /api/finance/revenues` - Record revenue by source
+- `GET /api/finance/revenues` - List with filters
+- Status: PROJECTED → CONFIRMED → RECEIVED
+
+**Reports:**
+- `GET /api/finance/reports/cashflow` - Cash in/out analysis
+- `GET /api/finance/reports/monthly` - Monthly summary
+- `GET /api/finance/export/expenses` - CSV/JSON export
+- `GET /api/finance/export/revenues` - CSV/JSON export
+
+**Period Management:**
+- `GET /api/finance/periods` - List periods with status
+- `POST /api/finance/periods/lock` - Lock period (no modifications)
+
+**Categories:** production, marketing, distribution, legal, travel, equipment, software, talent, royalties, administrative, other
+
+**Revenue Sources:** streaming, downloads, sync, merchandise, touring, licensing, advances, grants, other
+
+---
 
 ## Architecture Overview
 
@@ -16,7 +93,7 @@ Build LabelOS as a professional SaaS music label management platform with worksp
 - Security by roles and scopes (SYSTEM_ADMIN/LABEL_ADMIN/OPS_MANAGER/etc.) + auditability
 - Onboarding stays structured (wizard + sample data) - never empty dashboard
 
-### Entry Flow (NOUVEAU - Feb 12, 2026)
+### Entry Flow
 ```
 /welcome → 3 Tunnels:
   1. "Découvrir la démo" → /demo → Workspace demo 3 jours
@@ -24,27 +101,62 @@ Build LabelOS as a professional SaaS music label management platform with worksp
   3. "Rejoindre un label" → /join → Demande PENDING → Admin approuve avec rôle + département
 ```
 
-### Subscription Plans (Stripe)
-| Plan | Prix | Durée | Features |
-|------|------|-------|----------|
-| Essai Gratuit | 0€ (1€ validation carte) | 3 jours | Accès complet |
-| Starter | 29€/mois | 30 jours | 5 users, 10 artistes |
-| Pro | 79€/mois | 30 jours | 15 users, 50 artistes |
-| Enterprise | 790€/an | 365 jours | Illimité |
-
 ### User Roles & Permissions (RBAC Matrix V2)
-| Role | Description | Key Permissions |
-|------|-------------|-----------------|
-| SYSTEM_ADMIN | Full control | All permissions including workspace management, billing, audit |
-| LABEL_ADMIN | Workspace admin | Full workspace access, user management, no billing |
-| OPS_MANAGER | Operations | PMS, DSP Ops, Tasks, Planning, Contacts |
-| CREATIVE_USER | Creative team | Tasks, Planning, Documents |
-| ARTIST_USER | Artists | Tasks, Planning only |
-| FINANCE_RESTRICT | Finance only | Legal Vault, Documents, Finance |
-| PARTNER_VIEW | External read-only | Limited read access |
+| Role | Level | Description |
+|------|-------|-------------|
+| SYSTEM_ADMIN | 1000 | Full control |
+| LABEL_ADMIN | 500 | Workspace admin |
+| FINANCE_ADMIN | 400 | Finance director |
+| LEGAL_ADMIN | 400 | Legal director |
+| OPS_MANAGER | 300 | Operations |
+| CREATIVE_USER | 200 | Creative team |
+| FINANCE_RESTRICT | 150 | Finance read-only |
+| ARTIST_USER | 100 | Artists |
+| PARTNER_VIEW | 50 | External read-only |
 
-### Departments (NOUVEAU)
-- DIRECTION, A&R, MARKETING, FINANCE, LEGAL, PRODUCTION, DISTRIBUTION, CREATIVE, SUPPORT
+### Departments
+DIRECTION, A&R, MARKETING, FINANCE, LEGAL, PRODUCTION, DISTRIBUTION, CREATIVE, SUPPORT
+
+---
+
+## Remaining Phases
+
+### 🔵 Phase 6: Internal Communication Core (TODO)
+- Unified notification + activity + service notes feed
+- @mention system
+- Read/unread state
+- Priority tagging
+- Real-time WebSocket support
+
+### 🔵 Phase 7: Demo/Trial/Subscription Separation (TODO)
+- Strict isolation between demo/trial/production
+- Demo never touches billing
+- Trial conversion flow
+
+### 🔵 Phase 8: Billing Layer Refinement (TODO)
+- Invoice history
+- Failed payment handling
+- Grace period
+- Enterprise "Contact Sales" mode
+
+### 🔵 Phase 9: Onboarding Polish (TODO)
+- Checklist engine
+- Progress bar in dashboard
+- Activation metrics
+
+### 🔵 Phase 10: Production Readiness (TODO)
+- Error monitoring hooks
+- Performance logging
+- Background job system
+- Database indexing
+- Backup strategy
+- Disaster recovery plan
+
+### 🔵 Branding (TODO)
+- Remove all "Made with Emergent" references
+- Replace with LabelOS product identity
+
+---
 
 ## Implementation Status - LabelOS Feb 2026
 
