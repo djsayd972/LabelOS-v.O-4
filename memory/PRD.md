@@ -197,11 +197,27 @@ DIRECTION, A&R, MARKETING, FINANCE, LEGAL, PRODUCTION, DISTRIBUTION, CREATIVE, S
 
 **Tested:** 19/19 tests passed (iteration_13.json)
 
-### 🔵 Phase 8: Billing Layer Refinement (TODO)
-- Invoice history
-- Failed payment handling
-- Grace period
-- Enterprise "Contact Sales" mode
+### ✅ Phase 8: Billing Layer Refinement (COMPLETE - Feb 12, 2026)
+**Backend: `/app/backend/billing_system.py`**
+
+**Stripe Integration:**
+- Single source of truth for subscription state
+- Webhook idempotency handling
+- Payment failed/succeeded state transitions
+- Grace period enforcement (7 days)
+- Plan limits and feature access enforcement
+
+**Internal Workspace Bypass:**
+- INTERNAL mode workspaces bypass billing entirely
+- Demo workspaces operate without billing restrictions
+- Commercial workspaces enforce subscription limits
+
+**State Management:**
+- ACTIVE → PAST_DUE → SUSPENDED flow
+- Grace period with read-only enforcement
+- Automatic state recovery on payment success
+
+**Tested:** 37/37 tests passed - All billing flows verified
 
 ### 🔵 Phase 9: Onboarding Polish (TODO)
 - Checklist engine
