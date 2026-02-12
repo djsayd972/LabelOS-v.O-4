@@ -597,7 +597,7 @@ def create_production_routes(db):
     """Create Phase 10 production readiness routes"""
     from auth_enhanced import decode_token
     
-    router = APIRouter(tags=["production"])
+    router = APIRouter(prefix="/api", tags=["production"])
     security = HTTPBearer(auto_error=False)
     
     health_service = HealthCheckService(db)
