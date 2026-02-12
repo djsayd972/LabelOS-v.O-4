@@ -1,0 +1,579 @@
+/* LCX Certified Export Styles */
+
+.lcx-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* Header */
+.lcx-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.lcx-header .header-content {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.lcx-header .header-icon {
+  color: #00d4aa;
+}
+
+.lcx-header h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin: 0;
+  color: #fff;
+}
+
+.lcx-header p {
+  margin: 0.25rem 0 0 0;
+  color: rgba(255,255,255,0.6);
+  font-size: 0.9rem;
+}
+
+/* Form Panel */
+.lcx-form-panel {
+  background: linear-gradient(135deg, rgba(0,212,170,0.1), rgba(0,184,148,0.05));
+  border: 1px solid rgba(0,212,170,0.3);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.lcx-form-panel h2 {
+  margin: 0 0 1.5rem 0;
+  font-size: 1.25rem;
+  color: #00d4aa;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.9);
+}
+
+.form-group.checkbox label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.form-group.checkbox input {
+  width: 18px;
+  height: 18px;
+  accent-color: #00d4aa;
+}
+
+/* Type Grid */
+.type-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.75rem;
+}
+
+.type-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.type-option:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(0,212,170,0.3);
+}
+
+.type-option.selected {
+  background: rgba(0,212,170,0.15);
+  border-color: #00d4aa;
+}
+
+.type-option svg {
+  color: #00d4aa;
+}
+
+.type-option .type-label {
+  font-weight: 500;
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+.type-option .type-desc {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.5);
+}
+
+/* Select */
+.form-group select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+.form-group select:focus {
+  outline: none;
+  border-color: #00d4aa;
+}
+
+.form-group select option {
+  background: #1a1a2e;
+  color: #fff;
+}
+
+/* Form Actions */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Exports Section */
+.lcx-exports-section {
+  margin-bottom: 2rem;
+}
+
+.lcx-exports-section .section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.lcx-exports-section h2 {
+  font-size: 1.25rem;
+  margin: 0;
+  color: #fff;
+}
+
+/* Exports List */
+.exports-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Export Card */
+.lcx-export-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.lcx-export-card:hover {
+  background: rgba(255,255,255,0.05);
+  border-color: rgba(255,255,255,0.15);
+}
+
+.lcx-export-card .export-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: rgba(0,212,170,0.1);
+  border-radius: 10px;
+  color: #00d4aa;
+  flex-shrink: 0;
+}
+
+.lcx-export-card .export-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.lcx-export-card .export-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.25rem;
+}
+
+.lcx-export-card .export-type {
+  font-weight: 600;
+  color: #fff;
+}
+
+.lcx-export-card .export-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.5);
+}
+
+.lcx-export-card .export-merkle {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  color: rgba(0,212,170,0.7);
+}
+
+.lcx-export-card .merkle-hash {
+  font-family: monospace;
+}
+
+.lcx-export-card .export-error {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+  color: #ff6b6b;
+}
+
+.lcx-export-card .export-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Status Badge */
+.lcx-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.lcx-status.yellow {
+  background: rgba(255,193,7,0.15);
+  color: #ffc107;
+}
+
+.lcx-status.blue {
+  background: rgba(59,130,246,0.15);
+  color: #3b82f6;
+}
+
+.lcx-status.green {
+  background: rgba(0,212,170,0.15);
+  color: #00d4aa;
+}
+
+.lcx-status.red {
+  background: rgba(255,107,107,0.15);
+  color: #ff6b6b;
+}
+
+.lcx-status.gray {
+  background: rgba(156,163,175,0.15);
+  color: #9ca3af;
+}
+
+/* Icon Button */
+.btn-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  color: rgba(255,255,255,0.7);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-icon:hover {
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+}
+
+.btn-icon.verify:hover {
+  background: rgba(0,212,170,0.15);
+  border-color: rgba(0,212,170,0.3);
+  color: #00d4aa;
+}
+
+/* Primary/Secondary Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background: #00d4aa;
+  border: none;
+  border-radius: 8px;
+  color: #000;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #00b894;
+  transform: translateY(-1px);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 8px;
+  color: rgba(255,255,255,0.8);
+  font-weight: 500;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(255,255,255,0.05);
+  border-color: rgba(255,255,255,0.3);
+}
+
+/* Loading/Empty States */
+.loading-state,
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  text-align: center;
+  color: rgba(255,255,255,0.5);
+}
+
+.loading-state svg,
+.empty-state svg {
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+.empty-state h3 {
+  margin: 0 0 0.5rem 0;
+  color: rgba(255,255,255,0.7);
+}
+
+.empty-state p {
+  margin: 0;
+  max-width: 300px;
+}
+
+/* Spin animation */
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Info Panel */
+.lcx-info-panel {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+}
+
+.lcx-info-panel h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1rem 0;
+  font-size: 1rem;
+  color: rgba(255,255,255,0.9);
+}
+
+.lcx-info-panel h3 svg {
+  color: #00d4aa;
+}
+
+.lcx-info-panel ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.lcx-info-panel li {
+  margin-bottom: 0.5rem;
+  color: rgba(255,255,255,0.6);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.lcx-info-panel li strong {
+  color: rgba(255,255,255,0.85);
+}
+
+.lcx-info-panel code {
+  background: rgba(0,212,170,0.15);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.85em;
+  color: #00d4aa;
+}
+
+/* Modal */
+.lcx-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.lcx-modal {
+  background: #1a1a2e;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 2rem;
+  max-width: 420px;
+  width: 90%;
+  text-align: center;
+}
+
+.verification-result {
+  padding: 1.5rem 0;
+}
+
+.verification-result.valid svg {
+  color: #00d4aa;
+}
+
+.verification-result.invalid svg {
+  color: #ff6b6b;
+}
+
+.verification-result h3 {
+  margin: 1rem 0 0.5rem 0;
+  font-size: 1.5rem;
+  color: #fff;
+}
+
+.verification-result p {
+  margin: 0;
+  color: rgba(255,255,255,0.6);
+}
+
+.verification-details {
+  background: rgba(255,255,255,0.03);
+  border-radius: 10px;
+  padding: 1rem;
+  margin: 1.5rem 0;
+  text-align: left;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  font-size: 0.9rem;
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-row span {
+  color: rgba(255,255,255,0.5);
+}
+
+.detail-row strong {
+  color: #fff;
+}
+
+.failed-files {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.failed-files span {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #ff6b6b;
+  font-size: 0.85rem;
+}
+
+.failed-files ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.failed-files li {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.5);
+  font-family: monospace;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .lcx-container {
+    padding: 1rem;
+  }
+  
+  .lcx-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  
+  .type-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .lcx-export-card {
+    flex-wrap: wrap;
+  }
+  
+  .lcx-export-card .export-meta {
+    flex-wrap: wrap;
+  }
+}
