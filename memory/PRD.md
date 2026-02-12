@@ -198,7 +198,17 @@ Major implementation replacing the confusing "Demo vs Join vs Create" with a cle
 
 ### Admin Account
 - **Email**: factorymaker.records@gmail.com
-- **Password**: (User's password)
+- **Password**: LabelOS2025!
+
+### Test Joiner Account (NEW - for testing join flow)
+- **Email**: joiner.test@labelos.io
+- **Password**: TestJoin2025!
+- **Note**: User with no workspace - use for join request testing
+
+### Workspace Info
+- **ID**: 82768f08-a031-417e-9857-18481bd99e69
+- **Name**: Factory Maker Studio
+- **Invite Code**: FMS-D1A632
 
 ### Role-Based Test Accounts (All same password: `TestLabelOS2025!`)
 | Role | Email | Department |
