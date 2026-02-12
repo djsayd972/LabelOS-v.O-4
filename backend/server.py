@@ -50,7 +50,7 @@ app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
 # ============== SAAS MODULES (Additive) ==============
 from auth_enhanced import create_enhanced_auth_routes, get_tenant_filter, decode_token
-from billing import create_billing_routes, create_webhook_routes
+from billing_system import create_billing_routes
 from admin_panel import create_admin_routes
 from settings_api import create_settings_routes
 from tenant import TenantService, check_tenant_limit
@@ -76,8 +76,7 @@ from demo_system import create_demo_routes as create_demo_system_routes
 
 # Initialize SaaS routes with db
 auth_router = create_enhanced_auth_routes(db)
-billing_router = create_billing_routes(db)
-webhook_router = create_webhook_routes(db)
+billing_router, webhook_router = create_billing_routes(db)
 admin_router = create_admin_routes(db)
 settings_router = create_settings_routes(db)
 workspace_router = create_workspace_routes(db)
