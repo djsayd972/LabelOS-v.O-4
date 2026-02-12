@@ -97,15 +97,95 @@ curl -X POST "$API_URL/api/admin/users" \
   }'
 ```
 
-### 3.2 Rôles et permissions
+### 3.2 Système RBAC — Rôles et Permissions
 
-| Rôle | Code | Permissions |
-|------|------|-------------|
-| **Super Admin** | `SUPER_ADMIN` | Accès total, tous tenants |
-| **Label Admin** | `LABEL_ADMIN` | Gestion complète d'un workspace |
-| **Manager** | `MANAGER` | CRUD artistes, projets, documents |
-| **Team Member** | `TEAM_MEMBER` | Lecture + création limitée |
-| **External** | `EXTERNAL` | Lecture seule, périmètre restreint |
+LabelOS utilise un système RBAC (Role-Based Access Control) à 3 niveaux : Module → Action → Champ.
+
+#### 3.2.1 Les 9 Rôles Système
+
+| Rôle | Code | Niveau | Description |
+|------|------|--------|-------------|
+| **Super Admin** | `SYSTEM_ADMIN` | 1000 | Contrôle total, tous workspaces |
+| **Admin Label** | `LABEL_ADMIN` | 500 | Administration du workspace |
+| **Finance Director** | `FINANCE_ADMIN` | 400 | Contrôle total module finance |
+| **Legal Director** | `LEGAL_ADMIN` | 400 | Contrôle total module juridique |
+| **Ops Manager** | `OPS_MANAGER` | 300 | Gestion opérationnelle quotidienne |
+| **Créatif** | `CREATIVE_USER` | 200 | Équipe créative, tâches & projets |
+| **Finance Restreint** | `FINANCE_RESTRICT` | 150 | Finance lecture seule |
+| **Artiste** | `ARTIST_USER` | 100 | Accès artiste personnel |
+| **Partenaire** | `PARTNER_VIEW` | 50 | Lecture seule externe |
+
+#### 3.2.2 Portées d'Accès (Scopes)
+
+| Scope | Description |
+|-------|-------------|
+| `NONE` | Aucun accès |
+| `OWN` | Ses propres données uniquement |
+| `ASSIGNED` | Données assignées à l'utilisateur |
+| `TEAM` | Données de l'équipe (non-restreintes) |
+| `ALL` | Toutes les données du workspace |
+
+#### 3.2.3 Modules et Actions
+
+| Module | Actions disponibles |
+|--------|---------------------|
+| `dashboard` | read |
+| `artists` | create, read, update, delete |
+| `projects` | create, read, update, delete, approve |
+| `releases` | create, read, update, delete, approve |
+| `finance` | create, read, update, delete, approve, export |
+| `legal` | create, read, update, delete, approve |
+| `contracts` | create, read, update, delete, approve |
+| `team` | create, read, update, delete, admin |
+| `audit` | read, export |
+
+#### 3.2.4 Champs Restreints
+
+Certains champs sensibles nécessitent des permissions élevées :
+
+| Module | Champ | Rôles autorisés |
+|--------|-------|-----------------|
+| Finance | `salary` | FINANCE_ADMIN, SYSTEM_ADMIN |
+| Finance | `bank_account` | FINANCE_ADMIN, SYSTEM_ADMIN |
+| Finance | `tax_id` | FINANCE_ADMIN, SYSTEM_ADMIN, LEGAL_ADMIN |
+| Finance | `profit_margin` | FINANCE_ADMIN, SYSTEM_ADMIN, LABEL_ADMIN |
+| Legal | `contract_terms` | LEGAL_ADMIN, SYSTEM_ADMIN |
+| Legal | `settlement_amount` | LEGAL_ADMIN, SYSTEM_ADMIN, FINANCE_ADMIN |
+| Team | `salary` | SYSTEM_ADMIN uniquement |
+
+#### 3.2.5 Vérifier les Permissions
+
+```bash
+# Obtenir la matrice de permissions d'un rôle
+curl "$API_URL/api/admin/rbac/roles/OPS_MANAGER" \
+  -H "Authorization: Bearer $ADMIN_TOKEN"
+```
+
+**Réponse**:
+```json
+{
+  "name": "OPS_MANAGER",
+  "display_name": "Ops Manager",
+  "level": 300,
+  "permissions": {
+    "artists": {"create": "all", "read": "all", "update": "all"},
+    "projects": {"create": "all", "read": "all", "update": "all"},
+    "tasks": {"create": "all", "read": "all", "update": "all", "delete": "own"}
+  },
+  "can_manage_roles": ["CREATIVE_USER", "ARTIST_USER"]
+}
+```
+
+#### 3.2.6 Hiérarchie de Gestion
+
+Chaque rôle ne peut gérer que les rôles inférieurs définis dans `can_manage_roles` :
+
+| Rôle | Peut gérer |
+|------|------------|
+| SYSTEM_ADMIN | Tous sauf lui-même |
+| LABEL_ADMIN | OPS, CREATIVE, ARTIST, FINANCE_RESTRICT, PARTNER |
+| OPS_MANAGER | CREATIVE, ARTIST |
+| Autres | Aucun |
 
 ### 3.3 Modification de rôle
 
