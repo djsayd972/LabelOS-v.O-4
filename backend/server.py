@@ -282,11 +282,134 @@ async def health_check():
 
 @api_router.get("/version")
 async def get_version():
-    return {"app": "LabelOS", "version": "1.0.0", "api_version": "v1"}
+    return {
+        "app": "LabelOS", 
+        "version": "2.0.0", 
+        "api_version": "v2",
+        "enterprise": True,
+        "features": ["multi_tenant", "event_driven", "rbac", "audit_compliance"]
+    }
 
 @api_router.get("/")
 async def root():
-    return {"message": "Welcome to LabelOS API", "docs": "/docs"}
+    return {"message": "Welcome to LabelOS Enterprise API", "docs": "/docs"}
+
+# ============== ENTERPRISE CORE ROUTES ==============
+
+@api_router.get("/enterprise/rbac/roles")
+async def get_rbac_roles(request: Request):
+    """Get all available roles and permissions"""
+    tenant_ctx = getattr(request.state, 'tenant_context', None)
+    tenant_id = tenant_ctx.tenant_id if tenant_ctx and not tenant_ctx.is_pending else None
+    return rbac_engine.export_permissions_matrix(tenant_id)
+
+@api_router.get("/enterprise/rbac/check")
+async def check_permission(
+    request: Request,
+    module: str,
+    action: str,
+    user: dict = Depends(get_current_user_required)
+):
+    """Check if current user has permission for action on module"""
+    role = user.get("system_role") or user.get("role", "PARTNER_VIEW")
+    scope = rbac_engine.check_permission(role, module, action, user.get("tenant_id"))
+    return {
+        "role": role,
+        "module": module,
+        "action": action,
+        "scope": scope.value if hasattr(scope, 'value') else str(scope),
+        "allowed": scope != "none"
+    }
+
+@api_router.get("/enterprise/audit/logs")
+async def get_audit_logs(
+    request: Request,
+    action: Optional[str] = None,
+    category: Optional[str] = None,
+    resource_type: Optional[str] = None,
+    resource_id: Optional[str] = None,
+    start_date: Optional[str] = None,
+    end_date: Optional[str] = None,
+    limit: int = Query(default=50, le=500),
+    offset: int = 0,
+    user: dict = Depends(get_current_user_required)
+):
+    """Query immutable audit logs"""
+    tenant_ctx = get_tenant_context(request)
+    
+    # Check permission for audit access
+    role = user.get("system_role") or user.get("role")
+    if role not in ["SYSTEM_ADMIN", "LABEL_ADMIN", "FINANCE_ADMIN", "LEGAL_ADMIN"]:
+        raise HTTPException(status_code=403, detail="Insufficient permissions for audit access")
+    
+    return await audit_service.query(
+        tenant_id=tenant_ctx.tenant_id,
+        action=action,
+        category=category,
+        resource_type=resource_type,
+        resource_id=resource_id,
+        start_date=start_date,
+        end_date=end_date,
+        limit=limit,
+        offset=offset
+    )
+
+@api_router.get("/enterprise/audit/verify")
+async def verify_audit_integrity(
+    request: Request,
+    limit: int = Query(default=1000, le=10000),
+    user: dict = Depends(get_current_user_required)
+):
+    """Verify audit log integrity (chain hash verification)"""
+    tenant_ctx = get_tenant_context(request)
+    
+    role = user.get("system_role") or user.get("role")
+    if role not in ["SYSTEM_ADMIN"]:
+        raise HTTPException(status_code=403, detail="Only system admins can verify audit integrity")
+    
+    return await audit_service.verify_integrity(tenant_ctx.tenant_id, limit)
+
+@api_router.get("/enterprise/audit/summary")
+async def get_audit_summary(
+    request: Request,
+    days: int = Query(default=30, le=365),
+    user: dict = Depends(get_current_user_required)
+):
+    """Get audit activity summary"""
+    tenant_ctx = get_tenant_context(request)
+    return await audit_service.get_activity_summary(tenant_ctx.tenant_id, days)
+
+@api_router.get("/enterprise/events/recent")
+async def get_recent_events(
+    request: Request,
+    event_types: Optional[str] = None,  # comma-separated
+    resource_type: Optional[str] = None,
+    limit: int = Query(default=50, le=200),
+    user: dict = Depends(get_current_user_required)
+):
+    """Get recent events from event bus"""
+    tenant_ctx = get_tenant_context(request)
+    
+    types_list = event_types.split(",") if event_types else None
+    
+    return await event_bus.get_events(
+        tenant_id=tenant_ctx.tenant_id,
+        event_types=types_list,
+        resource_type=resource_type,
+        limit=limit
+    )
+
+@api_router.get("/enterprise/events/metrics")
+async def get_event_metrics(
+    request: Request,
+    user: dict = Depends(get_current_user_required)
+):
+    """Get event bus metrics"""
+    role = user.get("system_role") or user.get("role")
+    if role not in ["SYSTEM_ADMIN", "LABEL_ADMIN"]:
+        raise HTTPException(status_code=403, detail="Insufficient permissions")
+    
+    return event_bus.get_metrics().model_dump()
 
 # ============== DASHBOARD ==============
 
