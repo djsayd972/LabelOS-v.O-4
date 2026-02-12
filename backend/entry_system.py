@@ -56,6 +56,7 @@ class JoinRequestResponse(BaseModel):
 
 class ApprovalRequest(BaseModel):
     role: Optional[str] = "PARTNER_VIEW"
+    department: Optional[str] = "A&R"
 
 class ApprovalsListResponse(BaseModel):
     pending_requests: List[dict]
