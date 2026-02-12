@@ -773,6 +773,15 @@ app.include_router(billing_router_v2)
 app.include_router(billing_admin_router)
 app.include_router(billing_webhook_router)
 
+# Include Phase 9 Onboarding router
+app.include_router(onboarding_router)
+
+# Include Phase 10 Production Readiness router
+app.include_router(production_router)
+
+# Add Error Boundary Middleware (Phase 10) - catches all unhandled exceptions
+app.add_middleware(ErrorBoundaryMiddleware, db=db)
+
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
