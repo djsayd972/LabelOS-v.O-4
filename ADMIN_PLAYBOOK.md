@@ -350,7 +350,129 @@ lcx_{export_id}.zip/
 
 ---
 
-## 7. Gestion des Abonnements (Stripe)
+## 7. États de Workspace (Subscription States)
+
+LabelOS utilise une machine d'états stricte pour gérer le cycle de vie des workspaces.
+
+### 7.1 Les 6 États
+
+```
+┌─────────┐     ┌─────────┐     ┌─────────┐
+│  DEMO   │     │  TRIAL  │────▶│  ACTIVE │
+└─────────┘     └────┬────┘     └────┬────┘
+    ↓                │               │
+  [Isolation]        ▼               ▼
+                ┌──────────┐   ┌──────────┐
+                │SUSPENDED │◀──│ PAST_DUE │
+                └────┬─────┘   └──────────┘
+                     │
+                     ▼
+                ┌──────────┐
+                │CANCELLED │
+                └──────────┘
+```
+
+| État | Description | Durée max |
+|------|-------------|-----------|
+| **DEMO** | Sandbox isolé, ne peut pas convertir | 24h auto-delete |
+| **TRIAL** | Période d'essai, peut upgrader | 3-14 jours |
+| **ACTIVE** | Abonnement payé, accès complet | Illimité |
+| **PAST_DUE** | Paiement échoué, période de grâce | 7 jours |
+| **SUSPENDED** | Grâce expirée, lecture seule | 30 jours |
+| **CANCELLED** | Annulé, données conservées | 30 jours |
+
+### 7.2 Permissions par État
+
+| État | Lecture | Écriture | Billing | Export | Invitations |
+|------|---------|----------|---------|--------|-------------|
+| DEMO | ✅ | ✅ | ❌ | ❌ | ❌ |
+| TRIAL | ✅ | ✅ | ✅ | ❌ | ✅ (3 max) |
+| ACTIVE | ✅ | ✅ | ✅ | ✅ | ✅ |
+| PAST_DUE | ✅ | ✅ | ✅ | ✅ | ❌ |
+| SUSPENDED | ✅ | ❌ | ✅ | ✅ | ❌ |
+| CANCELLED | ✅ | ❌ | ✅ | ✅ | ❌ |
+
+### 7.3 Vérifier l'état d'un workspace
+
+```bash
+curl "$API_URL/api/subscription/state" \
+  -H "Authorization: Bearer $TOKEN"
+```
+
+**Réponse**:
+```json
+{
+  "workspace_id": "uuid",
+  "state": "ACTIVE",
+  "tier": "pro",
+  "trial_ends_at": null,
+  "grace_period_ends_at": null,
+  "is_demo": false,
+  "is_internal": false,
+  "max_users": 20,
+  "max_artists": 100,
+  "permissions": {
+    "read": true,
+    "write": true,
+    "billing": true,
+    "export": true
+  }
+}
+```
+
+### 7.4 Transitions Valides
+
+| De | Vers | Déclencheur |
+|----|------|-------------|
+| TRIAL | ACTIVE | Paiement réussi |
+| TRIAL | SUSPENDED | Trial expiré |
+| TRIAL | CANCELLED | Abandon utilisateur |
+| ACTIVE | PAST_DUE | Paiement échoué |
+| ACTIVE | CANCELLED | Annulation volontaire |
+| PAST_DUE | ACTIVE | Paiement régularisé |
+| PAST_DUE | SUSPENDED | Grâce expirée |
+| SUSPENDED | ACTIVE | Réactivation + paiement |
+| SUSPENDED | CANCELLED | Abandon définitif |
+| CANCELLED | ACTIVE | Réactivation (< 30 jours) |
+
+**⚠️ DEMO ne peut JAMAIS transitionner.** Les workspaces DEMO sont complètement isolés.
+
+### 7.5 Transition Manuelle (Admin)
+
+```bash
+curl -X POST "$API_URL/api/subscription/transition" \
+  -H "Authorization: Bearer $ADMIN_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "target_state": "ACTIVE",
+    "reason": "Support ticket #1234 - reactivation manuelle"
+  }'
+```
+
+### 7.6 Actions par État
+
+**DEMO expiré**:
+- Cleanup automatique après 24h
+- Données supprimées définitivement
+
+**TRIAL expirant**:
+1. Notification 3 jours avant
+2. Notification 1 jour avant
+3. Transition automatique vers SUSPENDED
+
+**PAST_DUE**:
+1. Email de relance immédiat
+2. Relance J+3
+3. Transition SUSPENDED à J+7
+
+**SUSPENDED**:
+1. Accès lecture seule
+2. Export LCX toujours possible
+3. Suppression données à J+30
+
+---
+
+## 8. Gestion des Abonnements (Stripe)
 
 ### 7.1 Plans disponibles
 
