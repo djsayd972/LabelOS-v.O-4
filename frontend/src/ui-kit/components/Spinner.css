@@ -1,0 +1,57 @@
+/**
+ * Spinner Styles
+ */
+
+.los-spinner {
+  display: inline-flex;
+  animation: los-spinner-rotate 1s linear infinite;
+}
+
+.los-spinner svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Sizes */
+.los-spinner--sm {
+  width: 16px;
+  height: 16px;
+}
+
+.los-spinner--md {
+  width: 24px;
+  height: 24px;
+}
+
+.los-spinner--lg {
+  width: 32px;
+  height: 32px;
+}
+
+.los-spinner--xl {
+  width: 48px;
+  height: 48px;
+}
+
+/* Track */
+.los-spinner__track {
+  stroke: var(--border-default);
+}
+
+/* Arc colors */
+.los-spinner--brand .los-spinner__arc {
+  stroke: var(--color-brand-primary);
+}
+
+.los-spinner--white .los-spinner__arc {
+  stroke: var(--fg-primary);
+}
+
+.los-spinner--muted .los-spinner__arc {
+  stroke: var(--fg-tertiary);
+}
+
+@keyframes los-spinner-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
