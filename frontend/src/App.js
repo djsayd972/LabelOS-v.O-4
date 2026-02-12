@@ -66,6 +66,21 @@ import { PricingPage, CreateWorkspacePage } from "@/pages/billing";
 import "@/pages/PricingPage.css";
 import "@/pages/CreateWorkspacePage.css";
 
+// TICKET 2 - Refactored Pages with UI Kit
+import { 
+  LoginPage as RefactoredLoginPage,
+  RegisterPage as RefactoredRegisterPage,
+  ForgotPasswordPage as RefactoredForgotPasswordPage,
+  ResetPasswordPage as RefactoredResetPasswordPage
+} from "@/pages/auth";
+import { DashboardHome } from "@/pages/dashboard";
+import { ArtistsPage as RefactoredArtistsPage } from "@/pages/artists";
+import { ProjectsPage as RefactoredProjectsPage } from "@/pages/projects";
+import { FinanceCockpit } from "@/pages/finance";
+import { LegalCockpit } from "@/pages/legal";
+import { AdminLCXExports } from "@/pages/admin";
+import { CommFeed } from "@/pages/communication";
+
 // V3 Role Cockpits
 import { CockpitRouter } from "@/components/cockpits";
 import "@/components/cockpits/CockpitStyles.css";
@@ -74,7 +89,7 @@ import "@/components/cockpits/CockpitStyles.css";
 import { GlobalAIChat } from "@/components/ai";
 import "@/components/ai/AIChatAssistant.css";
 
-// LCX Certified Export
+// LCX Certified Export (legacy - keep for backward compat)
 import { CertifiedExport } from "@/components/admin/CertifiedExport";
 import "@/components/admin/CertifiedExport.css";
 
