@@ -1303,13 +1303,20 @@ const AppRoutes = () => {
   if (isPublicPath) {
     return (
       <Routes>
-        <Route path="/welcome" element={<EntryScreen />} />
+        {/* P0 Entry System Routes */}
+        <Route path="/welcome" element={<WelcomeHubPage />} />
+        <Route path="/join" element={<JoinPage />} />
+        <Route path="/demo" element={<EntryScreen />} />
+        
+        {/* Auth Routes */}
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
         <Route path="/invite/accept" element={<InviteAcceptPage />} />
         <Route path="/activate" element={<ActivateAccountPage />} />
+        
+        {/* Legal Routes */}
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/cookies" element={<CookiesPage />} />
