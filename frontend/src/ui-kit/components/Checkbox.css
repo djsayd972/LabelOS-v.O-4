@@ -1,0 +1,65 @@
+/**
+ * Checkbox Styles
+ */
+
+.los-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+  user-select: none;
+}
+
+.los-checkbox--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.los-checkbox__input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.los-checkbox__box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--fg-inverse);
+  transition: all var(--duration-fast) var(--ease-default);
+  flex-shrink: 0;
+}
+
+.los-checkbox--sm .los-checkbox__box {
+  width: 16px;
+  height: 16px;
+}
+
+.los-checkbox__box--checked {
+  background: var(--color-brand-primary);
+  border-color: var(--color-brand-primary);
+}
+
+.los-checkbox:hover:not(.los-checkbox--disabled) .los-checkbox__box {
+  border-color: var(--color-brand-primary);
+}
+
+.los-checkbox__input:focus-visible + .los-checkbox__box {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.los-checkbox__label {
+  font-size: var(--text-sm);
+  color: var(--fg-primary);
+}
+
+.los-checkbox--sm .los-checkbox__label {
+  font-size: var(--text-xs);
+}
