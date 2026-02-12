@@ -183,14 +183,14 @@ export const ArtistCockpit = ({ user }) => {
           {/* Quick Links */}
           <h2 style={{ marginTop: '1.5rem' }}>Accès Rapide</h2>
           <div className="quick-links compact">
-            <button onClick={() => navigate('/artist/profile')} className="quick-link">
+            <button onClick={() => navigate('/profile')} className="quick-link">
               Mon Profil
             </button>
-            <button onClick={() => navigate('/artist/stats')} className="quick-link">
-              <TrendingUp size={18} /> Statistiques
+            <button onClick={() => navigate('/dsp-ops')} className="quick-link">
+              <TrendingUp size={18} /> Mes Releases
             </button>
-            <button onClick={() => navigate('/messages')} className="quick-link">
-              <MessageCircle size={18} /> Messages
+            <button className="quick-link disabled" disabled title="Bientôt disponible">
+              <MessageCircle size={18} /> Messages (bientôt)
             </button>
           </div>
         </section>
