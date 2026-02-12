@@ -269,6 +269,21 @@ const Sidebar = () => {
           </NavLink>
         )}
         
+        {/* P0: Admin Approvals - Admin only */}
+        {isAdmin && (
+          <NavLink
+            to="/admin/approvals"
+            className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}
+            data-testid="nav-approvals"
+          >
+            <UserPlus size={18} />
+            <span>Approbations</span>
+            {pendingCount > 0 && (
+              <span className="nav-badge">{pendingCount}</span>
+            )}
+          </NavLink>
+        )}
+        
         {/* Admin Panel - Super Admin Only */}
         {isSuperAdmin && (
           <NavLink
