@@ -1692,7 +1692,12 @@ const AppRoutes = () => {
             <Route path="/admin/enterprise" element={<EnterpriseAdminPanel />} />
             <Route path="/admin/requests" element={<PendingRequestInbox />} />
             <Route path="/admin/approvals" element={<AdminApprovalsPage />} />
-            <Route path="/admin/exports" element={<CertifiedExport />} />
+            <Route path="/admin/exports" element={<AdminLCXExports />} />
+            
+            {/* TICKET 2 - Refactored Cockpit Routes */}
+            <Route path="/finance" element={<FinanceCockpit />} />
+            <Route path="/legal" element={<LegalCockpit />} />
+            <Route path="/communication" element={<CommFeed />} />
             
             {/* P0 Entry System - Authenticated Entry Routes */}
             <Route path="/requests" element={<MyRequestsPage />} />
