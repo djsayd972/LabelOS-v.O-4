@@ -1611,6 +1611,10 @@ const AppRoutes = () => {
             
             {/* PMS Dashboard Routes */}
             <Route path="/pms" element={<PMSDashboardPage />} />
+            <Route path="/pms/planning" element={<PlanningPage />} />
+            
+            {/* Finance Routes */}
+            <Route path="/finance/budgets" element={<FinanceBudgetsPage />} />
             
             {/* Utility Routes */}
             <Route path="/search" element={<SearchPage />} />
