@@ -617,16 +617,20 @@ def create_billing_routes(db):
         tenant_id = str(uuid.uuid4())
         plan = SUBSCRIPTION_PLANS.get(subscription["plan_id"], {})
         
+        # Phase 7: Set proper subscription state based on plan
+        subscription_state = "TRIAL" if subscription["status"] == "trialing" else "ACTIVE"
+        
         tenant = {
             "id": tenant_id,
             "name": data.workspace_name,
             "owner_id": user["id"],
             "workspace_mode": "COMMERCIAL",
-            "created_at": now.isoformat(),
-            "updated_at": now.isoformat(),
-            "subscription_status": subscription["status"],
+            "subscription_state": subscription_state,  # Phase 7 state
+            "subscription_status": subscription["status"],  # Legacy field
             "subscription_plan": subscription["plan_id"],
             "trial_ends_at": subscription["expires_at"] if subscription["status"] == "trialing" else None,
+            "created_at": now.isoformat(),
+            "updated_at": now.isoformat(),
             "settings": {
                 "max_users": plan.get("max_users", 5),
                 "max_artists": plan.get("max_artists", 5),
