@@ -271,5 +271,5 @@ Major upgrade from V1 to V2 with complete "cockpit assistant" system:
 - Strategic Dashboards
 
 ## Access URLs
-- **App**: https://labelmission.preview.emergentagent.com
-- **API**: https://labelmission.preview.emergentagent.com/api
+- **App**: https://soundbiz-control.preview.emergentagent.com
+- **API**: https://soundbiz-control.preview.emergentagent.com/api

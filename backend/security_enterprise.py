@@ -1047,7 +1047,7 @@ def create_security_v2_routes(db):
         })
         
         # Send email
-        frontend_url = "https://labelmission.preview.emergentagent.com"
+        frontend_url = "https://soundbiz-control.preview.emergentagent.com"
         reset_link = f"{frontend_url}/reset-password?token={reset_token}"
         
         await email_service.send_password_reset_email(user["email"], reset_link)
