@@ -547,4 +547,111 @@ def create_billing_routes(db):
             "redirect_to": "/pricing"
         }
     
+    # ============== CREATE WORKSPACE AFTER PAYMENT ==============
+    
+    class CreateWorkspaceRequest(BaseModel):
+        workspace_name: str = Field(..., min_length=2, max_length=100)
+    
+    @billing_router.post("/create-workspace")
+    async def create_workspace_after_payment(
+        data: CreateWorkspaceRequest,
+        user: dict = Depends(get_current_user)
+    ):
+        """Create workspace after successful subscription payment"""
+        # Verify user has active subscription
+        subscription = await db.subscriptions.find_one({
+            "user_id": user["id"],
+            "status": {"$in": ["active", "trialing"]},
+            "expires_at": {"$gt": datetime.now(timezone.utc).isoformat()}
+        })
+        
+        if not subscription:
+            raise HTTPException(
+                status_code=402, 
+                detail="Subscription required to create workspace"
+            )
+        
+        # Check if user already has a workspace
+        existing_membership = await db.workspace_memberships.find_one({
+            "user_id": user["id"],
+            "status": "ACTIVE"
+        })
+        
+        if existing_membership:
+            raise HTTPException(
+                status_code=400,
+                detail="User already has an active workspace"
+            )
+        
+        now = datetime.now(timezone.utc)
+        
+        # Create the workspace/tenant
+        tenant_id = str(uuid.uuid4())
+        plan = SUBSCRIPTION_PLANS.get(subscription["plan_id"], {})
+        
+        tenant = {
+            "id": tenant_id,
+            "name": data.workspace_name,
+            "owner_id": user["id"],
+            "workspace_mode": "COMMERCIAL",
+            "created_at": now.isoformat(),
+            "updated_at": now.isoformat(),
+            "subscription_status": subscription["status"],
+            "subscription_plan": subscription["plan_id"],
+            "trial_ends_at": subscription["expires_at"] if subscription["status"] == "trialing" else None,
+            "settings": {
+                "max_users": plan.get("max_users", 5),
+                "max_artists": plan.get("max_artists", 5),
+                "max_projects": plan.get("max_projects", 10)
+            },
+            "onboarding": {
+                "workspace_created": True,
+                "first_artist_added": False,
+                "first_project_created": False,
+                "team_invited": False,
+                "onboarding_completed": False,
+                "current_step": 1
+            }
+        }
+        
+        await db.tenants.insert_one(tenant)
+        
+        # Create owner membership
+        membership = {
+            "id": str(uuid.uuid4()),
+            "workspace_id": tenant_id,
+            "user_id": user["id"],
+            "display_name": user["name"],
+            "email": user["email"],
+            "role": "SYSTEM_ADMIN",
+            "department": "DIRECTION",
+            "status": "ACTIVE",
+            "invited_by": None,
+            "approved_by": None,
+            "source": "CREATED",
+            "created_at": now.isoformat(),
+            "updated_at": now.isoformat()
+        }
+        
+        await db.workspace_memberships.insert_one(membership)
+        
+        # Update user with tenant_id
+        await db.users.update_one(
+            {"id": user["id"]},
+            {"$set": {
+                "tenant_id": tenant_id,
+                "role": "admin",
+                "user_type": "owner",
+                "needs_subscription": False,
+                "updated_at": now.isoformat()
+            }}
+        )
+        
+        return {
+            "success": True,
+            "workspace_id": tenant_id,
+            "workspace_name": data.workspace_name,
+            "redirect_to": "/"
+        }
+    
     return billing_router, webhook_router
