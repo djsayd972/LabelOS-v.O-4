@@ -1,0 +1,75 @@
+/**
+ * Stat Styles
+ */
+
+.los-stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* Sizes */
+.los-stat--sm .los-stat__value {
+  font-size: var(--text-xl);
+}
+
+.los-stat--md .los-stat__value {
+  font-size: var(--text-3xl);
+}
+
+.los-stat--lg .los-stat__value {
+  font-size: var(--text-4xl);
+}
+
+/* Header */
+.los-stat__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.los-stat__label {
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--fg-secondary);
+}
+
+.los-stat__icon {
+  display: flex;
+  color: var(--fg-tertiary);
+}
+
+.los-stat__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Value */
+.los-stat__value {
+  font-weight: var(--font-bold);
+  color: var(--fg-primary);
+  line-height: 1;
+  letter-spacing: var(--tracking-tight);
+}
+
+/* Trend */
+.los-stat__trend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--fg-tertiary);
+}
+
+.los-stat__trend--up {
+  color: var(--color-status-success);
+}
+
+.los-stat__trend--down {
+  color: var(--color-status-error);
+}
+
+.los-stat__trend--neutral {
+  color: var(--fg-tertiary);
+}
