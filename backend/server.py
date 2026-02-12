@@ -103,6 +103,7 @@ from ai_chat import create_ai_chat_routes
 from entry_system import create_entry_routes
 from demo_system import create_demo_routes as create_demo_system_routes
 from finance_engine import create_finance_routes
+from communication_core import create_communication_core_routes
 
 # Initialize SaaS routes with db
 auth_router = create_enhanced_auth_routes(db)
