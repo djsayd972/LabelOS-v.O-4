@@ -1,26 +1,40 @@
 # LabelOS - AI Chat Assistant Module
-# Conversational AI powered by Claude Sonnet 4.5
+# Conversational AI powered by Claude Sonnet 4.5 via External API
 # Context-aware responses based on user role and workspace data
+#
+# ARCHITECTURE CONSTRAINT:
+# - API-only mode: No local model loading
+# - No tokenizers, no HuggingFace, no local inference
+# - Timeout protection: 30s max per request
+# - Graceful degradation: Fallback responses if API fails
+# - Memory: 1Gi RAM max (Kubernetes constraint)
 
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
-from fastapi.responses import StreamingResponse
 from datetime import datetime, timezone
 from typing import Optional, List, Dict, Any
 from pydantic import BaseModel
 import uuid
 import os
-import json
 import asyncio
+import logging
 from dotenv import load_dotenv
 
 load_dotenv()
+
+# Configure logging
+logger = logging.getLogger(__name__)
 
 ai_chat_router = APIRouter(prefix="/api/ai", tags=["ai-chat"])
 security = HTTPBearer(auto_error=False)
 
 # Get the LLM API Key from environment
 EMERGENT_LLM_KEY = os.environ.get("EMERGENT_LLM_KEY")
+
+# Configuration constants
+AI_REQUEST_TIMEOUT = 30  # seconds
+AI_MAX_RETRIES = 2
+AI_FALLBACK_ENABLED = True
 
 
 # ============== MODELS ==============
