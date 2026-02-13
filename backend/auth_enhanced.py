@@ -13,7 +13,7 @@ import secrets
 import hashlib
 
 # JWT Configuration
-JWT_SECRET = os.environ.get('JWT_SECRET', 'labelos-secret-key-change-in-production')
+JWT_SECRET = os.environ.get('JWT_SECRET')
 JWT_ALGORITHM = "HS256"
 JWT_EXPIRATION_HOURS = 24
 REFRESH_TOKEN_DAYS = 30
