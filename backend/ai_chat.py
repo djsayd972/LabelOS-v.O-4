@@ -37,6 +37,48 @@ AI_MAX_RETRIES = 2
 AI_FALLBACK_ENABLED = True
 
 
+# ============== FALLBACK RESPONSES ==============
+
+class FallbackResponses:
+    """Graceful degradation responses when AI API fails"""
+    
+    GENERIC = """Je suis temporairement indisponible. En attendant, voici ce que vous pouvez faire :
+
+- **Tâches** : Consultez /pms?tab=tasks pour voir vos tâches
+- **Releases** : Allez sur /dsp-ops pour gérer vos releases
+- **Équipe** : Visitez /team-matrix pour voir l'équipe
+- **Documents** : Accédez à /legal-vault pour vos fichiers
+
+L'assistant sera de retour sous peu."""
+
+    TIMEOUT = """La réponse prend trop de temps. Voici quelques raccourcis utiles :
+
+- 📋 Mes tâches : /pms?tab=tasks&filter=mine
+- 🎵 Releases : /dsp-ops
+- 👥 Équipe : /team-matrix
+- 📁 Documents : /legal-vault
+
+Réessayez dans quelques instants."""
+
+    API_ERROR = """Une erreur s'est produite avec le service IA. 
+
+Vos options :
+1. Réessayez votre question
+2. Consultez le menu latéral pour naviguer
+3. Contactez le support si le problème persiste
+
+Code erreur: AI_SERVICE_UNAVAILABLE"""
+
+    @classmethod
+    def get_fallback(cls, error_type: str = "generic") -> str:
+        responses = {
+            "generic": cls.GENERIC,
+            "timeout": cls.TIMEOUT,
+            "api_error": cls.API_ERROR
+        }
+        return responses.get(error_type, cls.GENERIC)
+
+
 # ============== MODELS ==============
 
 class ChatMessage(BaseModel):
