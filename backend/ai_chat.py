@@ -648,4 +648,21 @@ def create_ai_chat_routes(db):
         
         return {"success": True, "deleted": conversation_id}
     
+    @ai_chat_router.get("/health")
+    async def ai_health_check():
+        """
+        Health check for AI service.
+        Returns status and configuration info.
+        """
+        return {
+            "status": "ok" if EMERGENT_LLM_KEY else "degraded",
+            "configured": bool(EMERGENT_LLM_KEY),
+            "fallback_enabled": AI_FALLBACK_ENABLED,
+            "timeout_seconds": AI_REQUEST_TIMEOUT,
+            "max_retries": AI_MAX_RETRIES,
+            "mode": "api_only",  # No local models
+            "memory_constraint": "1Gi",
+            "cpu_constraint": "250m"
+        }
+    
     return ai_chat_router
