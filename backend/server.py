@@ -804,6 +804,116 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# ============== STARTUP: MIGRATIONS & INDEX CREATION ==============
+
+@app.on_event("startup")
+async def startup_event():
+    """
+    Startup event: Run migrations, create indexes, verify connections.
+    Critical for production deployment.
+    """
+    logger.info("🚀 LabelOS Starting up...")
+    
+    # 1. Verify MongoDB connection
+    try:
+        await client.admin.command('ping')
+        logger.info("✅ MongoDB connection verified")
+    except Exception as e:
+        logger.error(f"❌ MongoDB connection failed: {e}")
+        raise
+    
+    # 2. Create indexes for performance and data integrity
+    logger.info("📊 Creating MongoDB indexes...")
+    
+    try:
+        # Users collection
+        await db.users.create_index("id", unique=True)
+        await db.users.create_index("email", unique=True)
+        await db.users.create_index("tenant_id")
+        
+        # Tenants (Workspaces)
+        await db.tenants.create_index("id", unique=True)
+        await db.tenants.create_index("owner_id")
+        await db.tenants.create_index("subscription_state")
+        
+        # Workspace memberships
+        await db.workspace_memberships.create_index([("user_id", 1), ("workspace_id", 1)], unique=True)
+        await db.workspace_memberships.create_index("workspace_id")
+        await db.workspace_memberships.create_index("status")
+        
+        # Artists
+        await db.artists.create_index("id", unique=True)
+        await db.artists.create_index("tenant_id")
+        await db.artists.create_index([("tenant_id", 1), ("stage_name", 1)])
+        
+        # Projects
+        await db.projects.create_index("id", unique=True)
+        await db.projects.create_index("tenant_id")
+        await db.projects.create_index([("tenant_id", 1), ("status", 1)])
+        
+        # Releases
+        await db.releases.create_index("id", unique=True)
+        await db.releases.create_index("tenant_id")
+        await db.releases.create_index([("tenant_id", 1), ("status", 1)])
+        await db.releases.create_index([("tenant_id", 1), ("release_date", 1)])
+        
+        # Tasks (PMS)
+        await db.pms_tasks.create_index("id", unique=True)
+        await db.pms_tasks.create_index("workspace_id")
+        await db.pms_tasks.create_index([("workspace_id", 1), ("assigned_to", 1)])
+        await db.pms_tasks.create_index([("workspace_id", 1), ("status", 1)])
+        await db.pms_tasks.create_index([("workspace_id", 1), ("deadline", 1)])
+        
+        # Audit logs (immutable)
+        await db.audit_logs.create_index("id", unique=True)
+        await db.audit_logs.create_index("workspace_id")
+        await db.audit_logs.create_index([("workspace_id", 1), ("timestamp", -1)])
+        await db.audit_logs.create_index([("workspace_id", 1), ("action", 1)])
+        
+        # Export jobs (LCX)
+        await db.export_jobs.create_index("id", unique=True)
+        await db.export_jobs.create_index("tenant_id")
+        await db.export_jobs.create_index([("tenant_id", 1), ("status", 1)])
+        
+        # Legal vault documents
+        await db.legal_vault_documents.create_index("id", unique=True)
+        await db.legal_vault_documents.create_index("workspace_id")
+        
+        # Finance: Budgets and Expenses
+        await db.budgets.create_index("id", unique=True)
+        await db.budgets.create_index("workspace_id")
+        await db.expenses.create_index("id", unique=True)
+        await db.expenses.create_index("workspace_id")
+        await db.expenses.create_index([("workspace_id", 1), ("budget_id", 1)])
+        
+        # Contracts
+        await db.contracts.create_index("id", unique=True)
+        await db.contracts.create_index("workspace_id")
+        
+        # Sessions
+        await db.sessions.create_index("id", unique=True)
+        await db.sessions.create_index("tenant_id")
+        await db.sessions.create_index([("user_id", 1), ("revoked", 1)])
+        
+        # AI Chat
+        await db.ai_conversations.create_index("id", unique=True)
+        await db.ai_conversations.create_index([("user_id", 1), ("workspace_id", 1)])
+        await db.ai_chat_messages.create_index("conversation_id")
+        
+        # Communication
+        await db.communication_posts.create_index("id", unique=True)
+        await db.communication_posts.create_index("workspace_id")
+        
+        logger.info("✅ MongoDB indexes created successfully")
+        
+    except Exception as e:
+        logger.error(f"⚠️ Index creation warning (non-fatal): {e}")
+    
+    # 3. Log startup complete
+    logger.info("🎉 LabelOS startup complete - Ready to serve requests")
+
+
 @app.on_event("shutdown")
 async def shutdown_db_client():
+    logger.info("👋 LabelOS shutting down...")
     client.close()
