@@ -263,7 +263,15 @@ class WorkspaceContextBuilder:
 # ============== AI CHAT SERVICE ==============
 
 class AIChatService:
-    """Service for AI-powered chat using Claude Sonnet 4.5"""
+    """
+    Service for AI-powered chat using Claude Sonnet 4.5 via External API.
+    
+    ARCHITECTURE:
+    - API-only: Uses emergentintegrations for external API calls
+    - No local model loading
+    - Timeout protection: 30s max
+    - Graceful degradation on failure
+    """
     
     SYSTEM_PROMPT_TEMPLATE = """Tu es l'assistant IA de LabelOS, un système d'exploitation pour labels musicaux.
 
@@ -300,9 +308,12 @@ Instructions:
         """
         Send a message to the AI and get a response.
         Returns (response_text, conversation_id)
-        """
-        from emergentintegrations.llm.chat import LlmChat, UserMessage
         
+        Features:
+        - Timeout protection (30s)
+        - Retry logic (2 attempts)
+        - Graceful degradation on failure
+        """
         # Create or get conversation ID
         if not conversation_id:
             conversation_id = str(uuid.uuid4())
@@ -319,42 +330,16 @@ Instructions:
         # Get conversation history from database
         history = await self._get_conversation_history(conversation_id, limit=10)
         
-        # Initialize chat with Claude Sonnet 4.5
-        chat = LlmChat(
-            api_key=self.api_key,
-            session_id=conversation_id,
-            system_message=system_prompt
-        ).with_model("anthropic", "claude-sonnet-4-5-20250929")
-        
-        # Add history to the chat context
-        for msg in history:
-            if msg["role"] == "user":
-                user_msg = UserMessage(text=msg["content"])
-                # We can't actually replay history in this library, 
-                # so we'll include it in the system prompt instead
-        
-        # If there's history, append it to context
-        if history:
-            history_text = "\n\nHistorique de conversation récent:\n"
-            for msg in history[-6:]:  # Last 6 messages
-                role_label = "Utilisateur" if msg["role"] == "user" else "Assistant"
-                history_text += f"{role_label}: {msg['content'][:200]}...\n" if len(msg['content']) > 200 else f"{role_label}: {msg['content']}\n"
-            
-            # Recreate chat with updated system prompt
-            system_prompt_with_history = system_prompt + history_text
-            chat = LlmChat(
-                api_key=self.api_key,
-                session_id=conversation_id,
-                system_message=system_prompt_with_history
-            ).with_model("anthropic", "claude-sonnet-4-5-20250929")
-        
-        # Send message
-        user_message = UserMessage(text=message)
-        response = await chat.send_message(user_message)
+        # Try to get AI response with timeout and retry
+        response = await self._call_ai_with_protection(
+            system_prompt=system_prompt,
+            message=message,
+            conversation_id=conversation_id,
+            history=history
+        )
         
         # Save messages to database
         now = datetime.now(timezone.utc).isoformat()
-        
         await self._save_message(conversation_id, workspace_id, user_id, "user", message, now)
         await self._save_message(conversation_id, workspace_id, user_id, "assistant", response, now)
         
@@ -362,6 +347,79 @@ Instructions:
         await self._update_conversation(conversation_id, workspace_id, user_id, message)
         
         return response, conversation_id
+    
+    async def _call_ai_with_protection(
+        self,
+        system_prompt: str,
+        message: str,
+        conversation_id: str,
+        history: List[Dict]
+    ) -> str:
+        """
+        Call AI API with timeout protection and retry logic.
+        Returns fallback response on failure.
+        """
+        for attempt in range(AI_MAX_RETRIES):
+            try:
+                response = await asyncio.wait_for(
+                    self._call_ai_api(system_prompt, message, conversation_id, history),
+                    timeout=AI_REQUEST_TIMEOUT
+                )
+                return response
+                
+            except asyncio.TimeoutError:
+                logger.warning(f"AI API timeout (attempt {attempt + 1}/{AI_MAX_RETRIES})")
+                if attempt == AI_MAX_RETRIES - 1:
+                    if AI_FALLBACK_ENABLED:
+                        return FallbackResponses.get_fallback("timeout")
+                    raise
+                await asyncio.sleep(1)  # Brief pause before retry
+                
+            except Exception as e:
+                logger.error(f"AI API error (attempt {attempt + 1}/{AI_MAX_RETRIES}): {str(e)}")
+                if attempt == AI_MAX_RETRIES - 1:
+                    if AI_FALLBACK_ENABLED:
+                        return FallbackResponses.get_fallback("api_error")
+                    raise
+                await asyncio.sleep(1)
+        
+        # Should not reach here, but fallback just in case
+        return FallbackResponses.get_fallback("generic")
+    
+    async def _call_ai_api(
+        self,
+        system_prompt: str,
+        message: str,
+        conversation_id: str,
+        history: List[Dict]
+    ) -> str:
+        """
+        Make the actual API call to Claude via emergentintegrations.
+        No local model loading - pure API call.
+        """
+        from emergentintegrations.llm.chat import LlmChat, UserMessage
+        
+        # If there's history, append it to context
+        if history:
+            history_text = "\n\nHistorique de conversation récent:\n"
+            for msg in history[-6:]:  # Last 6 messages
+                role_label = "Utilisateur" if msg["role"] == "user" else "Assistant"
+                content = msg['content'][:200] + "..." if len(msg['content']) > 200 else msg['content']
+                history_text += f"{role_label}: {content}\n"
+            system_prompt = system_prompt + history_text
+        
+        # Initialize chat with Claude Sonnet 4.5 via external API
+        chat = LlmChat(
+            api_key=self.api_key,
+            session_id=conversation_id,
+            system_message=system_prompt
+        ).with_model("anthropic", "claude-sonnet-4-5-20250929")
+        
+        # Send message via API (no local processing)
+        user_message = UserMessage(text=message)
+        response = await chat.send_message(user_message)
+        
+        return response
     
     async def _get_conversation_history(self, conversation_id: str, limit: int = 10) -> List[Dict]:
         """Get recent messages from a conversation"""
