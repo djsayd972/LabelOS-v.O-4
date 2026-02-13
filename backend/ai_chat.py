@@ -534,11 +534,25 @@ def create_ai_chat_routes(db):
         request: ChatRequest,
         auth_data: dict = Depends(get_current_user_with_context)
     ):
-        """Send a message to the AI assistant and get a response"""
-        if not EMERGENT_LLM_KEY:
-            raise HTTPException(status_code=500, detail="AI service not configured")
+        """
+        Send a message to the AI assistant and get a response.
         
+        Features:
+        - Timeout protection: 30s max
+        - Graceful degradation: Returns helpful fallback if API fails
+        - No local model loading: Pure API calls
+        """
         user = auth_data["user"]
+        
+        # Check if AI is configured
+        if not EMERGENT_LLM_KEY:
+            # Graceful degradation - return helpful response even without AI
+            logger.warning("AI service not configured - returning fallback")
+            return ChatResponse(
+                conversation_id=request.conversation_id or str(uuid.uuid4()),
+                response=FallbackResponses.get_fallback("generic"),
+                timestamp=datetime.now(timezone.utc).isoformat()
+            )
         
         service = AIChatService(db, EMERGENT_LLM_KEY)
         
@@ -558,7 +572,13 @@ def create_ai_chat_routes(db):
                 timestamp=datetime.now(timezone.utc).isoformat()
             )
         except Exception as e:
-            raise HTTPException(status_code=500, detail=f"AI service error: {str(e)}")
+            logger.error(f"AI chat error: {str(e)}")
+            # Graceful degradation
+            return ChatResponse(
+                conversation_id=request.conversation_id or str(uuid.uuid4()),
+                response=FallbackResponses.get_fallback("api_error"),
+                timestamp=datetime.now(timezone.utc).isoformat()
+            )
     
     @ai_chat_router.get("/conversations", response_model=List[ConversationSummary])
     async def get_conversations(
