@@ -976,6 +976,16 @@ async def startup_event():
         # Department Prompts
         await db.department_prompts.create_index([("workspace_id", 1), ("department", 1), ("intent", 1)], unique=True)
         
+        # Phase 13: Enterprise Hardening - Crypto Ledger
+        await db.ledger_entries.create_index("id", unique=True)
+        await db.ledger_entries.create_index([("workspace_id", 1), ("sequence", 1)])
+        await db.ledger_entries.create_index([("workspace_id", 1), ("entry_type", 1)])
+        await db.ledger_entries.create_index("entry_hash")
+        await db.ledger_blocks.create_index([("workspace_id", 1), ("block_number", 1)], unique=True)
+        await db.ledger_blocks.create_index("merkle_root")
+        await db.rate_limit_events.create_index([("identifier", 1), ("timestamp", -1)])
+        await db.rate_limit_events.create_index("timestamp", expireAfterSeconds=86400)  # TTL 24h
+        
         logger.info("✅ MongoDB indexes created successfully")
         
     except Exception as e:
