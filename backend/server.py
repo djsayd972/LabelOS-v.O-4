@@ -52,13 +52,25 @@ from core import (
     create_rbac_engine,
     ImmutableAuditService,
     create_audit_service,
-    AuditCategory
+    AuditCategory,
+    # Phase 2: Enterprise Hardening
+    create_rate_limiter,
+    RateLimitMiddleware,
+    setup_api_versioning,
+    create_ledger_routes,
+    create_crypto_ledger
 )
 
 # Initialize Enterprise Core Services
 event_bus = create_event_bus(db)
 rbac_engine = create_rbac_engine(db)
 audit_service = create_audit_service(db)
+
+# Initialize Rate Limiter
+rate_limiter = create_rate_limiter(db)
+
+# Initialize Crypto Ledger
+crypto_ledger = create_crypto_ledger(db)
 
 # Add Tenant Isolation Middleware
 app.add_middleware(TenantMiddleware)
