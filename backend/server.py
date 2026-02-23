@@ -168,6 +168,12 @@ export_router, export_service = create_export_routes(db)
 # Initialize Enterprise Finance Engine (Phase 5)
 finance_engine_router = create_finance_routes(db, event_bus, audit_service)
 
+# Initialize Phase 11: AI Systems Suite
+ai_orchestrator_router, ai_orchestrator = create_ai_orchestrator_routes(db)
+kpi_router, kpi_engine = create_kpi_routes(db)
+report_router, report_scheduler = create_report_routes(db)
+department_prompts_router, department_prompts = create_department_prompt_routes(db)
+
 # Initialize Phase B routes (Legal Vault + GDPR)
 legal_vault_router = create_legal_vault_routes(db, audit_logger, rbac_checker, file_handler)
 gdpr_router = create_gdpr_routes(db, audit_logger)
