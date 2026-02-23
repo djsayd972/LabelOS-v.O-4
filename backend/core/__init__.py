@@ -160,7 +160,12 @@ __all__ = [
     "MerkleBlock",
     "VerificationProof",
     "create_ledger_routes",
-    "create_crypto_ledger"
+    "create_crypto_ledger",
+    
+    # OpenAPI Documentation
+    "setup_partner_documentation",
+    "create_docs_router",
+    "custom_openapi"
 ]
 
 __version__ = "1.1.0"
