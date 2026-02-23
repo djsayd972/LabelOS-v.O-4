@@ -482,6 +482,63 @@ Major implementation with a clean `/welcome` hub and 3 distinct tunnels:
 
 **Test Results**: 100% backend tests pass, all frontend tunnels verified (iteration_10.json).
 
+### ✅ Phase 11: AI Systems Suite (Complete - Feb 23, 2026)
+
+**AI Orchestrator (`/app/backend/ai_orchestrator.py`)**:
+- Central AI hub with routing, caching, and automatic fallback
+- Provider routing: Claude → OpenAI → Gemini per intent type
+- Response caching with configurable TTL per intent
+- Task tracking and history
+- Endpoints:
+  - `POST /api/ai/orchestrator/process` - Main AI processing
+  - `GET /api/ai/orchestrator/health` - Health check
+  - `GET /api/ai/orchestrator/tasks` - Task history
+  - `GET /api/ai/orchestrator/cache/stats` - Cache metrics
+
+**KPI Engine (`/app/backend/kpi_engine.py`)**:
+- 17 default KPIs across 6 categories
+- Categories: Finance, Ops, Releases, Artists, Legal, Team
+- Real-time calculation from MongoDB collections
+- Threshold-based alerting (normal/warning/critical/excellent)
+- Historical snapshots for trend analysis
+- Endpoints:
+  - `GET /api/kpi/dashboard` - Complete KPI dashboard
+  - `GET /api/kpi/alerts` - KPIs in warning/critical status
+  - `GET /api/kpi/{kpi_code}` - Single KPI value
+  - `GET /api/kpi/{kpi_code}/history` - Historical values
+
+**Report Scheduler (`/app/backend/report_scheduler.py`)**:
+- 8 default report templates
+- Templates: Finance Monthly, KPI Dashboard, Release Calendar, Task Report, Artist Portfolio, Contract Status, Audit Trail, Team Activity
+- Multiple output formats: JSON, CSV, HTML
+- Beautiful HTML reports with styled tables
+- Download and regeneration capabilities
+- Endpoints:
+  - `GET /api/reports/templates` - List templates
+  - `POST /api/reports/generate` - Generate report
+  - `GET /api/reports/download/{id}` - Download report
+
+**Department Prompts (`/app/backend/department_prompts.py`)**:
+- 7 department-specific AI prompt systems
+- Departments: Finance, Legal, Ops, Creative, Artist, Admin, General
+- 6 intent types: Chat, Analysis, Summary, Generation, Planning, Extraction
+- Context injection from workspace data
+- Custom prompt override capability per workspace
+- Endpoints:
+  - `GET /api/ai/prompts/departments` - List departments
+  - `GET /api/ai/prompts/intents` - List intents
+  - `POST /api/ai/prompts/preview` - Preview prompt
+
+**Frontend AI Cockpit (`/app/frontend/src/pages/ai-cockpit/AICockpit.jsx`)**:
+- Route: `/ai`
+- 3 tabs: AI Orchestrator, KPI Dashboard, Rapports
+- Department and intent selectors
+- Real-time KPI visualization with alerts
+- Report generation and download interface
+- Navigation link in sidebar under "Système > Centre IA"
+
+**Test Results**: 100% pass rate - 27 backend tests + 12 frontend tests (iteration_19.json)
+
 ### 🟡 Phase 6: Human Error Safety (Upcoming)
 - Undo actions
 - Soft delete with recovery center
