@@ -34,13 +34,22 @@ class MockCollection:
         self._data: Dict[str, Dict] = {}
         self._indexes = []
     
-    async def find_one(self, query: Dict, projection: Dict = None) -> Dict:
+    async def find_one(self, query: Dict, projection: Dict = None, sort=None) -> Dict:
+        results = []
         for doc in self._data.values():
             if self._matches(doc, query):
                 if projection:
-                    return {k: v for k, v in doc.items() if k in projection or projection.get(k)}
-                return doc
-        return None
+                    doc = {k: v for k, v in doc.items() if k in projection or projection.get(k)}
+                results.append(doc)
+        
+        if not results:
+            return None
+        
+        if sort:
+            key, direction = sort[0] if isinstance(sort, list) else (sort, 1)
+            results.sort(key=lambda x: x.get(key, ""), reverse=(direction == -1))
+        
+        return results[0]
     
     def find(self, query: Dict = None, projection: Dict = None):
         """Return a mock cursor"""
