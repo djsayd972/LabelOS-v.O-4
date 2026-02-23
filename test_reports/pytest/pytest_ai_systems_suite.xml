@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="20" failures="0" skipped="0" tests="30" time="38.117" timestamp="2026-02-23T03:58:46.393035+00:00" hostname="agent-env-f7aa27cd-5a7d-4bde-85f5-a7ae6ec78591"><testcase classname="backend.tests.test_ai_systems_suite.TestAISystemsSuite" name="test_01_orchestrator_health" time="0.577" /><testcase classname="backend.tests.test_ai_systems_suite.TestAISystemsSuite" name="test_02_orchestrator_config" time="0.449" /><testcase classname="backend.tests.test_ai_systems_suite.TestAISystemsSuite" name="test_03_orchestrator_process_chat" time="8.956" /><testcase classname="backend.tests.test_ai_systems_suite.TestAISystemsSuite" name="test_04_orchestrator_process_ops_summary" time="8.383" /><testcase classname="backend.tests.test_ai_systems_suite.TestAISystemsSuite" name="test_05_orchestrator_process_finance_analysis" time="14.970" /><testcase classname="backend.tests.test_ai_systems_suite.TestAISystemsSuite" name="test_06_orchestrator_tasks_list" time="0.449" /><testcase classname="backend.tests.test_ai_systems_suite.TestAISystemsSuite" name="test_07_orchestrator_cache_stats" time="0.103"><error message="failed on setup with &quot;AssertionError: Login failed: {&quot;error&quot;:&quot;Rate limit exceeded: 5 per 1 minute&quot;}&#10;assert 429 == 200&#10; +  where 429 = &lt;Response [429]&gt;.status_code&quot;">backend/tests/test_ai_systems_suite.py:31: in setup
+    assert response.status_code == 200, f"Login failed: {response.text}"
+E   AssertionError: Login failed: {"error":"Rate limit exceeded: 5 per 1 minute"}
+E   assert 429 == 200
+E    +  where 429 = &lt;Response [429]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_ai_systems_suite.TestAISystemsSuite" name="test_08_departments_list" time="0.448" /><testcase classname="backend.tests.test_ai_systems_suite.TestAISystemsSuite" name="test_09_department_config_finance" time="0.453" /><testcase classname="backend.tests.test_ai_systems_suite.TestAISystemsSuite" name="test_10_department_config_legal" time="0.113"><error message="failed on setup with &quot;AssertionError: Login failed: {&quot;error&quot;:&quot;Rate limit exceeded: 5 per 1 minute&quot;}&#10;assert 429 == 200&#10; +  where 429 = &lt;Response [429]&gt;.status_code&quot;">backend/tests/test_ai_systems_suite.py:31: in setup
+    assert response.status_code == 200, f"Login failed: {response.text}"
+E   AssertionError: Login failed: {"error":"Rate limit exceeded: 5 per 1 minute"}
+E   assert 429 == 200
+E    +  where 429 = &lt;Response [429]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_ai_systems_suite.TestAISystemsSuite" name="test_11_intents_list" time="0.457" /><testcase classname="backend.tests.test_ai_systems_suite.TestAISystemsSuite" name="test_12_prompt_preview" time="0.108"><error message="failed on setup with &quot;AssertionError: Login failed: {&quot;error&quot;:&quot;Rate limit exceeded: 5 per 1 minute&quot;}&#10;assert 429 == 200&#10; +  where 429 = &lt;Response [429]&gt;.status_code&quot;">backend/tests/test_ai_systems_suite.py:31: in setup
+    assert response.status_code == 200, f"Login failed: {response.text}"
+E   AssertionError: Login failed: {"error":"Rate limit exceeded: 5 per 1 minute"}
+E   assert 429 == 200
+E    +  where 429 = &lt;Response [429]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_ai_systems_suite.TestAISystemsSuite" name="test_13_kpi_dashboard" time="0.131"><error message="failed on setup with &quot;AssertionError: Login failed: {&quot;error&quot;:&quot;Rate limit exceeded: 5 per 1 minute&quot;}&#10;assert 429 == 200&#10; +  where 429 = &lt;Response [429]&gt;.status_code&quot;">backend/tests/test_ai_systems_suite.py:31: in setup
+    assert response.status_code == 200, f"Login failed: {response.text}"
+E   AssertionError: Login failed: {"error":"Rate limit exceeded: 5 per 1 minute"}
+E   assert 429 == 200
+E    +  where 429 = &lt;Response [429]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_ai_systems_suite.TestAISystemsSuite" name="test_14_kpi_alerts" time="0.116"><error message="failed on setup with &quot;AssertionError: Login failed: {&quot;error&quot;:&quot;Rate limit exceeded: 5 per 1 minute&quot;}&#10;assert 429 == 200&#10; +  where 429 = &lt;Response [429]&gt;.status_code&quot;">backend/tests/test_ai_systems_suite.py:31: in setup
+    assert response.status_code == 200, f"Login failed: {response.text}"
+E   AssertionError: Login failed: {"error":"Rate limit exceeded: 5 per 1 minute"}
+E   assert 429 == 200
+E    +  where 429 = &lt;Response [429]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_ai_systems_suite.TestAISystemsSuite" name="test_15_kpi_by_category" time="0.098"><error message="failed on setup with &quot;AssertionError: Login failed: {&quot;error&quot;:&quot;Rate limit exceeded: 5 per 1 minute&quot;}&#10;assert 429 == 200&#10; +  where 429 = &lt;Response [429]&gt;.status_code&quot;">backend/tests/test_ai_systems_suite.py:31: in setup
+    assert response.status_code == 200, f"Login failed: {response.text}"
+E   AssertionError: Login failed: {"error":"Rate limit exceeded: 5 per 1 minute"}
+E   assert 429 == 200
+E    +  where 429 = &lt;Response [429]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_ai_systems_suite.TestAISystemsSuite" name="test_16_kpi_all" time="0.425" /><testcase classname="backend.tests.test_ai_systems_suite.TestAISystemsSuite" name="test_17_kpi_single" time="0.112"><error message="failed on setup with &quot;AssertionError: Login failed: {&quot;error&quot;:&quot;Rate limit exceeded: 5 per 1 minute&quot;}&#10;assert 429 == 200&#10; +  where 429 = &lt;Response [429]&gt;.status_code&quot;">backend/tests/test_ai_systems_suite.py:31: in setup
+    assert response.status_code == 200, f"Login failed: {response.text}"
+E   AssertionError: Login failed: {"error":"Rate limit exceeded: 5 per 1 minute"}
+E   assert 429 == 200
+E    +  where 429 = &lt;Response [429]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_ai_systems_suite.TestAISystemsSuite" name="test_18_kpi_definitions" time="0.110"><error message="failed on setup with &quot;AssertionError: Login failed: {&quot;error&quot;:&quot;Rate limit exceeded: 5 per 1 minute&quot;}&#10;assert 429 == 200&#10; +  where 429 = &lt;Response [429]&gt;.status_code&quot;">backend/tests/test_ai_systems_suite.py:31: in setup
+    assert response.status_code == 200, f"Login failed: {response.text}"
+E   AssertionError: Login failed: {"error":"Rate limit exceeded: 5 per 1 minute"}
+E   assert 429 == 200
+E    +  where 429 = &lt;Response [429]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_ai_systems_suite.TestAISystemsSuite" name="test_19_report_templates_list" time="0.123"><error message="failed on setup with &quot;AssertionError: Login failed: {&quot;error&quot;:&quot;Rate limit exceeded: 5 per 1 minute&quot;}&#10;assert 429 == 200&#10; +  where 429 = &lt;Response [429]&gt;.status_code&quot;">backend/tests/test_ai_systems_suite.py:31: in setup
+    assert response.status_code == 200, f"Login failed: {response.text}"
+E   AssertionError: Login failed: {"error":"Rate limit exceeded: 5 per 1 minute"}
+E   assert 429 == 200
+E    +  where 429 = &lt;Response [429]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_ai_systems_suite.TestAISystemsSuite" name="test_20_report_generate_json" time="0.117"><error message="failed on setup with &quot;AssertionError: Login failed: {&quot;error&quot;:&quot;Rate limit exceeded: 5 per 1 minute&quot;}&#10;assert 429 == 200&#10; +  where 429 = &lt;Response [429]&gt;.status_code&quot;">backend/tests/test_ai_systems_suite.py:31: in setup
+    assert response.status_code == 200, f"Login failed: {response.text}"
+E   AssertionError: Login failed: {"error":"Rate limit exceeded: 5 per 1 minute"}
+E   assert 429 == 200
+E    +  where 429 = &lt;Response [429]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_ai_systems_suite.TestAISystemsSuite" name="test_21_report_generate_html" time="0.100"><error message="failed on setup with &quot;AssertionError: Login failed: {&quot;error&quot;:&quot;Rate limit exceeded: 5 per 1 minute&quot;}&#10;assert 429 == 200&#10; +  where 429 = &lt;Response [429]&gt;.status_code&quot;">backend/tests/test_ai_systems_suite.py:31: in setup
+    assert response.status_code == 200, f"Login failed: {response.text}"
+E   AssertionError: Login failed: {"error":"Rate limit exceeded: 5 per 1 minute"}
+E   assert 429 == 200
+E    +  where 429 = &lt;Response [429]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_ai_systems_suite.TestAISystemsSuite" name="test_22_report_generate_finance" time="0.097"><error message="failed on setup with &quot;AssertionError: Login failed: {&quot;error&quot;:&quot;Rate limit exceeded: 5 per 1 minute&quot;}&#10;assert 429 == 200&#10; +  where 429 = &lt;Response [429]&gt;.status_code&quot;">backend/tests/test_ai_systems_suite.py:31: in setup
+    assert response.status_code == 200, f"Login failed: {response.text}"
+E   AssertionError: Login failed: {"error":"Rate limit exceeded: 5 per 1 minute"}
+E   assert 429 == 200
+E    +  where 429 = &lt;Response [429]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_ai_systems_suite.TestAISystemsSuite" name="test_23_report_jobs_list" time="0.119"><error message="failed on setup with &quot;AssertionError: Login failed: {&quot;error&quot;:&quot;Rate limit exceeded: 5 per 1 minute&quot;}&#10;assert 429 == 200&#10; +  where 429 = &lt;Response [429]&gt;.status_code&quot;">backend/tests/test_ai_systems_suite.py:31: in setup
+    assert response.status_code == 200, f"Login failed: {response.text}"
+E   AssertionError: Login failed: {"error":"Rate limit exceeded: 5 per 1 minute"}
+E   assert 429 == 200
+E    +  where 429 = &lt;Response [429]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_ai_systems_suite.TestAISystemsSuite" name="test_24_report_generated_list" time="0.139"><error message="failed on setup with &quot;AssertionError: Login failed: {&quot;error&quot;:&quot;Rate limit exceeded: 5 per 1 minute&quot;}&#10;assert 429 == 200&#10; +  where 429 = &lt;Response [429]&gt;.status_code&quot;">backend/tests/test_ai_systems_suite.py:31: in setup
+    assert response.status_code == 200, f"Login failed: {response.text}"
+E   AssertionError: Login failed: {"error":"Rate limit exceeded: 5 per 1 minute"}
+E   assert 429 == 200
+E    +  where 429 = &lt;Response [429]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_ai_systems_suite.TestAISystemsSuite" name="test_25_report_download" time="0.112"><error message="failed on setup with &quot;AssertionError: Login failed: {&quot;error&quot;:&quot;Rate limit exceeded: 5 per 1 minute&quot;}&#10;assert 429 == 200&#10; +  where 429 = &lt;Response [429]&gt;.status_code&quot;">backend/tests/test_ai_systems_suite.py:31: in setup
+    assert response.status_code == 200, f"Login failed: {response.text}"
+E   AssertionError: Login failed: {"error":"Rate limit exceeded: 5 per 1 minute"}
+E   assert 429 == 200
+E    +  where 429 = &lt;Response [429]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_ai_systems_suite.TestAISystemsEdgeCases" name="test_invalid_department" time="0.143"><error message="failed on setup with &quot;assert 429 == 200&#10; +  where 429 = &lt;Response [429]&gt;.status_code&quot;">backend/tests/test_ai_systems_suite.py:425: in setup
+    assert response.status_code == 200
+E   assert 429 == 200
+E    +  where 429 = &lt;Response [429]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_ai_systems_suite.TestAISystemsEdgeCases" name="test_invalid_kpi_code" time="0.101"><error message="failed on setup with &quot;assert 429 == 200&#10; +  where 429 = &lt;Response [429]&gt;.status_code&quot;">backend/tests/test_ai_systems_suite.py:425: in setup
+    assert response.status_code == 200
+E   assert 429 == 200
+E    +  where 429 = &lt;Response [429]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_ai_systems_suite.TestAISystemsEdgeCases" name="test_invalid_template_code" time="0.142"><error message="failed on setup with &quot;assert 429 == 200&#10; +  where 429 = &lt;Response [429]&gt;.status_code&quot;">backend/tests/test_ai_systems_suite.py:425: in setup
+    assert response.status_code == 200
+E   assert 429 == 200
+E    +  where 429 = &lt;Response [429]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_ai_systems_suite.TestAISystemsEdgeCases" name="test_invalid_report_download" time="0.123"><error message="failed on setup with &quot;assert 429 == 200&#10; +  where 429 = &lt;Response [429]&gt;.status_code&quot;">backend/tests/test_ai_systems_suite.py:425: in setup
+    assert response.status_code == 200
+E   assert 429 == 200
+E    +  where 429 = &lt;Response [429]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_ai_systems_suite.TestAISystemsEdgeCases" name="test_orchestrator_empty_message" time="0.105"><error message="failed on setup with &quot;assert 429 == 200&#10; +  where 429 = &lt;Response [429]&gt;.status_code&quot;">backend/tests/test_ai_systems_suite.py:425: in setup
+    assert response.status_code == 200
+E   assert 429 == 200
+E    +  where 429 = &lt;Response [429]&gt;.status_code</error></testcase></testsuite></testsuites>
