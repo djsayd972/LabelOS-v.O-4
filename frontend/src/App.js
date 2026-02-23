@@ -85,6 +85,10 @@ import { CommFeed } from "@/pages/communication";
 import AICockpit from "@/pages/ai-cockpit/AICockpit";
 import "@/pages/ai-cockpit/AICockpit.css";
 
+// Executive Dashboard - Strategic Control
+import ExecutiveDashboard from "@/pages/executive/ExecutiveDashboard";
+import "@/pages/executive/ExecutiveDashboard.css";
+
 // V3 Role Cockpits
 import { CockpitRouter } from "@/components/cockpits";
 import "@/components/cockpits/CockpitStyles.css";
