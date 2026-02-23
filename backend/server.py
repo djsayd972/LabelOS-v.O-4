@@ -848,6 +848,9 @@ app.include_router(ledger_router)
 # Setup API Versioning (adds /api/v1/public/ and /api/v1/internal/ routes)
 setup_api_versioning(app, db)
 
+# Setup Partner API Documentation
+setup_partner_documentation(app, db)
+
 # Add Error Boundary Middleware (Phase 10) - catches all unhandled exceptions
 app.add_middleware(ErrorBoundaryMiddleware, db=db)
 
