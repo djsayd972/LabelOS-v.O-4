@@ -1277,7 +1277,7 @@ def create_report_routes(db):
         if not workspace_id:
             raise HTTPException(status_code=400, detail="No workspace")
         
-        role = user.get("system_role") or user.get("role")
+        role = (user.get("system_role") or user.get("role") or "").upper().replace("-", "_")
         if role not in ["SYSTEM_ADMIN", "LABEL_ADMIN"]:
             raise HTTPException(status_code=403, detail="Admin access required")
         
