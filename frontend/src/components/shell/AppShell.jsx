@@ -47,6 +47,7 @@ const MODULE_NAV = {
   systeme: {
     label: 'Système',
     items: [
+      { id: 'ai', label: 'Centre IA', icon: Brain, path: '/ai', roles: ['SUPER_ADMIN', 'LABEL_ADMIN'] },
       { id: 'team', label: 'Équipe', icon: Users, path: '/workspace/members', roles: ['SUPER_ADMIN', 'LABEL_ADMIN'] },
       { id: 'exports', label: 'Exports LCX', icon: FileArchive, path: '/admin/exports', roles: ['SUPER_ADMIN', 'LABEL_ADMIN', 'LEGAL'] },
       { id: 'settings', label: 'Paramètres', icon: Settings, path: '/settings', roles: ['*'] },
