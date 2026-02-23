@@ -279,11 +279,19 @@ class ReportGenerators:
         engine = KPIEngine(self.db)
         dashboard = await engine.get_dashboard(workspace_id)
         
+        # Convert Pydantic models to dicts for JSON serialization
+        by_category_dict = {}
+        for cat, kpis in dashboard.by_category.items():
+            by_category_dict[cat] = [
+                kpi if isinstance(kpi, dict) else kpi
+                for kpi in kpis
+            ]
+        
         return {
             "title": "Dashboard KPI",
             "generated_at": datetime.now(timezone.utc).isoformat(),
             "summary": dashboard.summary,
-            "by_category": dashboard.by_category,
+            "by_category": by_category_dict,
             "alerts": dashboard.alerts
         }
     
