@@ -72,6 +72,9 @@ rate_limiter = create_rate_limiter(db)
 # Initialize Crypto Ledger
 crypto_ledger = create_crypto_ledger(db)
 
+# Import OpenAPI documentation
+from core import setup_partner_documentation
+
 # Add Tenant Isolation Middleware
 app.add_middleware(TenantMiddleware)
 
