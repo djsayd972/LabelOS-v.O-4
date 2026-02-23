@@ -922,6 +922,29 @@ async def startup_event():
         await db.communication_posts.create_index("id", unique=True)
         await db.communication_posts.create_index("workspace_id")
         
+        # Phase 11: AI Systems Suite indexes
+        # AI Orchestrator
+        await db.ai_tasks.create_index("id", unique=True)
+        await db.ai_tasks.create_index("workspace_id")
+        await db.ai_tasks.create_index([("workspace_id", 1), ("status", 1)])
+        await db.ai_responses_cache.create_index("cache_key", unique=True)
+        await db.ai_responses_cache.create_index("expires_at")
+        
+        # KPI Engine
+        await db.kpi_definitions.create_index([("workspace_id", 1), ("code", 1)], unique=True)
+        await db.kpi_snapshots.create_index("workspace_id")
+        await db.kpi_snapshots.create_index([("workspace_id", 1), ("kpi_code", 1), ("timestamp", -1)])
+        
+        # Report Scheduler
+        await db.report_templates.create_index([("workspace_id", 1), ("code", 1)], unique=True)
+        await db.report_jobs.create_index("workspace_id")
+        await db.report_jobs.create_index([("workspace_id", 1), ("status", 1)])
+        await db.generated_reports.create_index("id", unique=True)
+        await db.generated_reports.create_index([("workspace_id", 1), ("generated_at", -1)])
+        
+        # Department Prompts
+        await db.department_prompts.create_index([("workspace_id", 1), ("department", 1), ("intent", 1)], unique=True)
+        
         logger.info("✅ MongoDB indexes created successfully")
         
     except Exception as e:
