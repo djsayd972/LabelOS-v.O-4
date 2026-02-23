@@ -9,7 +9,7 @@ import uuid
 import time
 
 # Use public URL from environment
-BASE_URL = os.environ.get('REACT_APP_BACKEND_URL', 'https://labelos-ai.preview.emergentagent.com').rstrip('/')
+BASE_URL = os.environ.get('REACT_APP_BACKEND_URL', 'https://risk-simulation-hub.preview.emergentagent.com').rstrip('/')
 
 # Test user data
 ADMIN_EMAIL = "factorymaker.records@gmail.com"
