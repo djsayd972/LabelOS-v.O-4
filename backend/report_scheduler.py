@@ -332,7 +332,7 @@ class ReportGenerators:
                     upcoming.append(release)
                 else:
                     past.append(release)
-            except:
+            except (ValueError, TypeError):
                 no_date.append(release)
         
         return {

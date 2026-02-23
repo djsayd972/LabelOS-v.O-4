@@ -689,7 +689,7 @@ class KPIEngine:
                     completed = datetime.fromisoformat(task["completed_at"].replace("Z", "+00:00"))
                     duration = (completed - created).days
                     durations.append(max(0, duration))
-                except:
+                except (ValueError, KeyError, TypeError):
                     pass
             
             return sum(durations) / len(durations) if durations else 0
