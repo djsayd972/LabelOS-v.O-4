@@ -539,6 +539,55 @@ Major implementation with a clean `/welcome` hub and 3 distinct tunnels:
 
 **Test Results**: 100% pass rate - 27 backend tests + 12 frontend tests (iteration_19.json)
 
+### ✅ Phase 12: Strategic Systems - Executive Intelligence (Complete - Feb 23, 2026)
+
+**Risk Engine (`/app/backend/risk_engine.py`)**:
+- Proactive risk detection across 6 categories: Financial, Contractual, Operational, Market, Human, Compliance
+- 17 risk detection rules with severity-based scoring
+- Risk categories include: low_cash_runway, revenue_concentration, contracts_expiring, etc.
+- Trend analysis based on historical assessments
+- Endpoints:
+  - `GET /api/risk/assess` - Full risk assessment
+  - `GET /api/risk/summary` - Risk summary with counts
+  - `GET /api/risk/critical` - Critical and high risks only
+  - `GET /api/risk/category/{category}` - Risks by category
+  - `GET /api/risk/rules` - List all detection rules
+  - `GET /api/risk/history` - Historical assessments
+
+**Executive Intelligence (`/app/backend/executive_intelligence.py`)**:
+- 18 strategic metrics across 6 dimensions: Financial, Operational, Legal, Creative, Market, Human
+- Real-time health scoring with weighted averages
+- Threshold-based alerting with recommendations
+- Immutable snapshots for audit compliance
+- Endpoints:
+  - `GET /api/executive/health` - Complete entity health score
+  - `GET /api/executive/metrics` - List all strategic metrics
+  - `GET /api/executive/metrics/{code}` - Single metric detail
+  - `GET /api/executive/alerts` - All active alerts
+  - `POST /api/executive/snapshot` - Create immutable snapshot
+  - `GET /api/executive/history` - Historical scores
+  - `GET /api/executive/summary` - Executive summary view
+
+**Simulation Engine (`/app/backend/simulation_engine.py`)**:
+- Financial scenario modeling with custom variables
+- Time horizons: 3m, 6m, 12m, 24m
+- Impact projections on revenue, expenses, profitability
+- Monte Carlo simulation for uncertainty modeling
+
+**Frontend Executive Dashboard (`/app/frontend/src/pages/executive/ExecutiveDashboard.jsx`)**:
+- Route: `/executive`
+- 3 tabs: Vue d'ensemble (Overview), Risques, Simulation
+- Real-time health score visualization with status badges
+- Category-based metric breakdown with progress bars
+- Risk alerts with severity indicators
+- Simulation interface with scenario modeling
+
+**Bug Fixes (Feb 23, 2026)**:
+1. ✅ Fixed `NotImplementedError` in `production_readiness.py` - Changed `if self.db:` to `if self.db is not None:` (pymongo database objects don't support boolean testing)
+2. ✅ Fixed `ObjectId serialization` in `risk_engine.py` - Added `"_id": 0` to MongoDB projections in `detect_artists_without_contracts` to prevent ObjectId leaking into JSON responses
+
+**Test Results**: All strategic APIs verified via curl and screenshot testing
+
 ### 🟡 Phase 6: Human Error Safety (Upcoming)
 - Undo actions
 - Soft delete with recovery center
