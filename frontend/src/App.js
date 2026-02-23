@@ -17,7 +17,8 @@ import {
   Music, Users, FolderKanban, Handshake, FileText, 
   LayoutDashboard, Plus, RefreshCw, ChevronRight, ChevronDown,
   Activity, Clock, Database, Search, Bell, Settings,
-  Home, TrendingUp, Eye, Edit, Trash2, X, ArrowLeft, LogOut, CreditCard, Shield, UserPlus, Vault, Package, ListTodo, Network, Globe
+  Home, TrendingUp, Eye, Edit, Trash2, X, ArrowLeft, LogOut, CreditCard, Shield, UserPlus, Vault, Package, ListTodo, Network, Globe,
+  Target, Brain
 } from "lucide-react";
 
 // SaaS Components (Additive)
