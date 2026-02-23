@@ -13,7 +13,7 @@ import {
   LayoutDashboard, Music, FolderKanban, FileText, Wallet,
   Users, Shield, Settings, LogOut, Menu, X, ChevronDown,
   FileArchive, Bell, MessageSquare, HelpCircle, Briefcase,
-  Scale, Megaphone, BarChart3, Building2
+  Scale, Megaphone, BarChart3, Building2, Brain
 } from 'lucide-react';
 import './AppShell.css';
 
