@@ -104,7 +104,7 @@ class KPIDashboard(BaseModel):
     workspace_id: str
     generated_at: str
     summary: Dict[str, Any]
-    by_category: Dict[str, List[KPIValue]]
+    by_category: Dict[str, List[Dict[str, Any]]]
     alerts: List[Dict[str, Any]]
 
 
