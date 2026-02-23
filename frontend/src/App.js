@@ -1703,6 +1703,9 @@ const AppRoutes = () => {
             <Route path="/legal" element={<LegalCockpit />} />
             <Route path="/communication" element={<CommFeed />} />
             
+            {/* AI Intelligence Center */}
+            <Route path="/ai" element={<AICockpit />} />
+            
             {/* P0 Entry System - Authenticated Entry Routes */}
             <Route path="/requests" element={<MyRequestsPage />} />
             <Route path="/welcome" element={<WelcomeHubPage />} />
