@@ -805,6 +805,12 @@ app.include_router(telemetry_router)
 # Include LCX Certified Export router
 app.include_router(export_router)
 
+# Include Phase 11: AI Systems Suite routers
+app.include_router(ai_orchestrator_router)
+app.include_router(kpi_router)
+app.include_router(report_router)
+app.include_router(department_prompts_router)
+
 # Add Error Boundary Middleware (Phase 10) - catches all unhandled exceptions
 app.add_middleware(ErrorBoundaryMiddleware, db=db)
 
