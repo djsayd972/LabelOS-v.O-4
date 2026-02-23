@@ -585,6 +585,14 @@ Major implementation with a clean `/welcome` hub and 3 distinct tunnels:
 **Bug Fixes (Feb 23, 2026)**:
 1. ✅ Fixed `NotImplementedError` in `production_readiness.py` - Changed `if self.db:` to `if self.db is not None:` (pymongo database objects don't support boolean testing)
 2. ✅ Fixed `ObjectId serialization` in `risk_engine.py` - Added `"_id": 0` to MongoDB projections in `detect_artists_without_contracts` to prevent ObjectId leaking into JSON responses
+3. ✅ Fixed MongoDB index errors - Cleaned up null `user_id` records in `workspace_memberships` collection (10 records) and null `id` records in `sessions` collection (399 records) that were blocking unique index creation
+4. ✅ Added `"_id": 0` projections to internal queries across multiple modules for consistency:
+   - `executive_intelligence.py`: `_calc_time_to_market`, `_calc_operational_efficiency`, `_calculate_trend`
+   - `ai_orchestrator.py`: `_check_cache`
+   - `kpi_engine.py`: `budget_utilization` calc, `_get_previous_value`
+5. ✅ Updated sidebar navigation with intelligent role-based access:
+   - Executive Dashboard: Strategic roles only (`SYSTEM_ADMIN`, `LABEL_ADMIN`, `OPS_MANAGER`, `FINANCE_RESTRICT`)
+   - Centre IA: Internal team only (all except `ARTIST_USER`, `PARTNER_VIEW`)
 
 **Test Results**: All strategic APIs verified via curl and screenshot testing
 
