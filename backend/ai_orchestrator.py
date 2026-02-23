@@ -344,7 +344,7 @@ class AIOrchestrator:
         cached = await self.db.ai_responses_cache.find_one({
             "cache_key": cache_key,
             "expires_at": {"$gt": datetime.now(timezone.utc).isoformat()}
-        })
+        }, {"_id": 0})
         
         if cached:
             # Increment hit count
