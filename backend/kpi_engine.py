@@ -637,7 +637,8 @@ class KPIEngine:
         if func_name == "budget_utilization":
             # Calculate budget utilization percentage
             budgets = await self.db.finance_budgets.find(
-                {"workspace_id": workspace_id}
+                {"workspace_id": workspace_id},
+                {"_id": 0, "total_amount": 1, "spent_amount": 1}
             ).to_list(100)
             
             total_budget = sum(b.get("total_amount", 0) or 0 for b in budgets)
