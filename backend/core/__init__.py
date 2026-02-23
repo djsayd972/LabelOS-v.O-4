@@ -89,6 +89,12 @@ from .crypto_ledger import (
     create_crypto_ledger
 )
 
+from .openapi_docs import (
+    setup_partner_documentation,
+    create_docs_router,
+    custom_openapi
+)
+
 __all__ = [
     # Tenant
     "TenantContext",
