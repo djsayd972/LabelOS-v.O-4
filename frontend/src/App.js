@@ -326,6 +326,30 @@ const Sidebar = () => {
           </NavLink>
         )}
         
+        {/* Executive Dashboard - Admin only */}
+        {isAdmin && (
+          <NavLink
+            to="/executive"
+            className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}
+            data-testid="nav-executive"
+          >
+            <Target size={18} />
+            <span>Executive</span>
+          </NavLink>
+        )}
+        
+        {/* AI Center - Admin only */}
+        {isAdmin && (
+          <NavLink
+            to="/ai"
+            className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}
+            data-testid="nav-ai-center"
+          >
+            <Brain size={18} />
+            <span>Centre IA</span>
+          </NavLink>
+        )}
+        
         {/* Admin Panel - Super Admin Only */}
         {isSuperAdmin && (
           <NavLink
