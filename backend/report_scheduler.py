@@ -389,9 +389,9 @@ class ReportGenerators:
         by_priority = {}
         
         for task in tasks:
-            assignee = task.get("assigned_to", "non_assigné")
-            status = task.get("status", "unknown")
-            priority = task.get("priority", "normal")
+            assignee = task.get("assigned_to") or "non_assigné"
+            status = task.get("status") or "unknown"
+            priority = task.get("priority") or "normal"
             
             if assignee not in by_assignee:
                 by_assignee[assignee] = []
@@ -415,7 +415,7 @@ class ReportGenerators:
                 "by_priority": by_priority,
                 "assignees_count": len(by_assignee)
             },
-            "by_assignee": {k: len(v) for k, v in by_assignee.items()},
+            "by_assignee": {str(k): len(v) for k, v in by_assignee.items()},
             "tasks": tasks if include_details else []
         }
     
