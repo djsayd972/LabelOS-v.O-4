@@ -211,6 +211,15 @@ const Sidebar = () => {
   const canAccessDSPOps = ['admin', 'super_admin', 'manager', 'viewer'].includes(user?.role);
   const canAccessPMS = ['admin', 'super_admin', 'manager', 'viewer', 'artist'].includes(user?.role);
   
+  // Strategic roles - can access Executive Dashboard (decision makers)
+  const STRATEGIC_ROLES = ['SYSTEM_ADMIN', 'LABEL_ADMIN', 'OPS_MANAGER', 'FINANCE_RESTRICT'];
+  const canAccessExecutive = STRATEGIC_ROLES.includes(user?.system_role) || 
+                             ['admin', 'super_admin', 'manager'].includes(user?.role);
+  
+  // Internal team - can access AI Center (all except external roles)
+  const EXTERNAL_ROLES = ['ARTIST_USER', 'PARTNER_VIEW'];
+  const canAccessAI = !EXTERNAL_ROLES.includes(user?.system_role) && user?.role !== 'artist';
+  
   // Fetch pending approvals count for admins
   useEffect(() => {
     const fetchPendingCount = async () => {
