@@ -130,6 +130,7 @@ from department_prompts import create_department_prompt_routes
 # Phase 12: AI Operating System - Strategic Layer
 from executive_intelligence import create_executive_routes
 from risk_engine import create_risk_routes
+from simulation_engine import create_simulation_routes
 
 # Phase 8: Enterprise Billing Service
 from billing_service import create_billing_routes_v2, BillingService
