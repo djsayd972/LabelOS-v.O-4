@@ -182,6 +182,7 @@ department_prompts_router, department_prompts = create_department_prompt_routes(
 # Initialize Phase 12: AI Operating System - Strategic Layer
 executive_router, executive_intelligence = create_executive_routes(db)
 risk_router, risk_engine = create_risk_routes(db)
+simulation_router, simulation_engine = create_simulation_routes(db)
 
 # Initialize Phase B routes (Legal Vault + GDPR)
 legal_vault_router = create_legal_vault_routes(db, audit_logger, rbac_checker, file_handler)
