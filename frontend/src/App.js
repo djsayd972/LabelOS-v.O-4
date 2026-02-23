@@ -335,8 +335,8 @@ const Sidebar = () => {
           </NavLink>
         )}
         
-        {/* Executive Dashboard - Admin only */}
-        {isAdmin && (
+        {/* Executive Dashboard - Strategic decision makers */}
+        {canAccessExecutive && (
           <NavLink
             to="/executive"
             className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}
@@ -347,8 +347,8 @@ const Sidebar = () => {
           </NavLink>
         )}
         
-        {/* AI Center - Admin only */}
-        {isAdmin && (
+        {/* AI Center - Internal team */}
+        {canAccessAI && (
           <NavLink
             to="/ai"
             className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}
