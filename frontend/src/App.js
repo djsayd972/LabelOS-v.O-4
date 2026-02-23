@@ -81,6 +81,10 @@ import { LegalCockpit } from "@/pages/legal";
 import { AdminLCXExports } from "@/pages/admin";
 import { CommFeed } from "@/pages/communication";
 
+// AI Cockpit - Intelligence Center
+import AICockpit from "@/pages/ai-cockpit/AICockpit";
+import "@/pages/ai-cockpit/AICockpit.css";
+
 // V3 Role Cockpits
 import { CockpitRouter } from "@/components/cockpits";
 import "@/components/cockpits/CockpitStyles.css";
