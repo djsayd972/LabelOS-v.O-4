@@ -838,6 +838,10 @@ app.include_router(executive_router)
 app.include_router(risk_router)
 app.include_router(simulation_router)
 
+# Include Phase 13: Enterprise Hardening - Crypto Ledger
+ledger_router, _ = create_ledger_routes(db)
+app.include_router(ledger_router)
+
 # Add Error Boundary Middleware (Phase 10) - catches all unhandled exceptions
 app.add_middleware(ErrorBoundaryMiddleware, db=db)
 
