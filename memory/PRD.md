@@ -607,7 +607,40 @@ Major implementation with a clean `/welcome` hub and 3 distinct tunnels:
 - **Email**: factorymaker.records@gmail.com
 - **Password**: LabelOS2025!
 
-### Test Joiner Account (for testing join flow)
+## Phase 13: Enterprise Hardening (Complete - Feb 23, 2026)
+
+### 1. Rate Limiting System (`/app/backend/core/rate_limiter.py`)
+- Token bucket algorithm for smooth rate limiting
+- Tiered limits by subscription: anonymous, free, pro, business, enterprise
+- API key based (not IP based) for accurate tracking
+- Standard headers: `X-RateLimit-Limit`, `X-RateLimit-Remaining`, `X-RateLimit-Reset`
+- Usage tracking for billing analytics
+
+### 2. API Versioning (`/app/backend/core/api_versioning.py`)
+- Explicit versioning: `/api/v1/public/`, `/api/v1/internal/`
+- Version headers: `X-API-Version`, `X-API-Version-Status`
+- Deprecation warnings with sunset dates
+- Migration guides for breaking changes
+- Public endpoints:
+  - `GET /api/v1/public/info` - API information
+  - `GET /api/v1/public/versions` - List supported versions
+  - `GET /api/v1/public/health` - Health check
+
+### 3. Cryptographic Ledger with Merkle Tree (`/app/backend/core/crypto_ledger.py`)
+- Immutable audit entries with SHA-256 hashing
+- Blockchain-style chain linking (previous_hash)
+- Merkle tree for efficient verification
+- HMAC signatures for authenticity
+- Exportable proof certificates
+- Endpoints:
+  - `GET /api/ledger/entries` - List ledger entries
+  - `GET /api/ledger/entry/{id}` - Get specific entry
+  - `GET /api/ledger/verify/{id}` - Verify entry integrity
+  - `GET /api/ledger/verify-chain` - Verify chain integrity
+  - `GET /api/ledger/certificate/{id}` - Export proof certificate
+  - `GET /api/ledger/blocks` - List Merkle blocks
+
+### Test Credentials
 - **Email**: joiner.test@labelos.io
 - **Password**: TestJoin2025!
 
