@@ -732,7 +732,7 @@ class RiskEngine:
         active_artists = await self.db.artists.find({
             "tenant_id": workspace_id,
             "status": "active"
-        }, {"id": 1, "stage_name": 1}).to_list(100)
+        }, {"_id": 0, "id": 1, "stage_name": 1}).to_list(100)
         
         artist_ids = [a["id"] for a in active_artists]
         
@@ -743,7 +743,7 @@ class RiskEngine:
             "status": "active",
             "artist_id": {"$in": artist_ids},
             "end_date": {"$gt": now}
-        }, {"artist_id": 1}).to_list(100)
+        }, {"_id": 0, "artist_id": 1}).to_list(100)
         
         covered_ids = {c["artist_id"] for c in contracts}
         uncovered = [a for a in active_artists if a["id"] not in covered_ids]
