@@ -570,7 +570,7 @@ def create_department_prompt_routes(db):
             raise HTTPException(status_code=400, detail="No workspace")
         
         # Only admins can set custom prompts
-        role = user.get("system_role") or user.get("role")
+        role = (user.get("system_role") or user.get("role") or "").upper().replace("-", "_")
         if role not in ["SYSTEM_ADMIN", "LABEL_ADMIN"]:
             raise HTTPException(status_code=403, detail="Admin access required")
         
