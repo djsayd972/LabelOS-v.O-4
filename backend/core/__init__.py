@@ -6,6 +6,9 @@
 # - Event-driven architecture
 # - RBAC permissions engine
 # - Immutable audit logging
+# - Rate limiting
+# - API versioning
+# - Cryptographic ledger
 
 from .tenant import (
     TenantContext,
@@ -53,6 +56,39 @@ from .audit import (
     audit_action
 )
 
+from .rate_limiter import (
+    RateLimiterEngine,
+    RateLimitTier,
+    RateLimitMiddleware,
+    TokenBucket,
+    create_rate_limiter,
+    create_rate_limit_dependency
+)
+
+from .api_versioning import (
+    APIVersion,
+    VersionStatus,
+    VersionedAPIRouter,
+    APIVersionMiddleware,
+    DeprecationRegistry,
+    APIMigrationGuide,
+    setup_api_versioning,
+    create_public_api_router,
+    create_internal_api_router,
+    VERSION_INFO
+)
+
+from .crypto_ledger import (
+    CryptoLedger,
+    LedgerEntry,
+    LedgerEntryType,
+    MerkleTree,
+    MerkleBlock,
+    VerificationProof,
+    create_ledger_routes,
+    create_crypto_ledger
+)
+
 __all__ = [
     # Tenant
     "TenantContext",
@@ -94,7 +130,37 @@ __all__ = [
     "AuditCategory",
     "AuditSeverity",
     "create_audit_service",
-    "audit_action"
+    "audit_action",
+    
+    # Rate Limiting
+    "RateLimiterEngine",
+    "RateLimitTier",
+    "RateLimitMiddleware",
+    "TokenBucket",
+    "create_rate_limiter",
+    "create_rate_limit_dependency",
+    
+    # API Versioning
+    "APIVersion",
+    "VersionStatus",
+    "VersionedAPIRouter",
+    "APIVersionMiddleware",
+    "DeprecationRegistry",
+    "APIMigrationGuide",
+    "setup_api_versioning",
+    "create_public_api_router",
+    "create_internal_api_router",
+    "VERSION_INFO",
+    
+    # Crypto Ledger
+    "CryptoLedger",
+    "LedgerEntry",
+    "LedgerEntryType",
+    "MerkleTree",
+    "MerkleBlock",
+    "VerificationProof",
+    "create_ledger_routes",
+    "create_crypto_ledger"
 ]
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
