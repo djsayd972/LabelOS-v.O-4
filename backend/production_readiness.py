@@ -190,7 +190,7 @@ class ErrorBoundaryMiddleware(BaseHTTPMiddleware):
             )
             
             # Log to database for persistence
-            if self.db:
+            if self.db is not None:
                 await self._log_error_to_db(request_id, request, e)
             
             # Return safe error response
