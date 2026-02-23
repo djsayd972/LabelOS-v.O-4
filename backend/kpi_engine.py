@@ -800,6 +800,7 @@ class KPIEngine:
         """Get previous snapshot value for comparison"""
         snapshot = await self.db.kpi_snapshots.find_one(
             {"workspace_id": workspace_id, "kpi_code": kpi_code},
+            {"_id": 0, "value": 1},
             sort=[("timestamp", -1)]
         )
         
