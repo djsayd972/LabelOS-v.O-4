@@ -178,6 +178,10 @@ kpi_router, kpi_engine = create_kpi_routes(db)
 report_router, report_scheduler = create_report_routes(db)
 department_prompts_router, department_prompts = create_department_prompt_routes(db)
 
+# Initialize Phase 12: AI Operating System - Strategic Layer
+executive_router, executive_intelligence = create_executive_routes(db)
+risk_router, risk_engine = create_risk_routes(db)
+
 # Initialize Phase B routes (Legal Vault + GDPR)
 legal_vault_router = create_legal_vault_routes(db, audit_logger, rbac_checker, file_handler)
 gdpr_router = create_gdpr_routes(db, audit_logger)
