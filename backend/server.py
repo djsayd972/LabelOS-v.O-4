@@ -121,6 +121,12 @@ from demo_system import create_demo_routes as create_demo_system_routes
 from finance_engine import create_finance_routes
 from communication_core import create_communication_core_routes
 
+# Phase 11: AI Systems Suite
+from ai_orchestrator import create_ai_orchestrator_routes
+from kpi_engine import create_kpi_routes
+from report_scheduler import create_report_routes
+from department_prompts import create_department_prompt_routes
+
 # Phase 8: Enterprise Billing Service
 from billing_service import create_billing_routes_v2, BillingService
 
