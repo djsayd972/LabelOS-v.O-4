@@ -819,6 +819,10 @@ app.include_router(kpi_router)
 app.include_router(report_router)
 app.include_router(department_prompts_router)
 
+# Include Phase 12: AI Operating System - Strategic Layer
+app.include_router(executive_router)
+app.include_router(risk_router)
+
 # Add Error Boundary Middleware (Phase 10) - catches all unhandled exceptions
 app.add_middleware(ErrorBoundaryMiddleware, db=db)
 
