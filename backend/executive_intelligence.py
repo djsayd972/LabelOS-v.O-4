@@ -618,7 +618,7 @@ class ExecutiveIntelligence:
             "status": {"$in": ["DELIVERED", "delivered"]},
             "created_at": {"$exists": True},
             "delivered_at": {"$exists": True}
-        }, {"created_at": 1, "delivered_at": 1}).to_list(100)
+        }, {"_id": 0, "created_at": 1, "delivered_at": 1}).to_list(100)
         
         if not delivered:
             return 60  # Default
@@ -643,7 +643,7 @@ class ExecutiveIntelligence:
             "status": {"$in": ["done", "COMPLETED"]},
             "deadline": {"$exists": True},
             "completed_at": {"$exists": True}
-        }, {"deadline": 1, "completed_at": 1}).to_list(500)
+        }, {"_id": 0, "deadline": 1, "completed_at": 1}).to_list(500)
         
         if not completed:
             return 85  # Default
@@ -948,7 +948,7 @@ class ExecutiveIntelligence:
         # Get last 2 snapshots
         snapshots = await self.db.executive_snapshots.find(
             {"workspace_id": workspace_id},
-            {"overall_score": 1, "created_at": 1}
+            {"_id": 0, "overall_score": 1, "created_at": 1}
         ).sort("created_at", -1).limit(2).to_list(2)
         
         if len(snapshots) < 2:
