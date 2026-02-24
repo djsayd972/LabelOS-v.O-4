@@ -119,7 +119,8 @@ def create_press_routes(db, get_current_user):
         campaign_dict["created_by"] = user.get('id')
         
         await db.press_campaigns.insert_one(campaign_dict)
-        del campaign_dict["_id"] if "_id" in campaign_dict else None
+        if "_id" in campaign_dict:
+            del campaign_dict["_id"]
         
         return campaign_dict
     
