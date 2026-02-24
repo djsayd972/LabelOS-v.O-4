@@ -4,6 +4,8 @@
   max-width: 1600px;
   margin: 0 auto;
   min-height: 100vh;
+  background: #0a0a0f;
+  color: #f0f0f5;
 }
 
 .executive-dashboard__header {
@@ -24,12 +26,12 @@
   gap: 12px;
   font-size: 32px;
   font-weight: 800;
-  color: var(--foreground);
+  color: #ffffff;
   margin-bottom: 8px;
 }
 
 .executive-dashboard__subtitle {
-  color: var(--muted-foreground);
+  color: #a0a0b0;
   font-size: 15px;
 }
 
