@@ -809,12 +809,26 @@ export const DSPOpsPage = () => {
   
   // Initial load
   useEffect(() => {
+    let isMounted = true;
+    
     const loadData = async () => {
       setLoading(true);
-      await Promise.all([fetchReleases(), fetchStats(), fetchArtists()]);
-      setLoading(false);
+      try {
+        const results = await Promise.all([fetchReleases(), fetchStats(), fetchArtists()]);
+        if (isMounted) {
+          setLoading(false);
+        }
+      } catch (err) {
+        if (isMounted) {
+          setLoading(false);
+        }
+      }
     };
     loadData();
+    
+    return () => {
+      isMounted = false;
+    };
   }, [fetchReleases, fetchStats, fetchArtists]);
   
   // When release selected
