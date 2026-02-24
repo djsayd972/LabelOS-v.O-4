@@ -45,8 +45,8 @@ const FEATURE_MATRIX = [
       { name: 'Export LCX', trial: false, starter: true, pro: true, enterprise: true },
       { name: 'API Access', trial: false, starter: false, pro: true, enterprise: true },
       { name: 'Analytics avancés', trial: false, starter: false, pro: true, enterprise: true },
-      { name: 'Intelligence Executive', trial: false, starter: true, pro: true, enterprise: true },
-      { name: 'Centre IA', trial: true, starter: true, pro: true, enterprise: true },
+      { name: 'Stratégie & Risques', trial: false, starter: true, pro: true, enterprise: true },
+      { name: 'Assistant IA', trial: true, starter: true, pro: true, enterprise: true },
     ]
   },
   { 
