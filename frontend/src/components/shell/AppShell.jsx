@@ -19,12 +19,12 @@ import './AppShell.css';
 
 // Navigation configuration by role
 const COCKPIT_NAV = [
-  { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, path: '/', roles: ['*'] },
+  { id: 'dashboard', label: 'Tableau de Bord', icon: LayoutDashboard, path: '/', roles: ['*'] },
   { id: 'ar', label: 'A&R', icon: Music, path: '/cockpit/ar', roles: ['SUPER_ADMIN', 'LABEL_ADMIN', 'A_AND_R'] },
   { id: 'finance', label: 'Finance', icon: Wallet, path: '/cockpit/finance', roles: ['SUPER_ADMIN', 'LABEL_ADMIN', 'FINANCE'] },
   { id: 'legal', label: 'Juridique', icon: Scale, path: '/cockpit/legal', roles: ['SUPER_ADMIN', 'LABEL_ADMIN', 'LEGAL'] },
   { id: 'marketing', label: 'Marketing', icon: Megaphone, path: '/cockpit/marketing', roles: ['SUPER_ADMIN', 'LABEL_ADMIN', 'MARKETING'] },
-  { id: 'executive', label: 'Direction', icon: BarChart3, path: '/cockpit/executive', roles: ['SUPER_ADMIN', 'LABEL_ADMIN'] },
+  { id: 'executive', label: 'Direction', icon: BarChart3, path: '/executive', roles: ['SUPER_ADMIN', 'LABEL_ADMIN'] },
 ];
 
 const MODULE_NAV = {
@@ -45,9 +45,8 @@ const MODULE_NAV = {
     ]
   },
   systeme: {
-    label: 'Système',
+    label: 'Intelligence',
     items: [
-      { id: 'executive', label: 'Executive', icon: Target, path: '/executive', roles: ['SUPER_ADMIN', 'LABEL_ADMIN'] },
       { id: 'ai', label: 'Centre IA', icon: Brain, path: '/ai', roles: ['SUPER_ADMIN', 'LABEL_ADMIN'] },
       { id: 'team', label: 'Équipe', icon: Users, path: '/workspace/members', roles: ['SUPER_ADMIN', 'LABEL_ADMIN'] },
       { id: 'exports', label: 'Exports LCX', icon: FileArchive, path: '/admin/exports', roles: ['SUPER_ADMIN', 'LABEL_ADMIN', 'LEGAL'] },
