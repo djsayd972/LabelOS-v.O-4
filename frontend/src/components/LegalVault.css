@@ -124,7 +124,7 @@
   margin-left: auto;
   background: none;
   border: none;
-  color: #FF5252;
+  color: var(--color-status-error, #FF3B30);
   cursor: pointer;
   padding: 4px;
 }
@@ -142,13 +142,13 @@
   align-items: center;
   gap: 10px;
   padding: 0 16px;
-  background: #0f1820;
-  border: 1px solid #1e2d3d;
+  background: var(--bg-card, #FFFFFF);
+  border: 1px solid var(--border-default, rgba(0, 0, 0, 0.08));
   border-radius: 8px;
 }
 
 .search-box svg {
-  color: #6b7c8d;
+  color: var(--text-tertiary, #AEAEB2);
 }
 
 .search-box input {
@@ -156,12 +156,12 @@
   padding: 12px 0;
   background: transparent;
   border: none;
-  color: #ffffff;
+  color: var(--text-primary, #1D1D1F);
   font-size: 14px;
 }
 
 .search-box input::placeholder {
-  color: #6b7c8d;
+  color: var(--text-tertiary, #AEAEB2);
 }
 
 .search-box input:focus {
@@ -173,20 +173,20 @@
   align-items: center;
   gap: 8px;
   padding: 0 16px;
-  background: #0f1820;
-  border: 1px solid #1e2d3d;
+  background: var(--bg-card, #FFFFFF);
+  border: 1px solid var(--border-default, rgba(0, 0, 0, 0.08));
   border-radius: 8px;
 }
 
 .filter-dropdown svg {
-  color: #6b7c8d;
+  color: var(--text-tertiary, #AEAEB2);
 }
 
 .filter-dropdown select {
   padding: 12px 0;
   background: transparent;
   border: none;
-  color: #ffffff;
+  color: var(--text-primary, #1D1D1F);
   font-size: 14px;
   cursor: pointer;
 }
@@ -197,10 +197,11 @@
 
 /* ============== DOCUMENTS TABLE ============== */
 .documents-list {
-  background: linear-gradient(180deg, #0f1820 0%, #0a1218 100%);
-  border: 1px solid #1e2d3d;
+  background: var(--bg-card, #FFFFFF);
+  border: 1px solid var(--border-default, rgba(0, 0, 0, 0.08));
   border-radius: 12px;
   overflow: hidden;
+  box-shadow: var(--shadow-card, 0 2px 8px rgba(0, 0, 0, 0.04));
 }
 
 .empty-state {
@@ -209,11 +210,11 @@
   align-items: center;
   justify-content: center;
   padding: 64px 24px;
-  color: #8b9cb3;
+  color: var(--text-secondary, #6E6E73);
 }
 
 .empty-state svg {
-  color: #3a4a5a;
+  color: var(--text-tertiary, #AEAEB2);
   margin-bottom: 16px;
 }
 
