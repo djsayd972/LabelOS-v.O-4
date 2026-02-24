@@ -972,10 +972,10 @@ export const PMSDashboardPage = () => {
         <div className="section" data-testid="upcoming-events-section">
           <h3>
             <Calendar size={18} />
-            Upcoming Events (14 days)
+            Événements à venir (14 jours)
           </h3>
           {summary.upcoming_events.length === 0 ? (
-            <div className="empty-mini">No upcoming events</div>
+            <div className="empty-mini">Aucun événement à venir</div>
           ) : (
             <div className="events-timeline">
               {summary.upcoming_events.map(event => (
@@ -1002,7 +1002,7 @@ export const PMSDashboardPage = () => {
           data-testid="tab-dashboard"
         >
           <LayoutDashboard size={18} />
-          Dashboard
+          Tableau de bord
         </button>
         <button
           className={`pms-tab ${activeTab === "tasks" ? "active" : ""}`}
