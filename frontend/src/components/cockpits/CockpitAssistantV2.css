@@ -1,17 +1,14 @@
-/* LabelOS - Cockpit Assistant V2 Styles
- * Modern, dark-themed assistant widget with missions, risks, actions
+/* LabelOS - Cockpit Assistant V2 Styles - Light Theme
+ * Modern, Apple-style assistant widget with missions, risks, actions
  */
 
 .cockpit-assistant-v2 {
-  background: linear-gradient(145deg, rgba(18, 18, 28, 0.98) 0%, rgba(12, 12, 20, 0.99) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--bg-card, #FFFFFF);
+  border: 1px solid var(--border-default, rgba(0, 0, 0, 0.08));
   border-radius: 20px;
   padding: 1.5rem;
   margin-bottom: 1.5rem;
-  box-shadow: 
-    0 8px 32px rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-card, 0 2px 8px rgba(0, 0, 0, 0.04));
 }
 
 .cockpit-assistant-v2.compact {
@@ -25,7 +22,7 @@
   align-items: flex-start;
   margin-bottom: 1.25rem;
   padding-bottom: 1rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid var(--border-default, rgba(0, 0, 0, 0.08));
 }
 
 .cockpit-assistant-v2 .header-left {
@@ -42,35 +39,34 @@
 .cockpit-assistant-v2 .header-title span {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #fff;
+  color: var(--text-primary, #1D1D1F);
   letter-spacing: -0.02em;
 }
 
 .cockpit-assistant-v2 .header-icon {
-  color: #F59E0B;
-  filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.4));
+  color: var(--accent-gold, #B8973A);
 }
 
 .cockpit-assistant-v2 .greeting {
   font-size: 0.95rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--text-secondary, #6E6E73);
   margin: 0;
   line-height: 1.5;
 }
 
 .cockpit-assistant-v2 .refresh-btn-v2 {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--bg-tertiary, #FAFAFA);
+  border: 1px solid var(--border-default, rgba(0, 0, 0, 0.08));
   border-radius: 10px;
   padding: 0.5rem;
   cursor: pointer;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--text-secondary, #6E6E73);
   transition: all 0.2s ease;
 }
 
 .cockpit-assistant-v2 .refresh-btn-v2:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
+  background: var(--bg-primary, #F5F5F7);
+  color: var(--text-primary, #1D1D1F);
 }
 
 .cockpit-assistant-v2 .refresh-btn-v2.refreshing {
@@ -91,28 +87,28 @@
   flex-direction: column;
   align-items: center;
   padding: 0.6rem 1rem;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--bg-tertiary, #FAFAFA);
+  border: 1px solid var(--border-default, rgba(0, 0, 0, 0.06));
   border-radius: 12px;
   min-width: 85px;
   transition: all 0.2s ease;
 }
 
 .cockpit-assistant-v2 .counter-pill-v2:hover {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(255, 255, 255, 0.1);
+  background: var(--bg-primary, #F5F5F7);
+  border-color: var(--border-strong, rgba(0, 0, 0, 0.1));
 }
 
 .cockpit-assistant-v2 .counter-value-v2 {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #fff;
+  color: var(--text-primary, #1D1D1F);
   line-height: 1;
 }
 
 .cockpit-assistant-v2 .counter-label-v2 {
   font-size: 0.65rem;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--text-secondary, #6E6E73);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   margin-top: 0.25rem;
@@ -120,19 +116,19 @@
 }
 
 .cockpit-assistant-v2 .counter-pill-v2.warning .counter-value-v2 {
-  color: #F59E0B;
+  color: #FF9500;
 }
 
 .cockpit-assistant-v2 .counter-pill-v2.critical .counter-value-v2 {
-  color: #EF4444;
+  color: #FF3B30;
 }
 
 /* Handoffs Section */
 .cockpit-assistant-v2 .handoffs-section {
   margin-bottom: 1.25rem;
   padding: 1rem;
-  background: rgba(139, 92, 246, 0.08);
-  border: 1px solid rgba(139, 92, 246, 0.2);
+  background: rgba(139, 92, 246, 0.06);
+  border: 1px solid rgba(139, 92, 246, 0.15);
   border-radius: 12px;
 }
 
@@ -142,15 +138,16 @@
   gap: 0.5rem;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #A78BFA;
+  color: #8B5CF6;
   margin: 0 0 0.75rem 0;
 }
 
 .cockpit-assistant-v2 .handoff-notification {
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--bg-card, #FFFFFF);
   border-radius: 10px;
   padding: 0.75rem;
   margin-bottom: 0.5rem;
+  border: 1px solid var(--border-default, rgba(0, 0, 0, 0.06));
 }
 
 .cockpit-assistant-v2 .handoff-notification:last-child {
@@ -165,24 +162,24 @@
 
 .cockpit-assistant-v2 .handoff-from {
   font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--text-secondary, #6E6E73);
 }
 
 .cockpit-assistant-v2 .handoff-time {
   font-size: 0.7rem;
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--text-muted, #AEAEB2);
 }
 
 .cockpit-assistant-v2 .handoff-content strong {
   display: block;
   font-size: 0.85rem;
-  color: #fff;
+  color: var(--text-primary, #1D1D1F);
   margin-bottom: 0.25rem;
 }
 
 .cockpit-assistant-v2 .handoff-content p {
   font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--text-secondary, #6E6E73);
   margin: 0;
 }
 
@@ -195,10 +192,10 @@
   align-items: center;
   gap: 0.35rem;
   padding: 0.4rem 0.75rem;
-  background: rgba(16, 185, 129, 0.2);
-  border: 1px solid rgba(16, 185, 129, 0.3);
+  background: rgba(52, 199, 89, 0.12);
+  border: 1px solid rgba(52, 199, 89, 0.2);
   border-radius: 6px;
-  color: #10B981;
+  color: #34C759;
   font-size: 0.75rem;
   font-weight: 500;
   cursor: pointer;
@@ -206,7 +203,7 @@
 }
 
 .cockpit-assistant-v2 .btn-accept:hover {
-  background: rgba(16, 185, 129, 0.3);
+  background: rgba(52, 199, 89, 0.2);
 }
 
 /* Section Tabs */
@@ -215,7 +212,7 @@
   gap: 0.5rem;
   margin-bottom: 1rem;
   padding: 0.25rem;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-tertiary, #FAFAFA);
   border-radius: 12px;
 }
 
@@ -229,7 +226,7 @@
   background: transparent;
   border: none;
   border-radius: 10px;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--text-secondary, #6E6E73);
   font-size: 0.85rem;
   font-weight: 500;
   cursor: pointer;
@@ -237,13 +234,14 @@
 }
 
 .cockpit-assistant-v2 .tab-btn:hover {
-  color: rgba(255, 255, 255, 0.8);
-  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary, #1D1D1F);
+  background: rgba(0, 0, 0, 0.03);
 }
 
 .cockpit-assistant-v2 .tab-btn.active {
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
+  background: var(--bg-card, #FFFFFF);
+  color: var(--text-primary, #1D1D1F);
+  box-shadow: var(--shadow-sm, 0 2px 4px rgba(0, 0, 0, 0.04));
 }
 
 .cockpit-assistant-v2 .tab-badge {
@@ -253,15 +251,16 @@
   min-width: 18px;
   height: 18px;
   padding: 0 0.4rem;
-  background: rgba(255, 255, 255, 0.15);
+  background: var(--border-default, rgba(0, 0, 0, 0.08));
   border-radius: 10px;
   font-size: 0.7rem;
   font-weight: 600;
+  color: var(--text-secondary, #6E6E73);
 }
 
 .cockpit-assistant-v2 .tab-badge.danger {
-  background: rgba(239, 68, 68, 0.25);
-  color: #F87171;
+  background: rgba(255, 59, 48, 0.12);
+  color: #FF3B30;
 }
 
 /* Missions Section */
@@ -278,8 +277,8 @@
 }
 
 .cockpit-assistant-v2 .mission-card {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--bg-tertiary, #FAFAFA);
+  border: 1px solid var(--border-default, rgba(0, 0, 0, 0.06));
   border-radius: 14px;
   padding: 1rem;
   cursor: pointer;
@@ -288,22 +287,23 @@
 }
 
 .cockpit-assistant-v2 .mission-card:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--bg-card, #FFFFFF);
   transform: translateY(-2px);
+  box-shadow: var(--shadow-sm, 0 2px 4px rgba(0, 0, 0, 0.04));
 }
 
 .cockpit-assistant-v2 .mission-card.priority-p0 {
-  border-left-color: #EF4444;
-  background: rgba(239, 68, 68, 0.05);
+  border-left-color: #FF3B30;
+  background: rgba(255, 59, 48, 0.04);
 }
 
 .cockpit-assistant-v2 .mission-card.priority-p1 {
-  border-left-color: #F59E0B;
-  background: rgba(245, 158, 11, 0.05);
+  border-left-color: #FF9500;
+  background: rgba(255, 149, 0, 0.04);
 }
 
 .cockpit-assistant-v2 .mission-card.priority-p2 {
-  border-left-color: rgba(255, 255, 255, 0.2);
+  border-left-color: var(--border-strong, rgba(0, 0, 0, 0.12));
 }
 
 .cockpit-assistant-v2 .mission-header {
@@ -322,18 +322,18 @@
 }
 
 .cockpit-assistant-v2 .priority-badge.priority-p0 {
-  background: rgba(239, 68, 68, 0.2);
-  color: #F87171;
+  background: rgba(255, 59, 48, 0.12);
+  color: #FF3B30;
 }
 
 .cockpit-assistant-v2 .priority-badge.priority-p1 {
-  background: rgba(245, 158, 11, 0.2);
-  color: #FBBF24;
+  background: rgba(255, 149, 0, 0.12);
+  color: #FF9500;
 }
 
 .cockpit-assistant-v2 .priority-badge.priority-p2 {
-  background: rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.6);
+  background: var(--border-default, rgba(0, 0, 0, 0.08));
+  color: var(--text-secondary, #6E6E73);
 }
 
 .cockpit-assistant-v2 .status-badge {
@@ -344,36 +344,36 @@
 }
 
 .cockpit-assistant-v2 .status-badge.status-pending {
-  background: rgba(96, 165, 250, 0.15);
-  color: #93C5FD;
+  background: rgba(0, 122, 255, 0.1);
+  color: #007AFF;
 }
 
 .cockpit-assistant-v2 .status-badge.status-progress {
-  background: rgba(139, 92, 246, 0.15);
-  color: #C4B5FD;
+  background: rgba(139, 92, 246, 0.1);
+  color: #8B5CF6;
 }
 
 .cockpit-assistant-v2 .status-badge.status-completed {
-  background: rgba(16, 185, 129, 0.15);
-  color: #6EE7B7;
+  background: rgba(52, 199, 89, 0.1);
+  color: #34C759;
 }
 
 .cockpit-assistant-v2 .status-badge.status-blocked {
-  background: rgba(239, 68, 68, 0.15);
-  color: #FCA5A5;
+  background: rgba(255, 59, 48, 0.1);
+  color: #FF3B30;
 }
 
 .cockpit-assistant-v2 .mission-title {
   font-size: 0.95rem;
   font-weight: 600;
-  color: #fff;
+  color: var(--text-primary, #1D1D1F);
   margin: 0 0 0.35rem 0;
   line-height: 1.3;
 }
 
 .cockpit-assistant-v2 .mission-description {
   font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--text-secondary, #6E6E73);
   margin: 0 0 0.75rem 0;
   line-height: 1.4;
 }
@@ -383,10 +383,10 @@
   align-items: center;
   gap: 0.25rem;
   padding: 0.4rem 0.75rem;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--bg-card, #FFFFFF);
+  border: 1px solid var(--border-default, rgba(0, 0, 0, 0.08));
   border-radius: 6px;
-  color: #fff;
+  color: var(--text-primary, #1D1D1F);
   font-size: 0.75rem;
   font-weight: 500;
   cursor: pointer;
@@ -394,7 +394,8 @@
 }
 
 .cockpit-assistant-v2 .mission-cta:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--bg-tertiary, #FAFAFA);
+  border-color: var(--border-strong, rgba(0, 0, 0, 0.12));
 }
 
 /* Risks Section */
@@ -409,14 +410,14 @@
 .cockpit-assistant-v2 .risk-group h5 {
   font-size: 0.75rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--text-secondary, #6E6E73);
   margin: 0 0 0.5rem 0;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 
 .cockpit-assistant-v2 .risk-group.critical h5 {
-  color: #F87171;
+  color: #FF3B30;
 }
 
 .cockpit-assistant-v2 .risk-alert {
@@ -424,7 +425,7 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.75rem 1rem;
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--bg-tertiary, #FAFAFA);
   border-radius: 10px;
   border-left: 3px solid transparent;
   margin-bottom: 0.5rem;
@@ -433,21 +434,21 @@
 }
 
 .cockpit-assistant-v2 .risk-alert:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--bg-card, #FFFFFF);
 }
 
 .cockpit-assistant-v2 .risk-alert.severity-critical {
-  border-left-color: #EF4444;
-  background: rgba(239, 68, 68, 0.06);
+  border-left-color: #FF3B30;
+  background: rgba(255, 59, 48, 0.04);
 }
 
 .cockpit-assistant-v2 .risk-alert.severity-warning {
-  border-left-color: #F59E0B;
-  background: rgba(245, 158, 11, 0.06);
+  border-left-color: #FF9500;
+  background: rgba(255, 149, 0, 0.04);
 }
 
 .cockpit-assistant-v2 .risk-alert.severity-info {
-  border-left-color: rgba(255, 255, 255, 0.2);
+  border-left-color: var(--border-strong, rgba(0, 0, 0, 0.12));
 }
 
 .cockpit-assistant-v2 .severity-indicator {
@@ -461,23 +462,23 @@
 }
 
 .cockpit-assistant-v2 .severity-indicator.severity-critical {
-  background: rgba(239, 68, 68, 0.15);
-  color: #F87171;
+  background: rgba(255, 59, 48, 0.1);
+  color: #FF3B30;
 }
 
 .cockpit-assistant-v2 .severity-indicator.severity-warning {
-  background: rgba(245, 158, 11, 0.15);
-  color: #FBBF24;
+  background: rgba(255, 149, 0, 0.1);
+  color: #FF9500;
 }
 
 .cockpit-assistant-v2 .severity-indicator.severity-info {
-  background: rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.5);
+  background: var(--border-default, rgba(0, 0, 0, 0.06));
+  color: var(--text-secondary, #6E6E73);
 }
 
 .cockpit-assistant-v2 .severity-indicator.severity-success {
-  background: rgba(16, 185, 129, 0.15);
-  color: #6EE7B7;
+  background: rgba(52, 199, 89, 0.1);
+  color: #34C759;
 }
 
 .cockpit-assistant-v2 .risk-content {
@@ -490,12 +491,12 @@
 .cockpit-assistant-v2 .risk-title {
   font-size: 0.85rem;
   font-weight: 600;
-  color: #fff;
+  color: var(--text-primary, #1D1D1F);
 }
 
 .cockpit-assistant-v2 .risk-description {
   font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--text-secondary, #6E6E73);
 }
 
 .cockpit-assistant-v2 .risk-cta {
@@ -503,10 +504,10 @@
   align-items: center;
   gap: 0.2rem;
   padding: 0.35rem 0.6rem;
-  background: rgba(255, 255, 255, 0.08);
-  border: none;
+  background: var(--bg-card, #FFFFFF);
+  border: 1px solid var(--border-default, rgba(0, 0, 0, 0.08));
   border-radius: 5px;
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--text-secondary, #6E6E73);
   font-size: 0.7rem;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -514,8 +515,8 @@
 }
 
 .cockpit-assistant-v2 .risk-cta:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
+  background: var(--bg-tertiary, #FAFAFA);
+  color: var(--text-primary, #1D1D1F);
 }
 
 /* Actions Section */
@@ -532,42 +533,43 @@
   justify-content: center;
   gap: 0.5rem;
   padding: 1rem;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--bg-tertiary, #FAFAFA);
+  border: 1px solid var(--border-default, rgba(0, 0, 0, 0.06));
   border-radius: 14px;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--text-secondary, #6E6E73);
   cursor: pointer;
   transition: all 0.2s ease;
   position: relative;
 }
 
 .cockpit-assistant-v2 .quick-action-btn:hover {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.1);
-  color: #fff;
+  background: var(--bg-card, #FFFFFF);
+  border-color: var(--border-strong, rgba(0, 0, 0, 0.1));
+  color: var(--text-primary, #1D1D1F);
   transform: translateY(-2px);
+  box-shadow: var(--shadow-sm, 0 2px 4px rgba(0, 0, 0, 0.04));
 }
 
 .cockpit-assistant-v2 .quick-action-btn.variant-primary {
-  background: rgba(59, 130, 246, 0.15);
-  border-color: rgba(59, 130, 246, 0.25);
-  color: #93C5FD;
+  background: rgba(0, 122, 255, 0.08);
+  border-color: rgba(0, 122, 255, 0.15);
+  color: #007AFF;
 }
 
 .cockpit-assistant-v2 .quick-action-btn.variant-primary:hover {
-  background: rgba(59, 130, 246, 0.25);
+  background: rgba(0, 122, 255, 0.12);
 }
 
 .cockpit-assistant-v2 .quick-action-btn.variant-warning {
-  background: rgba(245, 158, 11, 0.1);
-  border-color: rgba(245, 158, 11, 0.2);
-  color: #FBBF24;
+  background: rgba(255, 149, 0, 0.08);
+  border-color: rgba(255, 149, 0, 0.15);
+  color: #FF9500;
 }
 
 .cockpit-assistant-v2 .quick-action-btn.variant-danger {
-  background: rgba(239, 68, 68, 0.1);
-  border-color: rgba(239, 68, 68, 0.2);
-  color: #F87171;
+  background: rgba(255, 59, 48, 0.08);
+  border-color: rgba(255, 59, 48, 0.15);
+  color: #FF3B30;
 }
 
 .cockpit-assistant-v2 .action-label {
@@ -585,7 +587,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #EF4444;
+  background: #FF3B30;
   color: #fff;
   font-size: 0.7rem;
   font-weight: 700;
@@ -601,12 +603,12 @@
   justify-content: center;
   gap: 0.75rem;
   padding: 2rem;
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--text-muted, #AEAEB2);
   text-align: center;
 }
 
 .cockpit-assistant-v2 .empty-section.success {
-  color: #6EE7B7;
+  color: #34C759;
 }
 
 .cockpit-assistant-v2 .empty-section span {
@@ -620,26 +622,26 @@
   gap: 0.75rem;
   margin-top: 1.25rem;
   padding-top: 1rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid var(--border-default, rgba(0, 0, 0, 0.08));
 }
 
 .cockpit-assistant-v2 .workspace-info {
   font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--text-muted, #AEAEB2);
 }
 
 .cockpit-assistant-v2 .department-info {
   font-size: 0.7rem;
-  color: rgba(139, 92, 246, 0.8);
+  color: #8B5CF6;
   padding: 0.15rem 0.5rem;
-  background: rgba(139, 92, 246, 0.1);
+  background: rgba(139, 92, 246, 0.08);
   border-radius: 4px;
 }
 
 .cockpit-assistant-v2 .generated-time {
   margin-left: auto;
   font-size: 0.7rem;
-  color: rgba(255, 255, 255, 0.3);
+  color: var(--text-muted, #AEAEB2);
 }
 
 /* Loading & Error States */
@@ -656,26 +658,26 @@
   justify-content: center;
   gap: 0.75rem;
   padding: 2rem;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--text-secondary, #6E6E73);
 }
 
 .cockpit-assistant-v2 .assistant-error {
-  color: #F87171;
+  color: #FF3B30;
 }
 
 .cockpit-assistant-v2 .retry-btn-v2 {
   padding: 0.5rem 1rem;
-  background: rgba(239, 68, 68, 0.15);
-  border: 1px solid rgba(239, 68, 68, 0.3);
+  background: rgba(255, 59, 48, 0.1);
+  border: 1px solid rgba(255, 59, 48, 0.2);
   border-radius: 8px;
-  color: #F87171;
+  color: #FF3B30;
   font-size: 0.85rem;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .cockpit-assistant-v2 .retry-btn-v2:hover {
-  background: rgba(239, 68, 68, 0.25);
+  background: rgba(255, 59, 48, 0.15);
 }
 
 /* Spin animation */
