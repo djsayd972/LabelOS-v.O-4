@@ -1,0 +1,723 @@
+/* LabelOS Pricing Tunnel v2 — Intelligent Purchase Flow */
+
+/* ==================== Base ==================== */
+.pricing-tunnel {
+  min-height: 100vh;
+  background: #070a10;
+  color: #ffffff;
+  padding: 2rem;
+  position: relative;
+}
+
+.pricing-tunnel__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* ==================== Step Progress ==================== */
+.pricing-tunnel__steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: 3rem;
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 16px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.step__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.4);
+  transition: all 0.3s ease;
+}
+
+.step--active .step__icon {
+  background: linear-gradient(135deg, #00E0C6, #00b8a3);
+  border-color: #00E0C6;
+  color: #070a10;
+  box-shadow: 0 0 30px rgba(0, 224, 198, 0.4);
+}
+
+.step--completed .step__icon {
+  background: #10b981;
+  border-color: #10b981;
+  color: #ffffff;
+}
+
+.step__label {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.step--active .step__label,
+.step--completed .step__label {
+  color: #ffffff;
+}
+
+.step__connector {
+  width: 60px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 0 12px;
+  margin-bottom: 28px;
+}
+
+/* ==================== Header ==================== */
+.pricing-tunnel__header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.pricing-tunnel__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255, 255, 255, 0.5);
+  text-decoration: none;
+  font-size: 14px;
+  margin-bottom: 2rem;
+  transition: color 0.2s;
+}
+
+.pricing-tunnel__back:hover {
+  color: #00E0C6;
+}
+
+.pricing-tunnel__title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin: 0 0 0.75rem;
+  background: linear-gradient(135deg, #ffffff, #a0aec0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.pricing-tunnel__subtitle {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 1.1rem;
+  margin: 0 0 2rem;
+}
+
+/* Billing Toggle */
+.pricing-tunnel__toggle {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 4px;
+}
+
+.toggle-btn {
+  position: relative;
+  padding: 10px 24px;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.toggle-btn--active {
+  background: #00E0C6;
+  color: #070a10;
+}
+
+.toggle-btn__badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #f59e0b;
+  color: #000;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 10px;
+}
+
+/* ==================== Alert ==================== */
+.pricing-tunnel__alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 1rem 1.25rem;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 12px;
+  margin-bottom: 2rem;
+  color: #fca5a5;
+}
+
+.pricing-tunnel__alert button {
+  margin-left: auto;
+  background: transparent;
+  border: none;
+  color: #fca5a5;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* ==================== Plans Grid ==================== */
+.pricing-tunnel__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+/* ==================== Plan Card ==================== */
+.plan-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  transition: all 0.3s ease;
+}
+
+.plan-card:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+  transform: translateY(-4px);
+}
+
+.plan-card--popular {
+  background: linear-gradient(165deg, rgba(245, 158, 11, 0.08), rgba(245, 158, 11, 0.02));
+  border-color: rgba(245, 158, 11, 0.3);
+  box-shadow: 0 0 40px rgba(245, 158, 11, 0.1);
+}
+
+.plan-card--popular:hover {
+  border-color: rgba(245, 158, 11, 0.5);
+  box-shadow: 0 8px 40px rgba(245, 158, 11, 0.2);
+}
+
+.plan-card__badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  border-radius: 20px;
+  color: #000;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.plan-card__header {
+  margin-bottom: 1.5rem;
+}
+
+.plan-card__icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--plan-color);
+  margin-bottom: 1rem;
+}
+
+.plan-card__name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+  color: #ffffff;
+}
+
+.plan-card__desc {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.5);
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Pricing */
+.plan-card__pricing {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.plan-card__price {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.plan-card__period {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.plan-card__savings {
+  display: block;
+  width: 100%;
+  font-size: 0.75rem;
+  color: #10b981;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+/* Features */
+.plan-card__features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+  flex: 1;
+}
+
+.plan-card__features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 0;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.7);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.plan-card__features li:last-child {
+  border-bottom: none;
+}
+
+.plan-card__features li svg {
+  color: var(--plan-color);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Button */
+.plan-card__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.plan-card__btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--plan-color);
+}
+
+.plan-card__btn--primary {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  border-color: transparent;
+  color: #000;
+}
+
+.plan-card__btn--primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(245, 158, 11, 0.4);
+}
+
+.plan-card__btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.plan-card__btn .spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.plan-card__note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* ==================== Compare Toggle ==================== */
+.pricing-tunnel__compare-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 1rem;
+  background: transparent;
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.95rem;
+  cursor: pointer;
+  margin-bottom: 2rem;
+  transition: all 0.2s;
+}
+
+.pricing-tunnel__compare-toggle:hover {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+.pricing-tunnel__compare-toggle svg {
+  transition: transform 0.2s;
+}
+
+.pricing-tunnel__compare-toggle .rotate-90 {
+  transform: rotate(90deg);
+}
+
+/* ==================== Comparison Table ==================== */
+.pricing-tunnel__comparison {
+  overflow-x: auto;
+  margin-bottom: 3rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.comparison-table th,
+.comparison-table td {
+  padding: 12px 16px;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.comparison-table th {
+  background: rgba(255, 255, 255, 0.05);
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.comparison-table th.highlight {
+  background: rgba(245, 158, 11, 0.15);
+  color: #f59e0b;
+}
+
+.comparison-table td.highlight {
+  background: rgba(245, 158, 11, 0.05);
+}
+
+.comparison-table .category-row td {
+  background: rgba(0, 224, 198, 0.05);
+  font-weight: 700;
+  color: #00E0C6;
+  text-align: left;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.comparison-table .feature-name {
+  text-align: left;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.feature-check {
+  color: #10b981;
+}
+
+.feature-x {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.feature-value {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* ==================== Trust Section ==================== */
+.pricing-tunnel__trust {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  margin-bottom: 3rem;
+}
+
+.trust-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.trust-item svg {
+  color: #00E0C6;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.trust-item strong {
+  display: block;
+  font-size: 0.9rem;
+  color: #ffffff;
+  margin-bottom: 2px;
+}
+
+.trust-item span {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ==================== FAQ ==================== */
+.pricing-tunnel__faq {
+  margin-bottom: 3rem;
+}
+
+.pricing-tunnel__faq h3 {
+  text-align: center;
+  font-size: 1.25rem;
+  margin-bottom: 1.5rem;
+  color: #ffffff;
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.faq-item {
+  padding: 1.25rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+}
+
+.faq-item strong {
+  display: block;
+  color: #ffffff;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+}
+
+.faq-item p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* ==================== Footer ==================== */
+.pricing-tunnel__footer {
+  text-align: center;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.pricing-tunnel__footer p {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.9rem;
+}
+
+.pricing-tunnel__footer a {
+  color: #00E0C6;
+  text-decoration: none;
+}
+
+.pricing-tunnel__footer a:hover {
+  text-decoration: underline;
+}
+
+/* ==================== Loading / Processing / Success ==================== */
+.pricing-tunnel__loading,
+.pricing-tunnel__processing,
+.pricing-tunnel__success {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+}
+
+.pricing-tunnel__spinner {
+  width: 48px;
+  height: 48px;
+  animation: spin 1s linear infinite;
+  color: #00E0C6;
+}
+
+.pricing-tunnel__processing-card,
+.pricing-tunnel__success-card {
+  text-align: center;
+  padding: 3rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  max-width: 400px;
+}
+
+.pricing-tunnel__processing-icon {
+  color: #00E0C6;
+  margin-bottom: 1.5rem;
+}
+
+.pricing-tunnel__processing-card h2,
+.pricing-tunnel__success-card h2 {
+  margin: 0 0 0.75rem;
+  color: #ffffff;
+}
+
+.pricing-tunnel__processing-card p,
+.pricing-tunnel__success-card p {
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0;
+}
+
+.pricing-tunnel__processing-bar {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  margin-top: 2rem;
+  overflow: hidden;
+}
+
+.pricing-tunnel__processing-progress {
+  height: 100%;
+  width: 30%;
+  background: linear-gradient(90deg, #00E0C6, #00b8a3);
+  border-radius: 2px;
+  animation: progress 1.5s ease-in-out infinite;
+}
+
+@keyframes progress {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(400%); }
+}
+
+.pricing-tunnel__success-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #10b981, #059669);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  color: #ffffff;
+}
+
+.pricing-tunnel__success-redirect {
+  margin-top: 1.5rem;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* ==================== Background ==================== */
+.pricing-tunnel__bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: 
+    radial-gradient(ellipse 60% 50% at 20% 20%, rgba(0, 224, 198, 0.05) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 60% at 80% 80%, rgba(245, 158, 11, 0.05) 0%, transparent 50%);
+}
+
+/* ==================== Responsive ==================== */
+@media (max-width: 1100px) {
+  .pricing-tunnel__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .pricing-tunnel__trust {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .pricing-tunnel {
+    padding: 1rem;
+  }
+  
+  .pricing-tunnel__steps {
+    padding: 1rem;
+  }
+  
+  .step__connector {
+    width: 30px;
+  }
+  
+  .pricing-tunnel__title {
+    font-size: 1.75rem;
+  }
+  
+  .pricing-tunnel__grid {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .plan-card--popular {
+    order: -1;
+  }
+  
+  .pricing-tunnel__trust {
+    grid-template-columns: 1fr;
+  }
+  
+  .faq-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .pricing-tunnel__comparison {
+    font-size: 0.75rem;
+  }
+  
+  .comparison-table th,
+  .comparison-table td {
+    padding: 8px;
+  }
+}
