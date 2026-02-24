@@ -35,16 +35,17 @@ limits==3.10.1
 # Stripe Payments
 stripe==8.6.0
 
-# AI/ML (OpenAI compatible)
-openai==1.14.0
+# AI/ML - Let pip resolve the best version
+openai>=1.0.0
 
 # Google APIs
 google-api-python-client==2.121.0
 google-auth==2.28.2
 google-auth-httplib2==0.2.0
 
-# Emergent Integrations
-emergentintegrations==0.1.0
+# Emergent Integrations (from custom index)
+--extra-index-url https://d33sy5i8bnduwe.cloudfront.net/simple/
+emergentintegrations
 
 # Utilities
 python-dateutil==2.9.0
