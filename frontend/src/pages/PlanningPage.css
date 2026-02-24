@@ -159,17 +159,18 @@
 
 /* Calendar Grid */
 .calendar-grid {
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--bg-card, #FFFFFF);
+  border: 1px solid var(--border-default, rgba(0, 0, 0, 0.08));
   border-radius: 12px;
   overflow: hidden;
+  box-shadow: var(--shadow-card, 0 2px 8px rgba(0, 0, 0, 0.04));
 }
 
 .week-header {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  background: rgba(255, 255, 255, 0.03);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--bg-tertiary, #FAFAFA);
+  border-bottom: 1px solid var(--border-default, rgba(0, 0, 0, 0.08));
 }
 
 .week-day {
@@ -177,7 +178,7 @@
   text-align: center;
   font-size: 0.8rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--text-secondary, #6E6E73);
   text-transform: uppercase;
 }
 
@@ -189,8 +190,8 @@
 .day-cell {
   min-height: 100px;
   padding: 0.5rem;
-  border-right: 1px solid rgba(255, 255, 255, 0.04);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  border-right: 1px solid var(--border-subtle, rgba(0, 0, 0, 0.04));
+  border-bottom: 1px solid var(--border-subtle, rgba(0, 0, 0, 0.04));
   transition: background 0.2s;
 }
 
