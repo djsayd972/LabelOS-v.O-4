@@ -2,9 +2,9 @@
 
 .pricing-page {
   min-height: 100vh;
-  background: linear-gradient(135deg, var(--bg-primary, #F5F5F7) 0%, #1a1a2e 100%);
+  background: var(--bg-primary, #F5F5F7);
   padding: 2rem;
-  color: white;
+  color: var(--text-primary, #1D1D1F);
 }
 
 .pricing-loading {
@@ -20,7 +20,7 @@
   width: 48px;
   height: 48px;
   animation: spin 1s linear infinite;
-  color: #00e0c6;
+  color: var(--accent-gold, #B8973A);
 }
 
 @keyframes spin {
@@ -43,9 +43,9 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.7);
+  background: var(--bg-secondary, #FFFFFF);
+  border: 1px solid var(--border-default, rgba(0, 0, 0, 0.08));
+  color: var(--text-secondary, #6E6E73);
   padding: 0.5rem 1rem;
   border-radius: 8px;
   cursor: pointer;
@@ -54,31 +54,29 @@
 }
 
 .back-btn:hover {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(255, 255, 255, 0.2);
-  color: white;
+  background: var(--bg-tertiary, #FAFAFA);
+  border-color: var(--border-strong, rgba(0, 0, 0, 0.12));
+  color: var(--text-primary, #1D1D1F);
 }
 
 .pricing-header h1 {
   font-size: 2.5rem;
   margin-bottom: 1rem;
-  background: linear-gradient(135deg, #00e0c6, #7c4dff);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--text-primary, #1D1D1F);
+  font-family: 'Playfair Display', serif;
 }
 
 .pricing-header .subtitle {
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--text-secondary, #6E6E73);
   font-size: 1.1rem;
   line-height: 1.6;
 }
 
 /* Error */
 .pricing-error {
-  background: rgba(255, 87, 87, 0.1);
-  border: 1px solid rgba(255, 87, 87, 0.3);
-  color: #ff5757;
+  background: var(--color-status-error-bg, rgba(255, 59, 48, 0.1));
+  border: 1px solid var(--color-status-error, #FF3B30);
+  color: var(--color-status-error, #FF3B30);
   padding: 1rem 1.5rem;
   border-radius: 8px;
   margin-bottom: 2rem;
@@ -94,10 +92,11 @@
 }
 
 .plan-card {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--bg-card, #FFFFFF);
+  border: 1px solid var(--border-default, rgba(0, 0, 0, 0.08));
   border-radius: 16px;
   padding: 2rem;
+  box-shadow: var(--shadow-card, 0 2px 8px rgba(0, 0, 0, 0.04));
   position: relative;
   cursor: pointer;
   transition: all 0.3s ease;
