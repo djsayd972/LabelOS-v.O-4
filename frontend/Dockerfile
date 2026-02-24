@@ -1,5 +1,5 @@
 # LabelOS Frontend - Railway Deployment
-FROM node:18-alpine AS builder
+FROM node:20-alpine AS builder
 
 WORKDIR /app
 
@@ -7,7 +7,7 @@ WORKDIR /app
 COPY package.json ./
 
 # Install dependencies (without frozen lockfile)
-RUN yarn install
+RUN yarn install --ignore-engines
 
 # Copy source code
 COPY . .
@@ -20,7 +20,7 @@ ENV REACT_APP_BACKEND_URL=$REACT_APP_BACKEND_URL
 RUN yarn build
 
 # Production stage
-FROM node:18-alpine AS runner
+FROM node:20-alpine AS runner
 WORKDIR /app
 
 # Install serve
