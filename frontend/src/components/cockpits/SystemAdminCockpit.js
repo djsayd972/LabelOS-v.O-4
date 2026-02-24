@@ -9,6 +9,7 @@ import { PendingRequestInbox } from '../entry/PendingRequestInbox';
 import { DemoDataControl } from '../templates';
 import { NotificationsCenter, ActivityFeed } from '../communication';
 import { CockpitAssistantV2 } from './CockpitAssistantV2';
+import MusicNewsWidget from '../dashboard/MusicNewsWidget';
 import '../templates/DemoDataControl.css';
 import '../communication/NotificationsCenter.css';
 import '../communication/ActivityFeed.css';
@@ -214,6 +215,11 @@ export const SystemAdminCockpit = ({ user }) => {
           <DemoDataControl onDataChange={() => window.location.reload()} />
         </section>
       </div>
+
+      {/* Music Industry News */}
+      <section className="cockpit-section full-width" style={{ marginTop: '1.5rem' }}>
+        <MusicNewsWidget maxItems={6} />
+      </section>
     </div>
   );
 };
