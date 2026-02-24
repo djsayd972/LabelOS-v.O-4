@@ -1,0 +1,17 @@
+# Nixpacks configuration for LabelOS Frontend
+# Used by Railway for automatic builds
+
+[phases.setup]
+nixPkgs = ["nodejs-18_x", "yarn"]
+
+[phases.install]
+cmds = ["yarn install --frozen-lockfile"]
+
+[phases.build]
+cmds = ["yarn build"]
+
+[start]
+cmd = "npx serve -s build -l ${PORT:-3000}"
+
+[variables]
+NODE_ENV = "production"
