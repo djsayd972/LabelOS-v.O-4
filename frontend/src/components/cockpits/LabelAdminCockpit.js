@@ -76,6 +76,8 @@ export const LabelAdminCockpit = ({ user }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    let isMounted = true;
+    
     const fetchData = async () => {
       if (!token) return;
       
@@ -84,6 +86,8 @@ export const LabelAdminCockpit = ({ user }) => {
         const releasesRes = await fetch(`${API_URL}/api/pms/releases`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
+
+        if (!isMounted) return;
 
         if (releasesRes.ok) {
           const data = await releasesRes.json();
@@ -100,13 +104,17 @@ export const LabelAdminCockpit = ({ user }) => {
           });
         }
       } catch (err) {
-        console.error('Failed to fetch label data:', err);
+        if (isMounted) console.error('Failed to fetch label data:', err);
       } finally {
-        setLoading(false);
+        if (isMounted) setLoading(false);
       }
     };
 
     fetchData();
+    
+    return () => {
+      isMounted = false;
+    };
   }, [token]);
 
   const totalActive = pipelineStats.draft + pipelineStats.inProgress + pipelineStats.review + pipelineStats.scheduled;
