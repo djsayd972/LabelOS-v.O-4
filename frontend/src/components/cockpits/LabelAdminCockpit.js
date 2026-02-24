@@ -158,6 +158,26 @@ export const LabelAdminCockpit = ({ user }) => {
           <p>Pipeline de releases et gestion d'équipe</p>
         </div>
         <div className="header-right">
+          {/* Real-time indicator */}
+          {isConnected && (
+            <div 
+              className="realtime-badge"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '6px 12px',
+                background: realtimeUpdate ? 'rgba(34, 197, 94, 0.15)' : 'rgba(34, 197, 94, 0.08)',
+                borderRadius: '20px',
+                fontSize: '12px',
+                color: '#22c55e',
+                transition: 'all 0.3s ease'
+              }}
+            >
+              <Zap size={14} style={{ animation: realtimeUpdate ? 'pulse 0.5s ease' : 'none' }} />
+              <span>Temps réel</span>
+            </div>
+          )}
           <button className="btn-primary-sm" onClick={() => navigate('/dsp-ops')}>
             <Music size={18} /> Nouvelle Release
           </button>
