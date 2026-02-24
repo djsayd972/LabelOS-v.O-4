@@ -1,20 +1,25 @@
-/* ============== CYBER THEME VARIABLES ============== */
+/* ============== LABELOS LIGHT THEME ============== */
+/* Variables now imported from tokens.css via index.css */
+/* These are fallbacks that reference tokens.css variables */
 :root {
-  --bg-primary: #050B12;
-  --bg-secondary: #0A1520;
-  --bg-card: #0C1824;
-  --bg-card-hover: #0F1E2E;
-  --border-color: #1A3A4A;
-  --border-glow: #00E0C6;
-  --text-primary: #E8F4F8;
-  --text-secondary: #7BA3B8;
-  --text-muted: #4A7080;
-  --accent-cyan: #00E0C6;
-  --accent-cyan-dim: rgba(0, 224, 198, 0.15);
-  --accent-blue: #00A8E8;
-  --accent-green: #00E676;
-  --sidebar-width: 200px;
-  --header-height: 60px;
+  /* Layout */
+  --sidebar-width: 260px;
+  --header-height: 64px;
+  
+  /* Fallback references to tokens */
+  --bg-primary: var(--bg-app, #F5F5F7);
+  --bg-secondary: var(--bg-tertiary, #FAFAFA);
+  --bg-card: var(--card-bg, #FFFFFF);
+  --bg-card-hover: #FAFAFA;
+  --border-color: var(--border-default, rgba(0, 0, 0, 0.08));
+  --border-glow: var(--accent-gold, #B8973A);
+  --text-primary: var(--fg-primary, #1D1D1F);
+  --text-secondary: var(--fg-secondary, #6E6E73);
+  --text-muted: var(--fg-tertiary, #AEAEB2);
+  --accent-cyan: var(--accent-gold, #B8973A);
+  --accent-cyan-dim: var(--accent-gold-light, rgba(184, 151, 58, 0.1));
+  --accent-blue: #007AFF;
+  --accent-green: var(--color-status-success, #34C759);
 }
 
 /* ============== RTL SUPPORT ============== */
