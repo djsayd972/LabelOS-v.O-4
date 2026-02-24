@@ -1,6 +1,7 @@
 # DSP Ops Module for LabelOS v1
 # Phase C: DSP Advanced - Releases, Tracks, QC, Export Workflow (JTV Connector v1)
 # Strict workspace isolation, RBAC enforcement, audit logging
+# Enhanced with: ISRC auto-generation, Audio validation, DDEX ERN 4.3
 
 from fastapi import APIRouter, HTTPException, Depends, Request, UploadFile, File, Form, Query
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
@@ -17,6 +18,15 @@ import tempfile
 import shutil
 from xml.etree.ElementTree import Element, SubElement, tostring
 from xml.dom import minidom
+
+# Import enhanced services
+try:
+    from services.isrc_generator import create_isrc_generator
+    from services.audio_validator import validate_audio, get_audio_specs
+    from services.ddex_generator import create_ddex_generator
+    ENHANCED_SERVICES = True
+except ImportError:
+    ENHANCED_SERVICES = False
 
 dsp_ops_router = APIRouter(prefix="/api/dsp-ops", tags=["dsp-ops"])
 security = HTTPBearer(auto_error=False)
