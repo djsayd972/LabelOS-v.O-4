@@ -841,6 +841,10 @@ app.include_router(executive_router)
 app.include_router(risk_router)
 app.include_router(simulation_router)
 
+# Include Music News Feed Aggregator
+from music_news import router as music_news_router
+app.include_router(music_news_router)
+
 # Include Phase 13: Enterprise Hardening - Crypto Ledger
 ledger_router, _ = create_ledger_routes(db)
 app.include_router(ledger_router)
