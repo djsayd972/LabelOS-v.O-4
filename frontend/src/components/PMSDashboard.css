@@ -84,7 +84,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  color: #fff;
+  color: var(--text-primary, #1D1D1F);
 }
 
 .header-left h1 {
@@ -98,7 +98,7 @@
 }
 
 .count-badge {
-  background: rgba(184, 151, 58, 0.2);
+  background: var(--accent-gold-light, rgba(184, 151, 58, 0.15));
   color: var(--accent-gold, #B8973A);
   padding: 4px 12px;
   border-radius: 20px;
@@ -107,8 +107,8 @@
 }
 
 .count-badge.alert {
-  background: rgba(255, 82, 82, 0.2);
-  color: #ff5252;
+  background: var(--color-status-error-bg, rgba(255, 59, 48, 0.1));
+  color: var(--color-status-error, #FF3B30);
 }
 
 .header-actions {
@@ -122,24 +122,23 @@
   align-items: center;
   gap: 8px;
   padding: 10px 20px;
-  background: linear-gradient(135deg, var(--accent-gold, #B8973A), #00B4A0);
+  background: var(--btn-cta-bg, #B8973A);
   border: none;
-  border-radius: 8px;
-  color: var(--bg-primary, #F5F5F7);
+  border-radius: 100px;
+  color: var(--btn-cta-text, #FFFFFF);
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 20px rgba(184, 151, 58, 0.3);
+  background: var(--btn-cta-hover, #A6872F);
+  box-shadow: var(--shadow-gold, 0 4px 20px rgba(184, 151, 58, 0.25));
 }
 
 .btn-primary:disabled {
   opacity: 0.6;
   cursor: not-allowed;
-  transform: none;
 }
 
 .btn-secondary {
@@ -147,17 +146,17 @@
   align-items: center;
   gap: 8px;
   padding: 10px 16px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--bg-secondary, #FFFFFF);
+  border: 1px solid var(--border-default, rgba(0, 0, 0, 0.08));
   border-radius: 8px;
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--text-primary, #1D1D1F);
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(184, 151, 58, 0.3);
+  background: var(--bg-tertiary, #FAFAFA);
+  border-color: var(--accent-gold, #B8973A);
 }
 
 .btn-refresh {
@@ -166,18 +165,18 @@
   justify-content: center;
   width: 40px;
   height: 40px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--bg-secondary, #FFFFFF);
+  border: 1px solid var(--border-default, rgba(0, 0, 0, 0.08));
   border-radius: 8px;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--text-secondary, #6E6E73);
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .btn-refresh:hover {
-  background: rgba(184, 151, 58, 0.1);
+  background: var(--accent-gold-light, rgba(184, 151, 58, 0.1));
   color: var(--accent-gold, #B8973A);
-  border-color: rgba(184, 151, 58, 0.3);
+  border-color: var(--accent-gold, #B8973A);
 }
 
 .btn-cancel {
