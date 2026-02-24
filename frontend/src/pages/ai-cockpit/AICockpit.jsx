@@ -238,11 +238,11 @@ function AICockpit() {
         <TabsList className="ai-cockpit__tabs-list">
           <TabsTrigger value="orchestrator" data-testid="tab-orchestrator">
             <Brain className="w-4 h-4 mr-2" />
-            AI Orchestrator
+            Orchestrateur IA
           </TabsTrigger>
           <TabsTrigger value="kpis" data-testid="tab-kpis">
             <BarChart3 className="w-4 h-4 mr-2" />
-            KPI Dashboard
+            Tableau KPIs
           </TabsTrigger>
           <TabsTrigger value="reports" data-testid="tab-reports">
             <FileText className="w-4 h-4 mr-2" />
