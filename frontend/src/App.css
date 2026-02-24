@@ -610,7 +610,7 @@ body {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 24px;
-  margin-bottom: 24px;
+  margin-bottom: 28px;
 }
 
 /* ============== ACTIVITY FEED ============== */
@@ -623,11 +623,11 @@ body {
 .activity-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 12px;
-  background: var(--bg-secondary);
-  border-radius: 8px;
-  font-size: 13px;
+  gap: 10px;
+  padding: 14px 16px;
+  background: var(--bg-primary);
+  border-radius: 12px;
+  font-size: 14px;
   border: 1px solid transparent;
   transition: all 0.2s ease;
 }
@@ -641,13 +641,13 @@ body {
 }
 
 .activity-item.clickable:hover {
-  border-color: var(--accent-cyan);
-  background: var(--bg-card);
+  border-color: var(--border-strong, rgba(0, 0, 0, 0.12));
+  background: var(--bg-secondary);
 }
 
 .activity-user {
   font-weight: 600;
-  color: var(--accent-cyan);
+  color: var(--accent-gold, #B8973A);
 }
 
 .activity-action {
@@ -661,7 +661,7 @@ body {
 
 .activity-time {
   margin-left: auto;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-muted);
 }
 
@@ -671,7 +671,7 @@ body {
 }
 
 .chart-label {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-muted);
   margin-bottom: 12px;
 }
@@ -685,7 +685,7 @@ body {
   display: flex;
   justify-content: space-between;
   margin-top: 8px;
-  font-size: 10px;
+  font-size: 11px;
   color: var(--text-muted);
 }
 
@@ -703,20 +703,20 @@ body {
 
 .mini-table th {
   text-align: left;
-  padding: 8px 0;
-  font-size: 11px;
+  padding: 10px 0;
+  font-size: 12px;
   font-weight: 600;
   color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  text-transform: none;
+  letter-spacing: 0;
   border-bottom: 1px solid var(--border-color);
 }
 
 .mini-table td {
-  padding: 12px 0;
-  font-size: 13px;
+  padding: 14px 0;
+  font-size: 14px;
   color: var(--text-primary);
-  border-bottom: 1px solid rgba(26, 58, 74, 0.5);
+  border-bottom: 1px solid var(--border-subtle, rgba(0, 0, 0, 0.04));
 }
 
 .mini-table tr:last-child td {
@@ -729,27 +729,27 @@ body {
 }
 
 .mini-table .clickable-row:hover {
-  background: var(--bg-card-hover);
+  background: var(--bg-primary);
 }
 
 .mini-table .clickable-row:hover td {
-  color: var(--accent-cyan);
+  color: var(--accent-gold, #B8973A);
 }
 
 .empty-row {
   text-align: center;
   color: var(--text-muted);
-  padding: 24px 0 !important;
+  padding: 28px 0 !important;
 }
 
-/* ============== CYBER BUTTONS ============== */
+/* ============== BUTTONS ============== */
 .cyber-btn {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 20px;
-  border-radius: 8px;
-  font-size: 13px;
+  padding: 12px 24px;
+  border-radius: 100px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -757,26 +757,25 @@ body {
 }
 
 .cyber-btn.primary {
-  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
-  border-color: var(--accent-cyan);
-  color: var(--bg-primary);
+  background: var(--btn-primary-bg, #1D1D1F);
+  border-color: transparent;
+  color: var(--btn-primary-text, #FFFFFF);
 }
 
 .cyber-btn.primary:hover {
-  box-shadow: 0 0 20px rgba(0, 224, 198, 0.4);
-  transform: translateY(-1px);
+  background: var(--btn-primary-hover, #2D2D2F);
+  box-shadow: var(--shadow-button, 0 2px 8px rgba(0, 0, 0, 0.08));
 }
 
 .cyber-btn.secondary {
   background: transparent;
   border-color: var(--border-color);
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 
 .cyber-btn.secondary:hover {
-  background: var(--accent-cyan-dim);
-  border-color: var(--accent-cyan);
-  color: var(--accent-cyan);
+  background: rgba(0, 0, 0, 0.03);
+  border-color: var(--border-strong, rgba(0, 0, 0, 0.12));
 }
 
 /* ============== DATA TABLE ============== */
