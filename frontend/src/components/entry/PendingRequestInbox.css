@@ -48,19 +48,19 @@
 }
 
 .inbox-title svg {
-  color: #00E0C6;
+  color: var(--accent-gold, #B8973A);
 }
 
 .inbox-title h2 {
   font-size: 1.1rem;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--text-primary, #1D1D1F);
   margin: 0;
 }
 
 .request-count {
-  background: #00E0C6;
-  color: #0a0a0f;
+  background: var(--accent-gold, #B8973A);
+  color: var(--bg-primary, #F5F5F7);
   font-size: 0.75rem;
   font-weight: 700;
   padding: 0.2rem 0.6rem;
@@ -79,7 +79,7 @@
 
 .refresh-btn:hover {
   background: rgba(255, 255, 255, 0.1);
-  color: #00E0C6;
+  color: var(--accent-gold, #B8973A);
 }
 
 /* ============== REQUESTS LIST ============== */
@@ -99,8 +99,8 @@
 }
 
 .request-card:hover {
-  border-color: rgba(0, 224, 198, 0.2);
-  background: rgba(0, 224, 198, 0.03);
+  border-color: rgba(184, 151, 58, 0.2);
+  background: rgba(184, 151, 58, 0.03);
 }
 
 .request-header {
@@ -131,7 +131,7 @@
 .request-info h4 {
   font-size: 1rem;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--text-primary, #1D1D1F);
   margin-bottom: 0.25rem;
 }
 
@@ -202,14 +202,14 @@
 }
 
 .btn-approve {
-  background: rgba(0, 224, 198, 0.1);
-  border: 1px solid rgba(0, 224, 198, 0.3);
-  color: #00E0C6;
+  background: rgba(184, 151, 58, 0.1);
+  border: 1px solid rgba(184, 151, 58, 0.3);
+  color: var(--accent-gold, #B8973A);
 }
 
 .btn-approve:hover:not(:disabled) {
-  background: rgba(0, 224, 198, 0.2);
-  border-color: #00E0C6;
+  background: rgba(184, 151, 58, 0.2);
+  border-color: var(--accent-gold, #B8973A);
 }
 
 .btn-reject {
@@ -275,7 +275,7 @@
 
 .modal-content.approval-result {
   background: rgba(20, 20, 30, 0.98);
-  border: 1px solid rgba(0, 224, 198, 0.2);
+  border: 1px solid rgba(184, 151, 58, 0.2);
   border-radius: 20px;
   padding: 2rem;
   max-width: 480px;
@@ -294,14 +294,14 @@
 }
 
 .approval-result .result-icon.success {
-  background: rgba(0, 224, 198, 0.1);
-  color: #00E0C6;
+  background: rgba(184, 151, 58, 0.1);
+  color: var(--accent-gold, #B8973A);
 }
 
 .approval-result h3 {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--text-primary, #1D1D1F);
   margin-bottom: 0.5rem;
 }
 
@@ -324,7 +324,7 @@
 .activation-url-box code {
   flex: 1;
   font-size: 0.75rem;
-  color: #00E0C6;
+  color: var(--accent-gold, #B8973A);
   word-break: break-all;
   text-align: left;
   padding: 0.5rem;
@@ -333,8 +333,8 @@
 }
 
 .activation-url-box .copy-btn {
-  background: #00E0C6;
-  color: #0a0a0f;
+  background: var(--accent-gold, #B8973A);
+  color: var(--bg-primary, #F5F5F7);
   border: none;
   border-radius: 6px;
   padding: 0.5rem 1rem;

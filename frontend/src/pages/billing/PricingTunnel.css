@@ -3,8 +3,8 @@
 /* ==================== Base ==================== */
 .pricing-tunnel {
   min-height: 100vh;
-  background: #070a10;
-  color: #ffffff;
+  background: var(--bg-primary, #F5F5F7);
+  color: var(--text-primary, #1D1D1F);
   padding: 2rem;
   position: relative;
 }
@@ -52,16 +52,16 @@
 }
 
 .step--active .step__icon {
-  background: linear-gradient(135deg, #00E0C6, #00b8a3);
-  border-color: #00E0C6;
-  color: #070a10;
-  box-shadow: 0 0 30px rgba(0, 224, 198, 0.4);
+  background: linear-gradient(135deg, var(--accent-gold, #B8973A), #00b8a3);
+  border-color: var(--accent-gold, #B8973A);
+  color: var(--bg-primary, #F5F5F7);
+  box-shadow: 0 0 30px rgba(184, 151, 58, 0.4);
 }
 
 .step--completed .step__icon {
   background: #10b981;
   border-color: #10b981;
-  color: #ffffff;
+  color: var(--text-primary, #1D1D1F);
 }
 
 .step__label {
@@ -74,7 +74,7 @@
 
 .step--active .step__label,
 .step--completed .step__label {
-  color: #ffffff;
+  color: var(--text-primary, #1D1D1F);
 }
 
 .step__connector {
@@ -103,14 +103,14 @@
 }
 
 .pricing-tunnel__back:hover {
-  color: #00E0C6;
+  color: var(--accent-gold, #B8973A);
 }
 
 .pricing-tunnel__title {
   font-size: 2.5rem;
   font-weight: 800;
   margin: 0 0 0.75rem;
-  background: linear-gradient(135deg, #ffffff, #a0aec0);
+  background: linear-gradient(135deg, var(--text-primary, #1D1D1F), #a0aec0);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -144,8 +144,8 @@
 }
 
 .toggle-btn--active {
-  background: #00E0C6;
-  color: #070a10;
+  background: var(--accent-gold, #B8973A);
+  color: var(--bg-primary, #F5F5F7);
 }
 
 .toggle-btn__badge {
@@ -256,7 +256,7 @@
   font-size: 1.25rem;
   font-weight: 700;
   margin: 0 0 0.5rem;
-  color: #ffffff;
+  color: var(--text-primary, #1D1D1F);
 }
 
 .plan-card__desc {
@@ -278,7 +278,7 @@
 .plan-card__price {
   font-size: 2.25rem;
   font-weight: 800;
-  color: #ffffff;
+  color: var(--text-primary, #1D1D1F);
 }
 
 .plan-card__period {
@@ -334,7 +334,7 @@
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 12px;
-  color: #ffffff;
+  color: var(--text-primary, #1D1D1F);
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
@@ -401,7 +401,7 @@
 .pricing-tunnel__compare-toggle:hover {
   background: rgba(255, 255, 255, 0.03);
   border-color: rgba(255, 255, 255, 0.25);
-  color: #ffffff;
+  color: var(--text-primary, #1D1D1F);
 }
 
 .pricing-tunnel__compare-toggle svg {
@@ -449,9 +449,9 @@
 }
 
 .comparison-table .category-row td {
-  background: rgba(0, 224, 198, 0.05);
+  background: rgba(184, 151, 58, 0.05);
   font-weight: 700;
-  color: #00E0C6;
+  color: var(--accent-gold, #B8973A);
   text-align: left;
   font-size: 0.8rem;
   text-transform: uppercase;
@@ -472,7 +472,7 @@
 }
 
 .feature-value {
-  color: #ffffff;
+  color: var(--text-primary, #1D1D1F);
   font-weight: 600;
 }
 
@@ -495,7 +495,7 @@
 }
 
 .trust-item svg {
-  color: #00E0C6;
+  color: var(--accent-gold, #B8973A);
   flex-shrink: 0;
   margin-top: 2px;
 }
@@ -503,7 +503,7 @@
 .trust-item strong {
   display: block;
   font-size: 0.9rem;
-  color: #ffffff;
+  color: var(--text-primary, #1D1D1F);
   margin-bottom: 2px;
 }
 
@@ -521,7 +521,7 @@
   text-align: center;
   font-size: 1.25rem;
   margin-bottom: 1.5rem;
-  color: #ffffff;
+  color: var(--text-primary, #1D1D1F);
 }
 
 .faq-grid {
@@ -539,7 +539,7 @@
 
 .faq-item strong {
   display: block;
-  color: #ffffff;
+  color: var(--text-primary, #1D1D1F);
   margin-bottom: 8px;
   font-size: 0.95rem;
 }
@@ -564,7 +564,7 @@
 }
 
 .pricing-tunnel__footer a {
-  color: #00E0C6;
+  color: var(--accent-gold, #B8973A);
   text-decoration: none;
 }
 
@@ -586,7 +586,7 @@
   width: 48px;
   height: 48px;
   animation: spin 1s linear infinite;
-  color: #00E0C6;
+  color: var(--accent-gold, #B8973A);
 }
 
 .pricing-tunnel__processing-card,
@@ -600,14 +600,14 @@
 }
 
 .pricing-tunnel__processing-icon {
-  color: #00E0C6;
+  color: var(--accent-gold, #B8973A);
   margin-bottom: 1.5rem;
 }
 
 .pricing-tunnel__processing-card h2,
 .pricing-tunnel__success-card h2 {
   margin: 0 0 0.75rem;
-  color: #ffffff;
+  color: var(--text-primary, #1D1D1F);
 }
 
 .pricing-tunnel__processing-card p,
@@ -627,7 +627,7 @@
 .pricing-tunnel__processing-progress {
   height: 100%;
   width: 30%;
-  background: linear-gradient(90deg, #00E0C6, #00b8a3);
+  background: linear-gradient(90deg, var(--accent-gold, #B8973A), #00b8a3);
   border-radius: 2px;
   animation: progress 1.5s ease-in-out infinite;
 }
@@ -646,7 +646,7 @@
   align-items: center;
   justify-content: center;
   margin: 0 auto 1.5rem;
-  color: #ffffff;
+  color: var(--text-primary, #1D1D1F);
 }
 
 .pricing-tunnel__success-redirect {
@@ -661,7 +661,7 @@
   inset: 0;
   pointer-events: none;
   background: 
-    radial-gradient(ellipse 60% 50% at 20% 20%, rgba(0, 224, 198, 0.05) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 50% at 20% 20%, rgba(184, 151, 58, 0.05) 0%, transparent 50%),
     radial-gradient(ellipse 50% 60% at 80% 80%, rgba(245, 158, 11, 0.05) 0%, transparent 50%);
 }
 

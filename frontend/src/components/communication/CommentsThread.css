@@ -29,13 +29,13 @@
 }
 
 .thread-header svg {
-  color: #00E0C6;
+  color: var(--accent-gold, #B8973A);
 }
 
 .thread-header h3 {
   font-size: 1rem;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--text-primary, #1D1D1F);
   margin: 0;
   flex: 1;
 }
@@ -67,7 +67,7 @@
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 10px;
-  color: #ffffff;
+  color: var(--text-primary, #1D1D1F);
   font-size: 0.9rem;
   resize: none;
   transition: all 0.2s ease;
@@ -75,8 +75,8 @@
 
 .comment-input textarea:focus {
   outline: none;
-  border-color: #00E0C6;
-  background: rgba(0, 224, 198, 0.05);
+  border-color: var(--accent-gold, #B8973A);
+  background: rgba(184, 151, 58, 0.05);
 }
 
 .comment-input textarea::placeholder {
@@ -87,9 +87,9 @@
   width: 44px;
   height: 44px;
   border-radius: 10px;
-  background: #00E0C6;
+  background: var(--accent-gold, #B8973A);
   border: none;
-  color: #0a0a0f;
+  color: var(--bg-primary, #F5F5F7);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -181,7 +181,7 @@
 .author-name {
   font-weight: 600;
   font-size: 0.9rem;
-  color: #ffffff;
+  color: var(--text-primary, #1D1D1F);
 }
 
 .comment-time {
@@ -213,7 +213,7 @@
 }
 
 .menu-btn:hover {
-  color: #ffffff;
+  color: var(--text-primary, #1D1D1F);
   background: rgba(255, 255, 255, 0.1);
 }
 
@@ -285,7 +285,7 @@
 }
 
 .action-btn:hover {
-  color: #00E0C6;
+  color: var(--accent-gold, #B8973A);
 }
 
 /* ============== REPLY FORM ============== */
@@ -345,7 +345,7 @@
 .modal-header h4 {
   font-size: 1.1rem;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--text-primary, #1D1D1F);
   margin: 0;
 }
 
@@ -363,7 +363,7 @@
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 10px;
-  color: #ffffff;
+  color: var(--text-primary, #1D1D1F);
   font-size: 0.95rem;
   resize: vertical;
   min-height: 100px;
@@ -372,7 +372,7 @@
 
 .edit-form textarea:focus {
   outline: none;
-  border-color: #00E0C6;
+  border-color: var(--accent-gold, #B8973A);
 }
 
 .edit-actions {
@@ -398,10 +398,10 @@
 
 .btn-save {
   padding: 0.625rem 1.25rem;
-  background: #00E0C6;
+  background: var(--accent-gold, #B8973A);
   border: none;
   border-radius: 8px;
-  color: #0a0a0f;
+  color: var(--bg-primary, #F5F5F7);
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
