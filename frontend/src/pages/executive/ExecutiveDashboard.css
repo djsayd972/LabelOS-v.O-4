@@ -326,7 +326,7 @@
   width: 120px;
   height: 120px;
   border-radius: 50%;
-  background: var(--background);
+  background: #12121a;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -341,13 +341,13 @@
 
 .risk-score-label {
   font-size: 14px;
-  color: var(--muted-foreground);
+  color: #8080a0;
 }
 
 .risk-breakdown h4 {
   margin-bottom: 12px;
   font-size: 14px;
-  color: var(--muted-foreground);
+  color: #a0a0b0;
 }
 
 .risk-categories {
@@ -361,9 +361,10 @@
   align-items: center;
   gap: 8px;
   padding: 8px 12px;
-  background: var(--muted);
+  background: #1e1e2a;
   border-radius: 8px;
   font-size: 13px;
+  color: #e0e0e8;
 }
 
 .risk-list {
