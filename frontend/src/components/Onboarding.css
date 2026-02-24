@@ -7,15 +7,15 @@
   align-items: center;
   justify-content: center;
   min-height: 100vh;
-  background: #0a0f14;
+  background: var(--bg-primary, #F5F5F7);
   gap: 16px;
-  color: #8b9cb3;
+  color: var(--text-secondary, #6E6E73);
 }
 
 /* ============== MAIN WIZARD CONTAINER ============== */
 .onboarding-wizard {
   min-height: 100vh;
-  background: #0a0f14;
+  background: var(--bg-primary, #F5F5F7);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -36,8 +36,8 @@
   position: absolute;
   inset: 0;
   background-image: 
-    linear-gradient(rgba(0, 224, 198, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 224, 198, 0.03) 1px, transparent 1px);
+    linear-gradient(var(--accent-gold-light, rgba(184, 151, 58, 0.03)) 1px, transparent 1px),
+    linear-gradient(90deg, var(--accent-gold-light, rgba(184, 151, 58, 0.03)) 1px, transparent 1px);
   background-size: 50px 50px;
   opacity: 0.5;
 }
@@ -60,22 +60,22 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: #1a2332;
-  border: 2px solid #2a3a4a;
+  background: var(--bg-secondary, #FFFFFF);
+  border: 2px solid var(--border-default, rgba(0, 0, 0, 0.08));
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 14px;
   font-weight: 600;
-  color: #8b9cb3;
+  color: var(--text-secondary, #6E6E73);
   transition: all 0.3s ease;
 }
 
 .progress-step.active .progress-dot {
-  background: linear-gradient(135deg, #00E0C6, #00BFFF);
-  border-color: #00E0C6;
-  color: #0a0f14;
-  box-shadow: 0 0 20px rgba(0, 224, 198, 0.3);
+  background: var(--accent-gold, #B8973A);
+  border-color: var(--accent-gold, #B8973A);
+  color: var(--text-inverse, #FFFFFF);
+  box-shadow: var(--shadow-gold, 0 4px 20px rgba(184, 151, 58, 0.25));
 }
 
 .progress-step.completed .progress-dot {
