@@ -56,7 +56,7 @@
   width: 90px;
   height: 90px;
   border-radius: 50%;
-  background: var(--background);
+  background: #12121a;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -66,11 +66,12 @@
 .score-value {
   font-size: 32px;
   font-weight: 800;
+  color: #ffffff;
 }
 
 .score-label {
   font-size: 11px;
-  color: var(--muted-foreground);
+  color: #8080a0;
   text-transform: uppercase;
 }
 
