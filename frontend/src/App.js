@@ -1409,8 +1409,11 @@ const AppWithAuth = () => {
           <WebSocketProvider>
             <WorkspaceModeProvider>
               <AppRoutes />
-              <CookieBanner />
-              <GlobalAIChat />
+              {/* Floating elements wrapped in stable container to prevent removeChild errors */}
+              <div id="floating-elements" key="floating-elements">
+                <CookieBanner key="cookie-banner" />
+                <GlobalAIChat key="global-ai-chat" />
+              </div>
             </WorkspaceModeProvider>
           </WebSocketProvider>
         </AuthProvider>
