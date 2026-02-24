@@ -13,7 +13,7 @@
   align-items: center;
   margin-bottom: 2rem;
   padding-bottom: 1.5rem;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
+  border-bottom: 1px solid var(--border-default, rgba(0, 0, 0, 0.08));
 }
 
 .lcx-header .header-content {
@@ -23,26 +23,26 @@
 }
 
 .lcx-header .header-icon {
-  color: #00d4aa;
+  color: var(--accent-gold, #B8973A);
 }
 
 .lcx-header h1 {
   font-size: 1.75rem;
   font-weight: 600;
   margin: 0;
-  color: #fff;
+  color: var(--text-primary, #1D1D1F);
 }
 
 .lcx-header p {
   margin: 0.25rem 0 0 0;
-  color: rgba(255,255,255,0.6);
+  color: var(--text-secondary, #6E6E73);
   font-size: 0.9rem;
 }
 
 /* Form Panel */
 .lcx-form-panel {
-  background: linear-gradient(135deg, rgba(0,212,170,0.1), rgba(0,184,148,0.05));
-  border: 1px solid rgba(0,212,170,0.3);
+  background: var(--accent-gold-light, rgba(184, 151, 58, 0.08));
+  border: 1px solid var(--accent-gold, #B8973A);
   border-radius: 12px;
   padding: 1.5rem;
   margin-bottom: 2rem;
@@ -51,7 +51,7 @@
 .lcx-form-panel h2 {
   margin: 0 0 1.5rem 0;
   font-size: 1.25rem;
-  color: #00d4aa;
+  color: var(--accent-gold, #B8973A);
 }
 
 .form-group {
@@ -62,7 +62,7 @@
   display: block;
   margin-bottom: 0.5rem;
   font-weight: 500;
-  color: rgba(255,255,255,0.9);
+  color: var(--text-primary, #1D1D1F);
 }
 
 .form-group.checkbox label {
@@ -75,7 +75,7 @@
 .form-group.checkbox input {
   width: 18px;
   height: 18px;
-  accent-color: #00d4aa;
+  accent-color: var(--accent-gold, #B8973A);
 }
 
 /* Type Grid */
