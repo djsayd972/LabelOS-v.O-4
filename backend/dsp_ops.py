@@ -719,6 +719,13 @@ def create_dsp_ops_routes(db, audit_logger, rbac_checker, file_handler):
     qc_engine = QCEngine(db)
     jtv_connector = JTVConnector(db, file_handler, audit_logger)
     
+    # Initialize enhanced services
+    isrc_generator = None
+    ddex_gen = None
+    if ENHANCED_SERVICES:
+        isrc_generator = create_isrc_generator(db)
+        ddex_gen = create_ddex_generator(sender_name="LabelOS")
+    
     async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(security)):
         if not credentials:
             raise HTTPException(status_code=401, detail="Authentication required")
@@ -729,6 +736,190 @@ def create_dsp_ops_routes(db, audit_logger, rbac_checker, file_handler):
         if not user:
             raise HTTPException(status_code=401, detail="User not found")
         return user
+    
+    # ============== ISRC GENERATION ==============
+    
+    @dsp_ops_router.post("/isrc/generate")
+    async def generate_isrc(
+        request: Request,
+        track_id: Optional[str] = None,
+        user: dict = Depends(get_current_user)
+    ):
+        """Generate a new ISRC code"""
+        if not isrc_generator:
+            raise HTTPException(status_code=503, detail="ISRC generator not available")
+        
+        isrc = await isrc_generator.generate(
+            workspace_id=user["tenant_id"],
+            track_id=track_id
+        )
+        
+        return {
+            "isrc": isrc,
+            "formatted": f"{isrc[:2]}_{isrc[3:6]}_{isrc[7:9]}_{isrc[10:]}",
+            "track_id": track_id
+        }
+    
+    @dsp_ops_router.get("/isrc/stats")
+    async def get_isrc_stats(
+        request: Request,
+        user: dict = Depends(get_current_user)
+    ):
+        """Get ISRC generation statistics"""
+        if not isrc_generator:
+            raise HTTPException(status_code=503, detail="ISRC generator not available")
+        
+        return await isrc_generator.get_stats(user["tenant_id"])
+    
+    @dsp_ops_router.post("/isrc/validate")
+    async def validate_isrc(
+        request: Request,
+        isrc: str,
+        user: dict = Depends(get_current_user)
+    ):
+        """Validate an ISRC code"""
+        if not isrc_generator:
+            raise HTTPException(status_code=503, detail="ISRC generator not available")
+        
+        is_valid, error = await isrc_generator.validate(isrc)
+        is_unique = await isrc_generator.is_unique(isrc, user["tenant_id"])
+        
+        return {
+            "isrc": isrc,
+            "is_valid": is_valid,
+            "is_unique": is_unique,
+            "error": error if not is_valid else None
+        }
+    
+    # ============== AUDIO VALIDATION ==============
+    
+    @dsp_ops_router.post("/audio/validate")
+    async def validate_audio_file(
+        request: Request,
+        file: UploadFile = File(...),
+        user: dict = Depends(get_current_user)
+    ):
+        """Validate audio file for DSP distribution requirements"""
+        if not ENHANCED_SERVICES:
+            raise HTTPException(status_code=503, detail="Audio validator not available")
+        
+        # Read file
+        file_data = await file.read()
+        
+        # Validate
+        result = validate_audio(file_data, file.filename, strict=True)
+        
+        return {
+            "filename": file.filename,
+            "file_size": len(file_data),
+            **result.to_dict()
+        }
+    
+    # ============== DDEX EXPORT ==============
+    
+    @dsp_ops_router.post("/releases/{release_id}/export/ddex")
+    async def export_ddex_ern(
+        request: Request,
+        release_id: str,
+        recipient: str = Query("DSP", description="Recipient DSP name"),
+        territories: str = Query("Worldwide", description="Comma-separated territory codes"),
+        user: dict = Depends(get_current_user)
+    ):
+        """Export release as complete DDEX ERN 4.3 XML (Spotify/Apple Music compatible)"""
+        if not ddex_gen:
+            raise HTTPException(status_code=503, detail="DDEX generator not available")
+        
+        # Get release
+        release_query = access_checker.build_query_filter(user, {"id": release_id})
+        release = await db.releases.find_one(release_query, {"_id": 0})
+        
+        if not release:
+            raise HTTPException(status_code=404, detail="Release not found")
+        
+        # Get tracks
+        tracks = await db.tracks.find({
+            "workspace_id": user["tenant_id"],
+            "release_id": release_id
+        }, {"_id": 0}).sort("track_number", 1).to_list(100)
+        
+        if not tracks:
+            raise HTTPException(status_code=400, detail="Release has no tracks")
+        
+        # Get artist
+        artist = await db.artists.find_one({"id": release.get("artist_id")}, {"_id": 0})
+        if not artist:
+            artist = {"id": "1", "stage_name": "Unknown Artist", "name": "Unknown"}
+        
+        # Get label/workspace info
+        label = {"id": user["tenant_id"], "name": "LabelOS"}
+        
+        # Validate data
+        validation = ddex_gen.validate_release_data(release, tracks)
+        if not validation["is_valid"]:
+            raise HTTPException(
+                status_code=400,
+                detail={
+                    "message": "Release data incomplete for DDEX export",
+                    "errors": validation["errors"],
+                    "warnings": validation["warnings"]
+                }
+            )
+        
+        # Parse territories
+        territory_list = [t.strip() for t in territories.split(",")]
+        
+        # Generate DDEX XML
+        ddex_xml = ddex_gen.generate(
+            release=release,
+            tracks=tracks,
+            artist=artist,
+            label=label,
+            recipient=recipient,
+            territories=territory_list
+        )
+        
+        # Return as downloadable XML
+        filename = f"DDEX_ERN_{release['title'].replace(' ', '_')}_{datetime.now().strftime('%Y%m%d')}.xml"
+        
+        return StreamingResponse(
+            iter([ddex_xml]),
+            media_type="application/xml",
+            headers={
+                "Content-Disposition": f'attachment; filename="{filename}"'
+            }
+        )
+    
+    @dsp_ops_router.get("/releases/{release_id}/ddex/validate")
+    async def validate_ddex_data(
+        request: Request,
+        release_id: str,
+        user: dict = Depends(get_current_user)
+    ):
+        """Validate release data for DDEX compliance"""
+        if not ddex_gen:
+            raise HTTPException(status_code=503, detail="DDEX generator not available")
+        
+        # Get release
+        release_query = access_checker.build_query_filter(user, {"id": release_id})
+        release = await db.releases.find_one(release_query, {"_id": 0})
+        
+        if not release:
+            raise HTTPException(status_code=404, detail="Release not found")
+        
+        # Get tracks
+        tracks = await db.tracks.find({
+            "workspace_id": user["tenant_id"],
+            "release_id": release_id
+        }, {"_id": 0}).to_list(100)
+        
+        # Validate
+        validation = ddex_gen.validate_release_data(release, tracks)
+        
+        return {
+            "release_id": release_id,
+            "release_title": release.get("title"),
+            **validation
+        }
     
     # ============== RELEASES CRUD ==============
     
