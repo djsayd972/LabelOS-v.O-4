@@ -108,28 +108,28 @@
   display: block;
   margin-bottom: 0.5rem;
   font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--text-secondary, #6E6E73);
 }
 
 .form-group input {
   width: 100%;
   padding: 0.875rem 1rem;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--input-bg, #FFFFFF);
+  border: 1px solid var(--input-border, rgba(0, 0, 0, 0.08));
   border-radius: 8px;
-  color: white;
+  color: var(--text-primary, #1D1D1F);
   font-size: 1rem;
   transition: all 0.2s ease;
 }
 
 .form-group input:focus {
   outline: none;
-  border-color: #00e0c6;
-  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--accent-gold, #B8973A);
+  box-shadow: 0 0 0 3px var(--accent-gold-light, rgba(184, 151, 58, 0.1));
 }
 
 .form-group input::placeholder {
-  color: rgba(255, 255, 255, 0.3);
+  color: var(--text-tertiary, #AEAEB2);
 }
 
 .char-count {
@@ -137,7 +137,7 @@
   right: 12px;
   bottom: 12px;
   font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.3);
+  color: var(--text-tertiary, #AEAEB2);
 }
 
 .create-btn {
@@ -146,11 +146,11 @@
   align-items: center;
   justify-content: center;
   gap: 0.75rem;
-  background: linear-gradient(135deg, #00e0c6, #7c4dff);
+  background: var(--btn-cta-bg, #B8973A);
   border: none;
-  color: white;
+  color: var(--btn-cta-text, #FFFFFF);
   padding: 1rem;
-  border-radius: 8px;
+  border-radius: 100px;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
@@ -158,8 +158,8 @@
 }
 
 .create-btn:hover:not(:disabled) {
-  opacity: 0.9;
-  transform: scale(1.02);
+  background: var(--btn-cta-hover, #A6872F);
+  box-shadow: var(--shadow-gold, 0 4px 20px rgba(184, 151, 58, 0.25));
 }
 
 .create-btn:disabled {
@@ -178,7 +178,7 @@
 }
 
 .create-workspace-footer p {
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--text-tertiary, #AEAEB2);
   font-size: 0.85rem;
   line-height: 1.5;
 }
