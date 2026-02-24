@@ -1147,4 +1147,93 @@ def create_pms_routes(db, audit_logger, rbac_checker):
         
         return {"members": members, "count": len(members)}
     
+    # ============== RELEASES ==============
+    
+    @pms_router.get("/releases")
+    async def get_releases(
+        request: Request,
+        status: Optional[str] = None,
+        limit: int = Query(50, ge=1, le=200),
+        skip: int = Query(0, ge=0),
+        user: dict = Depends(get_current_user)
+    ):
+        """Get releases list for the workspace"""
+        workspace_id = user["tenant_id"]
+        
+        query = {"workspace_id": workspace_id}
+        if status:
+            query["status"] = status
+        
+        releases = await db.releases.find(
+            query, {"_id": 0}
+        ).sort("release_date", -1).skip(skip).limit(limit).to_list(limit)
+        
+        total = await db.releases.count_documents(query)
+        
+        return {
+            "releases": releases,
+            "total": total,
+            "limit": limit,
+            "skip": skip
+        }
+    
+    @pms_router.post("/releases")
+    async def create_release(
+        request: Request,
+        user: dict = Depends(get_current_user)
+    ):
+        """Create a new release"""
+        data = await request.json()
+        workspace_id = user["tenant_id"]
+        
+        release = {
+            "id": str(uuid.uuid4()),
+            "workspace_id": workspace_id,
+            "title": data.get("title", "Nouvelle Release"),
+            "artist_id": data.get("artist_id"),
+            "artist_name": data.get("artist_name", ""),
+            "type": data.get("type", "single"),
+            "status": "DRAFT",
+            "release_date": data.get("release_date"),
+            "genre": data.get("genre", ""),
+            "upc": data.get("upc", ""),
+            "label": data.get("label", ""),
+            "created_at": datetime.now(timezone.utc).isoformat(),
+            "created_by": user["id"],
+            "updated_at": datetime.now(timezone.utc).isoformat()
+        }
+        
+        await db.releases.insert_one(release)
+        
+        # Log audit
+        await audit_logger.log(
+            workspace_id=workspace_id,
+            user_id=user["id"],
+            action="release.create",
+            entity_type="release",
+            entity_id=release["id"],
+            details={"title": release["title"]}
+        )
+        
+        return {"release": release, "message": "Release créée avec succès"}
+    
+    @pms_router.get("/releases/{release_id}")
+    async def get_release(
+        request: Request,
+        release_id: str,
+        user: dict = Depends(get_current_user)
+    ):
+        """Get a specific release"""
+        workspace_id = user["tenant_id"]
+        
+        release = await db.releases.find_one(
+            {"id": release_id, "workspace_id": workspace_id},
+            {"_id": 0}
+        )
+        
+        if not release:
+            raise HTTPException(status_code=404, detail="Release non trouvée")
+        
+        return release
+    
     return pms_router
