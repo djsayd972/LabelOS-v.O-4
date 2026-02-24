@@ -565,6 +565,13 @@ def create_pms_routes(db, audit_logger, rbac_checker):
             diff=task
         )
         
+        # Real-time broadcast
+        if REALTIME_ENABLED:
+            try:
+                await broadcast_task_update(task_id, "created", task, user["tenant_id"])
+            except Exception as e:
+                pass  # Don't fail on broadcast error
+        
         return TaskResponse(
             id=task_id,
             workspace_id=user["tenant_id"],
