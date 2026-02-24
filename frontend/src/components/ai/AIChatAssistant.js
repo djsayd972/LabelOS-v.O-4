@@ -421,9 +421,20 @@ export const AIChatAssistant = ({
 // Global floating chat wrapper (for App.js)
 export const GlobalAIChat = () => {
   const { isAuthenticated, token } = useAuth();
+  const [shouldRender, setShouldRender] = useState(false);
+  
+  // Delay rendering to avoid hydration issues
+  useEffect(() => {
+    if (isAuthenticated && token) {
+      const timer = setTimeout(() => setShouldRender(true), 100);
+      return () => clearTimeout(timer);
+    } else {
+      setShouldRender(false);
+    }
+  }, [isAuthenticated, token]);
   
   // Only show for authenticated users
-  if (!isAuthenticated || !token) {
+  if (!shouldRender) {
     return null;
   }
   
