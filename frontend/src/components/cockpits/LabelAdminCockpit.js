@@ -1,17 +1,19 @@
 // LabelOS V3 - Label Admin Cockpit
 // Release pipeline, planning, approvals, team
 // Phase 6: Integrated with Communication Core
+// Phase 7: Real-time synchronization
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../Auth';
 import { CockpitAssistantV2 } from './CockpitAssistantV2';
 import { CommunicationFeed } from '../communication/CommunicationFeed';
 import MusicNewsWidget from '../dashboard/MusicNewsWidget';
+import { useWebSocket } from '../WebSocketContext';
 import './CockpitAssistantV2.css';
 import { 
   Music, Calendar, Users, CheckSquare, Clock, TrendingUp,
-  Play, Pause, AlertCircle, ArrowRight, FolderKanban
+  Play, Pause, AlertCircle, ArrowRight, FolderKanban, Zap
 } from 'lucide-react';
 import './CockpitStyles.css';
 
