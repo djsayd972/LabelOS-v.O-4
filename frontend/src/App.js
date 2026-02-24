@@ -365,7 +365,7 @@ const Sidebar = () => {
             data-testid="nav-executive"
           >
             <Target size={18} />
-            <span>Intelligence Stratégique</span>
+            <span>Stratégie & Risques</span>
           </NavLink>
         )}
         
@@ -377,7 +377,7 @@ const Sidebar = () => {
             data-testid="nav-ai-center"
           >
             <Brain size={18} />
-            <span>Centre IA</span>
+            <span>Assistant IA</span>
           </NavLink>
         )}
         
