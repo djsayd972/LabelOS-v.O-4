@@ -1164,19 +1164,22 @@ body {
 
 @media (max-width: 768px) {
   .sidebar {
-    width: 60px;
+    width: 72px;
   }
   .sidebar .logo-text,
   .sidebar .nav-item span {
     display: none;
   }
   .main-wrapper {
-    margin-left: 60px;
+    margin-left: 72px;
   }
   .stats-row {
     grid-template-columns: 1fr;
   }
   .form-grid {
     grid-template-columns: 1fr;
+  }
+  .main-content {
+    padding: 20px;
   }
 }
