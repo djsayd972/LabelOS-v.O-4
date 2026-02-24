@@ -125,14 +125,14 @@
 }
 
 .ai-orchestrator__response-card {
-  background: var(--card);
-  border: 1px solid var(--border);
+  background: #16161f;
+  border: 1px solid #2a2a3a;
 }
 
 .ai-orchestrator__response-content {
   font-size: 15px;
   line-height: 1.7;
-  color: var(--foreground);
+  color: #e0e0e8;
 }
 
 .ai-orchestrator__response-content p {
