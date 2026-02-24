@@ -305,6 +305,10 @@ export const translations = {
       billing: "Facturation",
       logout: "Déconnexion",
       profile: "Profil",
+      executive: "Stratégie & Risques",
+      aiAssistant: "Assistant IA",
+      intelligence: "Intelligence",
+      operations: "Opérations",
     },
     
     dashboard: {
