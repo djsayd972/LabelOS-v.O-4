@@ -225,8 +225,8 @@
 }
 
 .kpi-category {
-  background: var(--card);
-  border: 1px solid var(--border);
+  background: #16161f;
+  border: 1px solid #2a2a3a;
 }
 
 .kpi-grid {
@@ -239,12 +239,13 @@
   padding: 16px;
   border-radius: 10px;
   border: 1px solid;
+  background: #1e1e2a;
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .kpi-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
 .kpi-card__header {
@@ -257,12 +258,13 @@
 .kpi-card__name {
   font-size: 13px;
   font-weight: 500;
-  color: var(--muted-foreground);
+  color: #a0a0b0;
 }
 
 .kpi-card__value {
   font-size: 24px;
   font-weight: 700;
+  color: #ffffff;
 }
 
 .kpi-card__change {
