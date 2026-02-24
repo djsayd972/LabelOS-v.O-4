@@ -2,13 +2,13 @@
 # Railway auto-detection for Node.js React
 
 [phases.setup]
-nixPkgs = ["nodejs-18_x"]
+nixPkgs = ["nodejs-18_x", "yarn"]
 
 [phases.install]
-cmds = ["npm install"]
+cmds = ["yarn install"]
 
 [phases.build]
-cmds = ["npm run build"]
+cmds = ["yarn build"]
 
 [start]
 cmd = "npx serve -s build -l ${PORT:-3000}"
