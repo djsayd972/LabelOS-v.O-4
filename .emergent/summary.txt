@@ -1,302 +1,183 @@
 <analysis>**original_problem_statement:**
-The user's initial goal was to build LabelOS, an enterprise SaaS platform. This has evolved into a far more ambitious long-term vision: architecting and implementing a modular, scalable AI Operating System for a music conglomerate. The user emphasizes building a nuclear power plant, not a food truck, prioritizing strategic control, standardization, and long-term value over simple features.
+The user's initial goal was to deploy the application, fix critical bugs, and perform a complete visual overhaul to a new light mode design system. The scope expanded to include clarifying navigation, resolving technical debt (untested endpoints, security issues), and adding new features like a Press Cockpit. The user then requested the implementation of an enterprise-grade architecture involving Redis and Cloudflare R2, real-time updates via WebSockets, and resolving persistent UI crashes. The most recent request focuses on completing the DSP (Digital Service Provider) pipeline by adding critical missing features.
 
-The work is divided into phases:
--   **Phase 10 (Completed):** Implement core AI systems.
--   **Phase 11 (Completed):** Implement strategic systems.
--   **Phase 12 (In Progress):** Harden the architecture to be enterprise-grade (versioning, cryptographic ledger, rate-limiting, testing, OpenAPI docs).
--   **Phase 13 (Next):** Deploy the application to a live environment (Railway).
-
-PRODUCT REQUIREMENTS: The user has requested the following features and improvements:
-1.  Connect the application to a production database (Now using Railway).
-2.  Implement carte bancaire (Stripe payments).
-3.  Add a commentaire feature in the centre de commande ia (AI command center).
-4.  Address significant technical debt, including 292 endpoints without tests.
-5.  Deploy the application to Railway.
+PRODUCT REQUIREMENTS:
+-   Fix all UI/UX bugs, including persistent crashes and theme inconsistencies.
+-   Implement the full enterprise architecture provided by the user (Redis, R2, Sentry, etc.).
+-   Complete the DSP pipeline by implementing:
+    1.  Automatic ISRC code generation.
+    2.  Server-side audio file validation (format, sample rate, bit depth).
+    3.  A complete DDEX ERN export compatible with major platforms like Spotify and Apple Music.
+-   Refine the UI/UX of the Team Maker, Approbations, and DSP pages to align with the application's overall design aesthetic.
 
 **User's preferred language**: French
 
 **what currently exists?**
-A full-stack application (React + FastAPI) connected to a Railway-hosted MongoDB instance, with all data migrated from the previous local setup. The core AI (Phase 10) and Strategic (Phase 11) systems are functionally complete. Foundational modules for enterprise-grade features (API versioning, rate-limiting, cryptographic ledger, unit tests, OpenAPI) have been created. Configuration files (, , ) for deploying both the frontend and backend to Railway have been generated and are ready for the user to use for manual deployment.
+A full-stack React/FastAPI application with a light mode UI. Key features include multiple user cockpits, a press cockpit, an AI assistant, and a foundational DSP operations module. Major bugs (404s, page-load failures, sidebar layout) have been fixed. The authentication flow has been updated to use modern, refactored pages. The application now supports real-time data synchronization via WebSockets. The foundation for an enterprise-grade architecture has been laid, with Upstash Redis connected and a placeholder service for Cloudflare R2 storage created. An API endpoint () exists to monitor these backend services. However, a persistent frontend crash ( error) remains, although it has been mitigated with a global Error Boundary.
 
 **Last working item**:
--   Last item agent was working: Preparing all necessary configuration files for a manual deployment of the full-stack application to the Railway platform. This was in response to the user's direct request after automated CLI deployment failed due to invalid tokens. The agent created Dockerfiles, Nixpacks configurations, and a deployment guide.
--   Status: FINISHED
--   Agent Testing Done: N/A
--   Which testing method agent to use? After the user completes the manual deployment on Railway, the next agent must use the  to conduct a comprehensive test of the live application across all features.
+-   Last item agent was working: The agent was beginning the implementation of three missing features for the DSP pipeline, as requested by the user. It created the basic file structure for these new services in :
+    1.   (for automatic ISRC generation)
+    2.   (for audio file validation)
+    3.   (for complete DDEX ERN export)
+    The agent had started planning how to integrate these new services into the main DSP logic file, .
+-   Status: IN PROGRESS
+-   Agent Testing Done: N
+-   Which testing method agent to use? backend testing agent. The agent should first implement the logic for each of the three services. Then, after integrating them into the  API endpoints, it must test each new functionality using  commands to verify the ISRC generation, audio validation failure/success, and DDEX XML output.
 -   User Testing Done: N
 
 **All Pending/In progress Issue list**:
--   Issue 1: **MongoDB Atlas Connection Failure (P2, BLOCKED)**
--   Issue 2: **Low Test Coverage and Technical Debt (P0, CRITICAL)**
+-   Issue 1:  **Intermittent 'removeChild' React Crash (P1)**
 
-  Issues Detail:
-  - Issue 1: 
-     - **Description**: The application fails to connect to the user-provided MongoDB Atlas URL due to an SSL/TLS certificate error (). This is a recurring issue that blocks deployment to the user's preferred Atlas infrastructure.
-     - **Attempted fixes**: The agent tried updating the connection string with  and  using , but the error persisted. The issue was bypassed by migrating to a Railway-hosted MongoDB instance.
-     - **Next debug checklist**: 
-        1. Do not attempt to fix this unless the user explicitly prioritizes it over the current Railway setup.
-        2. If requested, investigate network/firewall rules on the user's cloud environment, as it may be blocking outbound connections required for TLS certificate validation.
-        3. Guide the user to ensure their Atlas cluster's network access list allows connections from .
-     - **Why fix this issue and what will be achieved with the fix?**: Resolving this would allow deployment on the user's preferred production infrastructure.
-     - **Status**:  BLOCKED
-     - **Is recurring issue?** Y
-     - **Should Test frontend/backend/both after fix?** backend
-     - **Blocked on other issue**: Blocked on either user-side network configuration or a deeper platform issue.
-
-  - Issue 2: 
-     - **Description**: The user flagged significant technical debt, specifically highlighting that there are 292 endpoints without unit tests. The current test coverage is very low, posing a risk to application stability and future development.
-     - **Attempted fixes**: The agent set up the ============================= test session starts ==============================
-platform linux -- Python 3.11.14, pytest-9.0.2, pluggy-1.6.0
-rootdir: /app
-plugins: asyncio-1.3.0, anyio-4.12.1, cov-7.0.0
-asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
-collected 533 items / 3 errors
-
-==================================== ERRORS ====================================
-__________ ERROR collecting backend/tests/test_billing_phase8_api.py ___________
-backend/tests/test_billing_phase8_api.py:15: in <module>
-    raise ValueError("REACT_APP_BACKEND_URL environment variable not set")
-E   ValueError: REACT_APP_BACKEND_URL environment variable not set
-_____________ ERROR collecting backend/tests/test_entry_system.py ______________
-backend/tests/test_entry_system.py:15: in <module>
-    API_URL = os.environ.get('REACT_APP_BACKEND_URL', 'http://localhost:8001') + "/api"
-              ^^
-E   NameError: name 'os' is not defined
-____________ ERROR collecting backend/tests/test_entry_system_p0.py ____________
-backend/tests/test_entry_system_p0.py:11: in <module>
-    API_URL = os.environ.get('REACT_APP_BACKEND_URL', 'http://localhost:8001') + "/api"
-              ^^
-E   NameError: name 'os' is not defined
-=============================== warnings summary ===============================
-../root/.venv/lib/python3.11/site-packages/starlette/formparsers.py:12
-  /root/.venv/lib/python3.11/site-packages/starlette/formparsers.py:12: PendingDeprecationWarning: Please use `import python_multipart` instead.
-    import multipart
-
-backend/core/events.py:132
-  /app/backend/core/events.py:132: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
-    class Event(BaseModel):
-
-backend/core/audit.py:34
-  /app/backend/core/audit.py:34: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
-    class AuditEntry(BaseModel):
-
-backend/core/crypto_ledger.py:46
-  /app/backend/core/crypto_ledger.py:46: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
-    class LedgerEntry(BaseModel):
-
-backend/core/openapi_docs.py:56
-  /app/backend/core/openapi_docs.py:56: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
-    class ErrorResponse(BaseModel):
-
-backend/core/openapi_docs.py:100
-  /app/backend/core/openapi_docs.py:100: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
-    class APIKeyCreate(BaseModel):
-
-backend/core/openapi_docs.py:146
-  /app/backend/core/openapi_docs.py:146: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
-    class WebhookCreate(BaseModel):
-
-backend/core/openapi_docs.py:162
-  /app/backend/core/openapi_docs.py:162: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
-    class WebhookPayload(BaseModel):
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-ERROR backend/tests/test_billing_phase8_api.py - ValueError: REACT_APP_BACKEN...
-ERROR backend/tests/test_entry_system.py - NameError: name 'os' is not defined
-ERROR backend/tests/test_entry_system_p0.py - NameError: name 'os' is not def...
-!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
-======================== 8 warnings, 3 errors in 1.24s ========================= framework, created the  directory structure, and wrote a few initial unit tests for core components like the event bus and crypto ledger.
-     - **Next debug checklist**:
-        1.  Resume work in the  directory.
-        2.  Prioritize writing tests for the most critical modules: , , , , and .
-        3.  Use  to measure coverage and aim for an initial target of 50%, with a final goal of 80%+.
-        4.  Use  or an in-memory DB for test fixtures to ensure tests are fast and isolated.
-     - **Why fix this issue and what will be achieved with the fix?**: Increases application stability, prevents regressions, and enables safer, faster future development, fulfilling the user's requirement for a nuclear grade system.
-     - **Status**:  IN PROGRESS
-     - **Is recurring issue?** N
-     - **Should Test frontend/backend/both after fix?** backend
-     - **Blocked on other issue**: None
+Issues Detail:
+-   Issue 1:
+     -   Description: The user continues to report a frontend crash, particularly after login and during navigation. The browser console shows a . The issue appears to be related to the browser's state, as it does not occur in private/incognito mode.
+     -   Attempted fixes:
+        1.  Added  cleanup logic to over a dozen React components to prevent state updates on unmounted components.
+        2.  Implemented a global React  to catch the error and prevent the entire application from crashing, offering the user recovery options.
+        3.  Advised the user to clear their browser cache and .
+     -   Next debug checklist:
+        1.  The  is a mitigation, not a root cause fix. The crash still happens.
+        2.  Investigate components that render conditionally or use portals around the authentication and navigation flows (e.g., , , any modal dialogs).
+        3.  Attempt to reproduce the error consistently outside of private mode. Use the React Developer Tools and browser debugger to inspect the component tree and identify which DOM node is being removed prematurely.
+     -   Why fix this issue and what will be achieved with the fix?: This is a major UX issue that undermines the application's stability and professional feel. Fixing it will provide a seamless and reliable user experience.
+     -   Status:  IN PROGRESS
+     -   Is recurring issue? Y
+     -   Should Test frontend/backend/both after fix?: frontend
+     -   Blocked on other issue: None
 
 **In progress Task List**:
--   Task 1: **Complete Enterprise-Grade Architecture Hardening**
-  -   **Description**: Fully implement the five key areas identified in the architecture audit to make the system nuclear grade. The foundational files have been created.
-  -   **Where to resume**: The  file has been updated to include the new modules. The next step is to flesh out the logic within each new module and write comprehensive tests.
-  -   **What will be achieved with this?**: The application will have a retro-compatible, secure, auditable, and well-documented API, meeting the user's enterprise-grade requirements.
-  -   **Status**:  IN PROGRESS
-  -   **Should Test frontend/backend/both after fix?** backend
-  -   **Blocked on something**: None
+-   Task 1:  **Implement Missing DSP Pipeline Features (P0)**
+     -   Where to resume:
+        1.  **ISRC Service**: Implement the ISRC generation logic in . This requires creating a sequential counter (e.g., using a Redis key or a dedicated MongoDB collection) to generate codes in the  format.
+        2.  **Audio Validator**: Install a library like  or . Implement the validation logic in  to check uploaded files for format (WAV/FLAC), sample rate (>= 44.1kHz), and bit depth (>= 16-bit).
+        3.  **DDEX Service**: Implement the logic in  to generate a comprehensive ERN 4.3 XML file that is compatible with Spotify and Apple Music profiles, going beyond the current basic structure.
+        4.  **Integration**: Modify . Update the track creation endpoint to call the ISRC service, the asset upload endpoint to use the audio validator, and the export endpoint to use the new DDEX service.
+     -   What will be achieved with this?: This will complete the core functionality of the DSP pipeline, making it a robust and automated tool for digital music distribution.
+     -   Status:  IN PROGRESS
+     -   Should Test frontend/backend/both after fix?: backend
+     -   Blocked on something: None
 
 **Upcoming and Future Tasks**
 Upcoming Tasks:
-*   **P0: Validate Railway Deployment:** After the user confirms manual deployment, perform a full end-to-end test of the live application.
-*   **P1: Implement Stripe Payments:** Integrate Stripe for carte bancaire payments.
-*   **P2: Implement Comments in AI Center:** Add a commenting feature to the AI command center UI and backend.
+*   **P1: Refine UI/UX for Admin & DSP Pages:** The user stated that the design for the Team Maker, Approbations, and DSP pages is not in line with the general design. The agent needs to analyze these pages and propose/implement layout and style improvements for better consistency and user experience.
+*   **P2: Implement Full Cloudflare R2 Integration:** The existing  is a placeholder. Refactor the file upload logic (especially in ) to use this service to upload files directly to R2 buckets via pre-signed URLs.
+*   **P2: Implement Full Redis Integration:** The Redis connection is live. Now, implement the planned features: use Redis for rate-limiting on critical API endpoints, caching results of expensive database queries (e.g., dashboard KPIs), and as a locking mechanism for sensitive operations.
+*   **P2: Implement Enterprise AI Modules:** Refactor the current AI assistant calls to use the new modular structure in  for better versioning, cost monitoring, and control.
 
 Future Tasks:
-*   **P2: Implement AI Operating System - Phase 2:** Implement Redis for caching, Cloudflare R2 for storage, and SendGrid for notifications.
-*   **P3: Implement CVL Academy Module:** Integrate Vimeo and dedicated Stripe subscriptions.
-*   **P3: Strategic Data Architecture:** Design and implement a strategic data lake and standardized data pipelines.
-*   **P3: Activate Refactored Auth Pages:** Wire the new  and  into .
+*   Integrate Sentry for centralized error tracking.
+*   Implement a full observability stack (uptime monitoring, custom alerts, etc.) as outlined in the user's architecture plan.
+*   Establish a process for secret rotation and access audits.
 
 **Completed work in this session**
--   **Executive Dashboard Bugs Fixed:** Resolved  JSON serialization error in  and a boolean check error in .
--   **Role-Based Access Control Implemented:** Added Executive and Centre IA links to the sidebar with visibility conditioned on user roles.
--   **Proactive Bug Hunting:** Cleaned MongoDB collections (, ) to fix index creation errors and added preventative  projections across the backend.
--   **Database Migration to Railway:** Successfully connected to a Railway-hosted MongoDB instance and migrated over 3,700 documents from the local database.
--   **Enterprise Architecture Hardening Initiated:** Created foundational files for API Versioning (), Rate Limiting (), a Cryptographic Ledger (), and OpenAPI documentation ().
--   **Deployment Preparation:** Created , , and  configurations for both frontend and backend, along with a , to facilitate manual deployment on Railway.
+-   **Bug Fixes & Stability**:
+    -   Resolved sidebar layout and responsiveness issues.
+    -   Fixed a 404 error on the Finance page and a content loading failure on the PMS Dashboard.
+    -   Fixed a bug on the DSPOps page caused by using an incorrect  token key.
+    -   Applied  cleanup patterns across more than 10 components to mitigate race condition crashes.
+    -   Implemented a global  in React to prevent the entire UI from crashing due to unhandled errors.
+-   **Feature Implementation & Refinement**:
+    -   Added the Music Industry News widget to all user cockpits, ensuring feature consistency.
+    -   Activated the new, modern authentication pages (, ).
+    -   Converted the UI theme of the , , and  pages from dark to light mode to match the rest of the app.
+-   **Architecture & New Capabilities**:
+    -   Implemented end-to-end real-time updates using WebSockets, including backend broadcasts and frontend UI indicators.
+    -   Established the foundation for the user's specified enterprise architecture:
+        -   Successfully connected the application to an Upstash Redis instance.
+        -   Created placeholder services for Cloudflare R2 storage and a modular AI system.
+        -   Added a new health check endpoint () to monitor these backend services.
 
 **Earlier issues found/mentioned but not fixed**
-   - **Auth Page Routing:**  still points to the old authentication component. The user explicitly de-prioritized this.
-   - **Resend Email Integration:** The service is disabled pending domain verification by the user.
+- The root cause of the  error is still outstanding, as it has only been mitigated, not eliminated. It is tracked as the highest priority pending issue.
 
 **Known issue recurrence from previous fork**
-  - **Live Deployment Blocker ()**: The inability to connect to MongoDB Atlas persists and is a continuation of this recurring blocker. The issue has been bypassed by pivoting to a Railway-hosted MongoDB instance, but the root cause for Atlas remains unfixed.
-  - **Recurrence count**: 9
-  - **Status**: BLOCKED (for Atlas), WORKAROUND IN PLACE (with Railway)
+- **Sidebar layout was broken**: This issue, mentioned in the prior handoff, was fully resolved in this session by implementing a responsive and scrolling sidebar.
 
 **Code Architecture**
 
 
 **Key Technical Concepts**
--   **Database Migration:** The database was successfully migrated from a local instance to a cloud-hosted MongoDB on Railway using  and .
--   **Deployment Configuration:** Use of , , and  to prepare an application for deployment on platforms like Railway.
--   **Enterprise Architecture Patterns:**
-    -   **API Versioning:** Structuring API endpoints under a versioned path (e.g., ) to ensure backward compatibility.
-    -   **Rate Limiting:** Protecting APIs from abuse by limiting the number of requests a user can make in a given time frame.
-    -   **Cryptographic Ledger:** Creating an immutable, verifiable log of actions using cryptographic hashing and chaining (Merkle Tree concept).
+-   **React Error Boundary**: A key stability improvement using a class component with  to prevent JavaScript errors in child components from crashing the entire application.
+-   **WebSockets for Real-Time Sync**: An end-to-end real-time system with a FastAPI  broadcasting updates and a React frontend using a  and custom hooks () to update the UI instantly.
+-   ** Cleanup Pattern**: The  flag was systematically added to  hooks across the application to prevent race conditions and memory leaks by avoiding state updates on unmounted components.
+-   **Service-Oriented Backend**: New functionalities (Redis, Storage, AI) are being built as distinct services that are initialized at application startup, promoting a clean and scalable backend architecture.
+-   **CSS Theming**: Manual refactoring of several component-specific CSS files from a dark theme to a consistent light theme to align with the application's design system.
 
 **key DB schema**
-  - : 
+-   No new schema was introduced, but the implementation of the ISRC service will likely require a new MongoDB collection or a Redis key to act as a persistent counter.
 
 **changes in tech stack**
--   **Database Hosting:** Shifted from local MongoDB to cloud-hosted MongoDB on Railway.
--   **Deployment Platform:** Targeted Railway for deployment, preparing necessary config files.
+-   **Upstash Redis**: The  package was installed and integrated as the live Redis provider.
+-   **Cloudflare R2**: Planned for integration. The agent retrieved the integration playbook, and a placeholder service has been created.
 
 **All files of reference**
-*   **New Core Backend Files**: , , , 
-*   **New Test Files**: , , 
-*   **New Deployment Files**: , and , ,  in both  and  directories.
-*   **Updated Core Files**: , 
+-   **/app/backend/dsp_ops.py**: The central module for the current DSP implementation task.
+-   **/app/backend/services/dsp/**: The directory containing the new, yet-to-be-implemented services for the DSP pipeline.
+-   **/app/backend/server.py**: Key file for initializing backend services.
+-   **/app/frontend/src/components/common/ErrorBoundary.jsx**: The critical component for UI stability.
+-   **/app/frontend/src/App.js**: The main entry point for the frontend, containing routing, context providers, and the error boundary.
+-   **/app/frontend/src/pages/admin/** and **/app/frontend/src/pages/dsp/**: Contain pages that were recently fixed and re-themed.
 
 **Areas that need refactoring**:
-The user explicitly called out 292 endpoint sans test and beaucoup de dette technique. The entire application requires a significant testing and refactoring pass to improve code quality and stability, starting with the  directory.
+-   **File Uploads**: The current file upload logic needs to be refactored to use the  and upload files to Cloudflare R2 buckets, rather than relying on the server's local filesystem.
+-   **AI Logic**: The application's AI features should be migrated to use the new enterprise  structure for better monitoring and control.
+-   **Data Fetching State**: Many components still rely on local state for managing fetched data. Refactoring to use a centralized data-fetching library (like SWR or React Query) would further simplify state management and reduce boilerplate code.
 
 **key api endpoints**
-- **New Enterprise Endpoints (V1)**:
-    - : Public status check endpoint.
-    - : Internal endpoint to add an entry to the cryptographic ledger.
-    - : OpenAPI documentation for public partners.
+-   : **(NEW)** An endpoint to check the health of integrated services like Redis, Storage, and WebSockets.
+-   : The file upload endpoint that will be modified to include audio validation.
+-   : The track creation endpoint that will be modified to include automatic ISRC generation.
+-   : The export endpoint that will be modified to generate a complete DDEX XML file.
 
 **Critical Info for New Agent**
--   **USER IS DEPLOYING MANUALLY.** Your first task is to support the user post-deployment. The configuration files are in the workspace. Once the user confirms the app is live, you must perform a full test.
--   **PRIORITIES ARE CLEAR:** The user's priorities are: 1. **Deploy to Railway**, 2. **Test Endpoints**, 3. **Configure Stripe**, 4. **Apply Design System**. Stick to this order.
--   **CONTINUE ARCHITECTURE HARDENING:** The biggest pending task is to complete the nuclear grade architecture, with the highest priority on writing unit tests to address the massive technical debt.
--   **MONGODB ATLAS ISSUE IS A NO-GO (for now):** Do not attempt to fix the MongoDB Atlas SSL connection issue. The project is successfully running on Railway. Only revisit the Atlas issue if the user explicitly makes it the top priority again.
--   **COMMUNICATE IN FRENCH.**
+-   **You must communicate exclusively in French.**
+-   Your immediate P0 priority is to complete the implementation of the three DSP pipeline features: **automatic ISRC generation, audio file validation, and full DDEX export**.
+-   The  crash is a persistent P1 frontend issue. The user is aware it's likely cache-related but is still experiencing it. Be prepared to investigate further if they report it again, but do not let it block the P0 DSP task.
+-   All new development must align with the user-provided Enterprise Architecture document, prioritizing the use of Redis, Cloudflare R2, and modular services.
+-   The credentials for Upstash Redis are configured in the environment and are ready to use.
 
 **documents and test reports created in this job**
+-    (updated multiple times)
 -   
 
-**Last 10 User Messages and any pending HUMAN messages** 
-10. : Provides a Railway project token for CLI deployment. (FAILED)
-9.  : Provides a second, different Railway token. (FAILED)
-8.  : Instructs the agent to switch to Option 3 - prepare all configuration files (, , ) for a manual deployment. (IN PROGRESS)
-7.  : Provides a MongoDB Atlas password to continue testing the connection. (IN PROGRESS)
-6.  : Acknowledges the Atlas connection is pending a password and asks to audit the current architecture against enterprise standards (nuclear grade). (DONE)
-5.  : Asks what is required to fix the identified architecture gaps (versioning, ledger, rate-limiting, docs, tests). (DONE)
-4.  : Asks for the reasoning behind the agent's proposed priority order (Rate-Limit -> Versioning -> Ledger). (DONE)
-3.  : Agrees with the plan and priorities. oui. (ACKNOWLEDGED)
-2.  : Updates the MONGO_URL to a new Railway instance and provides credentials, asking to restart the backend and then address other points (credit card, comments, tech debt). (DONE)
-1.  : States a clear priority list: 1. Deploy to Railway, 2. Test Endpoints, 3. Configure Stripe, 4. Apply Design System. (ACKNOWLEDGED)
+**Last 10 User Messages and any pending HUMAN messages**
+1.  **User:** Implement the 3 missing DSP features (auto ISRC, audio validation, full DDEX). **Status: IN PROGRESS.** This is the current P0 task.
+2.  **User:** Asked for a summary of the current DSP pipeline state. **Status: Completed.**
+3.  **User:** Asked to confirm if Redis was connected or in fallback mode. **Status: Completed.**
+4.  **User:** Provided Upstash Redis credentials. **Status: Completed.** Agent configured them.
+5.  **User:** Requested Redis/Cloudflare R2 integration. **Status: In Progress.** Agent laid the foundation.
+6.  **User:** Provided a detailed Enterprise Architecture plan. **Status: Acknowledged.**
+7.  **User:** Reported the  error. **Status: In Progress.** Agent implemented mitigation.
+8.  **User:** Confirmed the crash doesn't happen in private browsing. **Status: Acknowledged.**
+9.  **User:** Reported that some pages were still dark-themed and the crash persisted after login. **Status: Partially Resolved.** Theming was fixed, crash remains.
+10. **User:** Requested design review for Team Maker/DSP pages and reported the navigation crash again. **Status: In Progress.**
 
 **Project Health Check:**
 -   **Broken**:
-    -   Deployment to the user's preferred MongoDB Atlas infrastructure is blocked due to an unresolved SSL/TLS issue.
-    -   The application is not yet deployed to any live environment.
+    -   A recurring React  error causes frontend crashes, primarily for users with potentially corrupted cache/storage. The root cause has not been eliminated.
 -   **Mocked**:
-    -   The Resend email service is integrated but disabled.
+    -   **Cloudflare R2 Integration**: The storage service is a placeholder and is not used for actual file uploads.
+    -   **Redis Features**: Redis is connected but is not yet used for its intended purposes (caching, rate-limiting, locking).
+    -   **Enterprise AI Modules**: The modular AI structure is just a set of placeholder files.
 
 **3rd Party Integrations**
--   **Stripe**: Integrated, awaiting production keys. Uses User API Key.
--   **OpenAI / Google AI**: Integrated for API calls via . Uses Emergent LLM Key.
--   **MongoDB**: Successfully connected to and migrated data to a **Railway-hosted instance**. The connection to the user's production Atlas instance is BROKEN.
--   **Railway**: Targeted for deployment. Config files are ready.
--   **Resend**: Integrated but disabled. Requires User API Key.
--   **slowapi**: Integrated for rate limiting.
+-   **Upstash Redis**: Connected and available for use.
+-   **Cloudflare R2**: Planned for integration; a placeholder service exists.
+-   **Railway**: The application's deployment platform.
+-   **Stripe**: Integrated for payments.
+-   **Resend**: Integrated for email but currently disabled (no API key).
+-   **Claude Sonnet 4.5**: Powering the AI assistant feature via .
 
 **Testing status**
-  - Testing agent used after significant changes: NO (Recent work was bug fixing and config file creation).
-  - Troubleshoot agent used after agent stuck in loop: NO
-  - Test files created: Yes, initial ============================= test session starts ==============================
-platform linux -- Python 3.11.14, pytest-9.0.2, pluggy-1.6.0
-rootdir: /app
-plugins: asyncio-1.3.0, anyio-4.12.1, cov-7.0.0
-asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
-collected 533 items / 3 errors
-
-==================================== ERRORS ====================================
-__________ ERROR collecting backend/tests/test_billing_phase8_api.py ___________
-backend/tests/test_billing_phase8_api.py:15: in <module>
-    raise ValueError("REACT_APP_BACKEND_URL environment variable not set")
-E   ValueError: REACT_APP_BACKEND_URL environment variable not set
-_____________ ERROR collecting backend/tests/test_entry_system.py ______________
-backend/tests/test_entry_system.py:15: in <module>
-    API_URL = os.environ.get('REACT_APP_BACKEND_URL', 'http://localhost:8001') + "/api"
-              ^^
-E   NameError: name 'os' is not defined
-____________ ERROR collecting backend/tests/test_entry_system_p0.py ____________
-backend/tests/test_entry_system_p0.py:11: in <module>
-    API_URL = os.environ.get('REACT_APP_BACKEND_URL', 'http://localhost:8001') + "/api"
-              ^^
-E   NameError: name 'os' is not defined
-=============================== warnings summary ===============================
-../root/.venv/lib/python3.11/site-packages/starlette/formparsers.py:12
-  /root/.venv/lib/python3.11/site-packages/starlette/formparsers.py:12: PendingDeprecationWarning: Please use `import python_multipart` instead.
-    import multipart
-
-backend/core/events.py:132
-  /app/backend/core/events.py:132: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
-    class Event(BaseModel):
-
-backend/core/audit.py:34
-  /app/backend/core/audit.py:34: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
-    class AuditEntry(BaseModel):
-
-backend/core/crypto_ledger.py:46
-  /app/backend/core/crypto_ledger.py:46: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
-    class LedgerEntry(BaseModel):
-
-backend/core/openapi_docs.py:56
-  /app/backend/core/openapi_docs.py:56: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
-    class ErrorResponse(BaseModel):
-
-backend/core/openapi_docs.py:100
-  /app/backend/core/openapi_docs.py:100: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
-    class APIKeyCreate(BaseModel):
-
-backend/core/openapi_docs.py:146
-  /app/backend/core/openapi_docs.py:146: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
-    class WebhookCreate(BaseModel):
-
-backend/core/openapi_docs.py:162
-  /app/backend/core/openapi_docs.py:162: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
-    class WebhookPayload(BaseModel):
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-ERROR backend/tests/test_billing_phase8_api.py - ValueError: REACT_APP_BACKEN...
-ERROR backend/tests/test_entry_system.py - NameError: name 'os' is not defined
-ERROR backend/tests/test_entry_system_p0.py - NameError: name 'os' is not def...
-!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
-======================== 8 warnings, 3 errors in 0.79s ========================= structure and a few unit tests are in .
-  - Known regressions: None.
+-   Testing agent used after significant changes: YES (for backend APIs after initial bug fixes).
+-   Troubleshoot agent used after agent stuck in loop: YES (failed once).
+-   Test files created: None.
+-   Known regressions: The  crash can be considered a persistent bug that has not been fully resolved.
 
 **Credentials to test flow:**
--   **Active Database**: The  in  points to the Railway instance.
 -   **Admin User**:  / 
 
 **What agent forgot to execute**
-The agent followed all recent user directives and priorities. The remaining tasks from the user's list (Stripe, comments, tech debt) are correctly queued in the Upcoming Tasks and Pending Issues sections, to be addressed after the top-priority deployment is complete.</analysis>
+-   The agent has not yet installed the required Python libraries (e.g., , , or an XML library) needed to implement the new DSP features. This must be the first step.
+-   While the agent fixed the color themes of the Team Maker and Approbations pages, it did not address the user's broader feedback on improving the overall layout and design to be more consistent. This remains an open UI/UX task.</analysis>

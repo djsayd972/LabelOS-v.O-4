@@ -161,6 +161,6 @@ AI_BUDGET_MONTHLY_LIMIT=1000
 ---
 
 ## Access URLs
-- **App**: https://sidebar-fix-19.preview.emergentagent.com
-- **API**: https://sidebar-fix-19.preview.emergentagent.com/api
+- **App**: https://dsp-pipeline.preview.emergentagent.com
+- **API**: https://dsp-pipeline.preview.emergentagent.com/api
 - **WebSocket**: wss://sidebar-fix-19.preview.emergentagent.com/ws

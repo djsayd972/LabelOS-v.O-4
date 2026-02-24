@@ -153,8 +153,8 @@ L'application est fonctionnelle et peut être déployée. Les points d'attention
 
 ## URLs
 
-- **Preview**: https://sidebar-fix-19.preview.emergentagent.com
-- **API**: https://sidebar-fix-19.preview.emergentagent.com/api
+- **Preview**: https://dsp-pipeline.preview.emergentagent.com
+- **API**: https://dsp-pipeline.preview.emergentagent.com/api
 
 ## Credentials Test
 - **Email**: label.admin@labelos.io
