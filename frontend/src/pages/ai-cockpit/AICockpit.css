@@ -3,6 +3,9 @@
   padding: 32px;
   max-width: 1400px;
   margin: 0 auto;
+  background: #0a0a0f;
+  min-height: 100vh;
+  color: #f0f0f5;
 }
 
 .ai-cockpit__header {
@@ -21,7 +24,7 @@
   gap: 12px;
   font-size: 28px;
   font-weight: 700;
-  color: var(--foreground);
+  color: #ffffff;
 }
 
 .ai-cockpit__title svg {
@@ -29,7 +32,7 @@
 }
 
 .ai-cockpit__subtitle {
-  color: var(--muted-foreground);
+  color: #a0a0b0;
   font-size: 15px;
 }
 
