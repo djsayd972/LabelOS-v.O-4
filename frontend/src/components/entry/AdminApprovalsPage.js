@@ -213,7 +213,7 @@ export const AdminApprovalsPage = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const fetchApprovals = useCallback(async () => {
+  const fetchApprovals = useCallback(async (isMounted = { current: true }) => {
     if (!token) return;
     
     setLoading(true);
@@ -222,22 +222,30 @@ export const AdminApprovalsPage = () => {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       
+      if (!isMounted.current) return;
+      
       if (!res.ok) {
         const err = await res.json();
         throw new Error(err.detail || 'Erreur de chargement');
       }
       
       const result = await res.json();
-      setData(result);
+      if (isMounted.current) {
+        setData(result);
+      }
     } catch (err) {
-      setError(err.message);
+      if (isMounted.current) setError(err.message);
     } finally {
-      setLoading(false);
+      if (isMounted.current) setLoading(false);
     }
   }, [token]);
 
   useEffect(() => {
-    fetchApprovals();
+    const isMounted = { current: true };
+    fetchApprovals(isMounted);
+    return () => {
+      isMounted.current = false;
+    };
   }, [fetchApprovals]);
 
   // Handle approve
