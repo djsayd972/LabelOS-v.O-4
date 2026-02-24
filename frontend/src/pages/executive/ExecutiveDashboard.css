@@ -196,19 +196,20 @@
 }
 
 .alert-count.total {
-  background: var(--muted);
-  border: 1px solid var(--border);
+  background: #1e1e2a;
+  border: 1px solid #3a3a4a;
 }
 
 .alert-count .count {
   display: block;
   font-size: 32px;
   font-weight: 800;
+  color: #ffffff;
 }
 
 .alert-count .label {
   font-size: 12px;
-  color: var(--muted-foreground);
+  color: #8080a0;
 }
 
 .alert-item {
@@ -218,7 +219,8 @@
   padding: 12px;
   border-radius: 8px;
   margin-bottom: 8px;
-  background: var(--muted);
+  background: #1e1e2a;
+  color: #e0e0e8;
 }
 
 .alert-item.critical {
