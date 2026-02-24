@@ -378,7 +378,7 @@ export const TeamMatrixPage = () => {
           )}
         </div>
         <div className="header-actions">
-          <button className="btn-secondary" onClick={fetchData}>
+          <button className="btn-secondary" onClick={refetchData}>
             <RefreshCw size={16} />
           </button>
           <button className="btn-secondary" onClick={expandAll}>Expand All</button>
