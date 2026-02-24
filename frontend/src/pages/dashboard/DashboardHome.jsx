@@ -10,6 +10,7 @@ import {
   CheckCircle, AlertCircle, Loader2
 } from 'lucide-react';
 import { useAuth } from '@/components/Auth';
+import MusicNewsWidget from '@/components/dashboard/MusicNewsWidget';
 import axios from 'axios';
 import './DashboardHome.css';
 
