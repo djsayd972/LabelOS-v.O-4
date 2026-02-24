@@ -9,8 +9,10 @@ import jwt
 import os
 import uuid
 
-# JWT Configuration
-JWT_SECRET = os.environ.get('JWT_SECRET', 'labelos-secret-key-change-in-production')
+# JWT Configuration - No default value to force proper configuration
+JWT_SECRET = os.environ.get('JWT_SECRET')
+if not JWT_SECRET:
+    raise RuntimeError("JWT_SECRET environment variable is required")
 JWT_ALGORITHM = "HS256"
 JWT_EXPIRATION_HOURS = 24
 
