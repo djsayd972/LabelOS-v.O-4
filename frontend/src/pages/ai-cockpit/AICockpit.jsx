@@ -49,10 +49,10 @@ const DEPARTMENT_COLORS = {
 };
 
 const STATUS_COLORS = {
-  normal: 'bg-green-500/10 text-green-500 border-green-500/20',
-  warning: 'bg-amber-500/10 text-amber-500 border-amber-500/20',
-  critical: 'bg-red-500/10 text-red-500 border-red-500/20',
-  excellent: 'bg-blue-500/10 text-blue-500 border-blue-500/20'
+  normal: 'bg-green-500/20 text-green-400 border-green-500/30',
+  warning: 'bg-amber-500/20 text-amber-300 border-amber-500/30',
+  critical: 'bg-red-500/20 text-red-400 border-red-500/30',
+  excellent: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30'
 };
 
 function AICockpit() {
