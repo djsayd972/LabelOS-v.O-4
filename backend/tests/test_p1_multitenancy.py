@@ -11,7 +11,7 @@ import pytest
 import requests
 import os
 
-BASE_URL = os.environ.get('REACT_APP_BACKEND_URL', 'https://ui-refactor-debug.preview.emergentagent.com')
+BASE_URL = os.environ.get('REACT_APP_BACKEND_URL', 'https://sidebar-fix-19.preview.emergentagent.com')
 
 # Test credentials - user with 'admin' role (NOT super_admin)
 TEST_EMAIL = "factorymaker.records@gmail.com"

@@ -106,5 +106,5 @@ Build LabelOS as a professional SaaS music label management platform with worksp
 ---
 
 ## Access URLs
-- **App**: https://ui-refactor-debug.preview.emergentagent.com
-- **API**: https://ui-refactor-debug.preview.emergentagent.com/api
+- **App**: https://sidebar-fix-19.preview.emergentagent.com
+- **API**: https://sidebar-fix-19.preview.emergentagent.com/api

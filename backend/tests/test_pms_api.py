@@ -9,7 +9,7 @@ import uuid
 import time
 
 # Use public URL from environment
-BASE_URL = os.environ.get('REACT_APP_BACKEND_URL', 'https://ui-refactor-debug.preview.emergentagent.com').rstrip('/')
+BASE_URL = os.environ.get('REACT_APP_BACKEND_URL', 'https://sidebar-fix-19.preview.emergentagent.com').rstrip('/')
 
 # Test user data
 ADMIN_EMAIL = "factorymaker.records@gmail.com"
