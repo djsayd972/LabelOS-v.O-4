@@ -66,6 +66,7 @@ const ApprovalItem = ({ item, onApprove, onReject }) => (
 export const LabelAdminCockpit = ({ user }) => {
   const navigate = useNavigate();
   const { token } = useAuth();
+  const { subscribe, isConnected } = useWebSocket();
   const [releases, setReleases] = useState([]);
   const [pipelineStats, setPipelineStats] = useState({
     draft: 0,
@@ -76,48 +77,75 @@ export const LabelAdminCockpit = ({ user }) => {
   });
   const [pendingApprovals, setPendingApprovals] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [realtimeUpdate, setRealtimeUpdate] = useState(null);
 
+  // Fetch data function (memoized for reuse)
+  const fetchData = useCallback(async () => {
+    if (!token) return;
+    
+    try {
+      const releasesRes = await fetch(`${API_URL}/api/pms/releases`, {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+
+      if (releasesRes.ok) {
+        const data = await releasesRes.json();
+        const releasesList = data.releases || [];
+        setReleases(releasesList.slice(0, 5));
+
+        setPipelineStats({
+          draft: releasesList.filter(r => r.status === 'DRAFT').length,
+          inProgress: releasesList.filter(r => r.status === 'IN_PROGRESS').length,
+          review: releasesList.filter(r => r.status === 'REVIEW').length,
+          scheduled: releasesList.filter(r => r.status === 'SCHEDULED').length,
+          released: releasesList.filter(r => r.status === 'RELEASED').length
+        });
+      }
+    } catch (err) {
+      console.error('Failed to fetch label data:', err);
+    } finally {
+      setLoading(false);
+    }
+  }, [token]);
+
+  // Initial data fetch
   useEffect(() => {
     let isMounted = true;
     
-    const fetchData = async () => {
-      if (!token) return;
-      
-      try {
-        // Fetch releases
-        const releasesRes = await fetch(`${API_URL}/api/pms/releases`, {
-          headers: { 'Authorization': `Bearer ${token}` }
-        });
-
-        if (!isMounted) return;
-
-        if (releasesRes.ok) {
-          const data = await releasesRes.json();
-          const releasesList = data.releases || [];
-          setReleases(releasesList.slice(0, 5)); // Last 5
-
-          // Calculate pipeline stats
-          setPipelineStats({
-            draft: releasesList.filter(r => r.status === 'DRAFT').length,
-            inProgress: releasesList.filter(r => r.status === 'IN_PROGRESS').length,
-            review: releasesList.filter(r => r.status === 'REVIEW').length,
-            scheduled: releasesList.filter(r => r.status === 'SCHEDULED').length,
-            released: releasesList.filter(r => r.status === 'RELEASED').length
-          });
-        }
-      } catch (err) {
-        if (isMounted) console.error('Failed to fetch label data:', err);
-      } finally {
-        if (isMounted) setLoading(false);
-      }
-    };
-
-    fetchData();
+    if (isMounted) {
+      fetchData();
+    }
     
     return () => {
       isMounted = false;
     };
-  }, [token]);
+  }, [fetchData]);
+
+  // Real-time updates subscription
+  useEffect(() => {
+    if (!isConnected) return;
+
+    // Subscribe to release updates
+    const unsubRelease = subscribe('data_update:release', (data) => {
+      console.log('[Realtime] Release update:', data.action);
+      setRealtimeUpdate({ type: 'release', action: data.action, time: Date.now() });
+      fetchData(); // Refresh data
+      
+      // Clear update indicator after 3 seconds
+      setTimeout(() => setRealtimeUpdate(null), 3000);
+    });
+
+    // Subscribe to task updates
+    const unsubTask = subscribe('data_update:task', (data) => {
+      console.log('[Realtime] Task update:', data.action);
+      setRealtimeUpdate({ type: 'task', action: data.action, time: Date.now() });
+    });
+
+    return () => {
+      if (unsubRelease) unsubRelease();
+      if (unsubTask) unsubTask();
+    };
+  }, [isConnected, subscribe, fetchData]);
 
   const totalActive = pipelineStats.draft + pipelineStats.inProgress + pipelineStats.review + pipelineStats.scheduled;
 
