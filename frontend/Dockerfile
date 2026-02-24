@@ -29,6 +29,9 @@ RUN npm install -g serve
 # Copy built files
 COPY --from=builder /app/build ./build
 
+# Railway uses PORT env variable
+ENV PORT=3000
 EXPOSE 3000
 
-CMD ["serve", "-s", "build", "-l", "3000"]
+# Use shell form to allow variable expansion
+CMD serve -s build -l $PORT
