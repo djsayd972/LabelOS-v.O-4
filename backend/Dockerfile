@@ -24,8 +24,17 @@ RUN pip install --no-cache-dir emergentintegrations --extra-index-url https://d3
 # Copy application code
 COPY . .
 
+# Set default environment variables for Railway
+ENV PORT=8001
+ENV DB_NAME=labelos
+ENV PYTHONUNBUFFERED=1
+
 # Expose port
 EXPOSE 8001
 
-# Run the application
-CMD ["sh", "-c", "uvicorn server:app --host 0.0.0.0 --port ${PORT:-8001}"]
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+    CMD curl -f http://localhost:${PORT}/api/health || exit 1
+
+# Run the application with verbose output
+CMD ["sh", "-c", "echo 'Starting LabelOS Backend on port ${PORT}...' && uvicorn server:app --host 0.0.0.0 --port ${PORT}"]
