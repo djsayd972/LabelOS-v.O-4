@@ -1,4 +1,5 @@
 # LabelOS Backend - Dockerfile for Railway
+# Build version: 2026-02-24-v2
 FROM python:3.11-slim
 
 WORKDIR /app
