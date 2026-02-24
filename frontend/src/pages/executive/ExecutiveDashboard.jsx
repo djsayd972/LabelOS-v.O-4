@@ -131,10 +131,10 @@ function ExecutiveDashboard() {
 
   const getSeverityBadge = (severity) => {
     const styles = {
-      critical: 'bg-red-500 text-white',
-      high: 'bg-orange-500 text-white',
-      medium: 'bg-amber-500 text-black',
-      low: 'bg-blue-500 text-white'
+      critical: 'bg-red-600 text-white font-semibold',
+      high: 'bg-orange-500 text-white font-semibold',
+      medium: 'bg-amber-400 text-gray-900 font-semibold',
+      low: 'bg-sky-500 text-white font-semibold'
     };
     return styles[severity] || styles.medium;
   };
