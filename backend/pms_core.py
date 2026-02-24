@@ -1249,6 +1249,13 @@ def create_pms_routes(db, audit_logger, rbac_checker):
             details={"title": release["title"]}
         )
         
+        # Real-time broadcast
+        if REALTIME_ENABLED:
+            try:
+                await broadcast_release_update(release["id"], "created", release, workspace_id)
+            except Exception as e:
+                pass  # Don't fail on broadcast error
+        
         return {"release": release, "message": "Release créée avec succès"}
     
     @pms_router.get("/releases/{release_id}")
