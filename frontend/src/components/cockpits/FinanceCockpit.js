@@ -6,6 +6,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../Auth';
 import { CockpitAssistantV2 } from './CockpitAssistantV2';
+import MusicNewsWidget from '../dashboard/MusicNewsWidget';
 import './CockpitAssistantV2.css';
 import { 
   DollarSign, TrendingUp, TrendingDown, FileText, 
@@ -199,6 +200,11 @@ export const FinanceCockpit = ({ user }) => {
           </div>
         </section>
       </div>
+
+      {/* Music Industry News */}
+      <section className="cockpit-section full-width" style={{ marginTop: '1.5rem' }}>
+        <MusicNewsWidget maxItems={4} compact />
+      </section>
     </div>
   );
 };
