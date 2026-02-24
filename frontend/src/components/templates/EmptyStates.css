@@ -1,4 +1,4 @@
-/* LabelOS V3 - Empty States Styles */
+/* LabelOS V3 - Empty States Styles - Light Theme */
 
 /* ============== MAIN EMPTY STATE ============== */
 .empty-state {
@@ -16,18 +16,18 @@
   gap: 1rem;
   min-height: auto;
   padding: 1.5rem;
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--bg-tertiary, #FAFAFA);
   border-radius: 12px;
 }
 
 .empty-state.compact svg {
-  color: rgba(255, 255, 255, 0.3);
+  color: var(--text-muted, #AEAEB2);
 }
 
 .empty-state.compact p {
   flex: 1;
   text-align: left;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--text-secondary, #6E6E73);
   font-size: 0.9rem;
   margin: 0;
 }
@@ -37,7 +37,7 @@
   width: 100px;
   height: 100px;
   border-radius: 50%;
-  background: rgba(0, 224, 198, 0.08);
+  background: var(--accent-gold-light, rgba(184, 151, 58, 0.1));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -45,19 +45,20 @@
 }
 
 .empty-icon svg {
-  color: rgba(0, 224, 198, 0.5);
+  color: var(--accent-gold, #B8973A);
+  opacity: 0.6;
 }
 
 /* ============== TEXT ============== */
 .empty-state h3 {
   font-size: 1.25rem;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--text-primary, #1D1D1F);
   margin-bottom: 0.5rem;
 }
 
 .empty-description {
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--text-secondary, #6E6E73);
   font-size: 0.95rem;
   max-width: 400px;
   margin-bottom: 1.5rem;
@@ -77,19 +78,20 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.875rem 1.5rem;
-  background: linear-gradient(135deg, #00E0C6 0%, #00a896 100%);
+  background: linear-gradient(135deg, var(--accent-gold, #B8973A), #D4A84B);
   border: none;
-  border-radius: 10px;
-  color: #0a0a0f;
+  border-radius: 100px;
+  color: #FFFFFF;
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(184, 151, 58, 0.25);
 }
 
 .empty-actions .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0, 224, 198, 0.3);
+  box-shadow: 0 6px 20px rgba(184, 151, 58, 0.35);
 }
 
 .empty-actions .btn-secondary {
@@ -97,18 +99,18 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.875rem 1.5rem;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 10px;
-  color: rgba(255, 255, 255, 0.8);
+  background: var(--bg-card, #FFFFFF);
+  border: 1px solid var(--border-default, rgba(0, 0, 0, 0.08));
+  border-radius: 100px;
+  color: var(--text-primary, #1D1D1F);
   font-size: 0.95rem;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .empty-actions .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.25);
+  background: var(--bg-tertiary, #FAFAFA);
+  border-color: var(--border-strong, rgba(0, 0, 0, 0.12));
 }
 
 .empty-actions .btn-demo {
@@ -116,18 +118,18 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.875rem 1.5rem;
-  background: rgba(168, 85, 247, 0.1);
-  border: 1px solid rgba(168, 85, 247, 0.3);
-  border-radius: 10px;
-  color: #a855f7;
+  background: rgba(139, 92, 246, 0.08);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  border-radius: 100px;
+  color: #8B5CF6;
   font-size: 0.95rem;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .empty-actions .btn-demo:hover {
-  background: rgba(168, 85, 247, 0.15);
-  border-color: rgba(168, 85, 247, 0.5);
+  background: rgba(139, 92, 246, 0.12);
+  border-color: rgba(139, 92, 246, 0.35);
 }
 
 .btn-sm {
@@ -135,23 +137,23 @@
   align-items: center;
   gap: 0.35rem;
   padding: 0.5rem 1rem;
-  background: rgba(0, 224, 198, 0.1);
-  border: 1px solid rgba(0, 224, 198, 0.3);
+  background: var(--accent-gold-light, rgba(184, 151, 58, 0.1));
+  border: 1px solid rgba(184, 151, 58, 0.2);
   border-radius: 8px;
-  color: #00E0C6;
+  color: var(--accent-gold, #B8973A);
   font-size: 0.85rem;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .btn-sm:hover {
-  background: rgba(0, 224, 198, 0.15);
+  background: rgba(184, 151, 58, 0.15);
 }
 
 /* ============== TIPS ============== */
 .empty-tips {
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--bg-tertiary, #FAFAFA);
+  border: 1px solid var(--border-default, rgba(0, 0, 0, 0.06));
   border-radius: 12px;
   padding: 1.25rem;
   max-width: 400px;
@@ -161,7 +163,7 @@
 .empty-tips h4 {
   font-size: 0.85rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--text-secondary, #6E6E73);
   margin-bottom: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -178,7 +180,7 @@
   align-items: flex-start;
   gap: 0.5rem;
   font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--text-secondary, #6E6E73);
   margin-bottom: 0.5rem;
 }
 
@@ -187,7 +189,7 @@
 }
 
 .empty-tips li svg {
-  color: #00E0C6;
+  color: var(--accent-gold, #B8973A);
   margin-top: 3px;
   flex-shrink: 0;
 }
@@ -199,14 +201,14 @@
   justify-content: center;
   gap: 1rem;
   padding: 1rem;
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--text-muted, #AEAEB2);
   font-size: 0.9rem;
 }
 
 .inline-empty button {
   background: none;
   border: none;
-  color: #00E0C6;
+  color: var(--accent-gold, #B8973A);
   font-size: 0.9rem;
   cursor: pointer;
   text-decoration: underline;
