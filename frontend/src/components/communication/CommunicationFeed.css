@@ -153,7 +153,7 @@
   align-items: center;
   justify-content: center;
   padding: 48px 24px;
-  color: var(--text-muted, #8b8ba3);
+  color: var(--text-secondary, #6E6E73);
   gap: 12px;
 }
 
@@ -167,8 +167,8 @@
   align-items: center;
   gap: 12px;
   padding: 16px 20px;
-  background: rgba(239, 68, 68, 0.1);
-  color: #ef4444;
+  background: var(--color-status-error-bg, rgba(255, 59, 48, 0.1));
+  color: var(--color-status-error, #FF3B30);
   font-size: 0.9rem;
 }
 
@@ -176,8 +176,8 @@
   margin-left: auto;
   padding: 6px 12px;
   background: transparent;
-  border: 1px solid #ef4444;
-  color: #ef4444;
+  border: 1px solid var(--color-status-error, #FF3B30);
+  color: var(--color-status-error, #FF3B30);
   border-radius: 4px;
   cursor: pointer;
 }
@@ -187,12 +187,12 @@
   display: flex;
   gap: 14px;
   padding: 16px 20px;
-  border-bottom: 1px solid var(--border-color, #2a2a4e);
+  border-bottom: 1px solid var(--border-default, rgba(0, 0, 0, 0.08));
   transition: background 0.2s;
 }
 
 .feed-item:hover {
-  background: var(--card-bg-dark, #15152a);
+  background: var(--bg-tertiary, #FAFAFA);
 }
 
 .feed-item:last-child {
@@ -207,12 +207,12 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  background: var(--border-color, #2a2a4e);
+  background: var(--bg-tertiary, #FAFAFA);
 }
 
 .feed-icon.activity-icon {
-  background: rgba(99, 102, 241, 0.15);
-  color: #6366f1;
+  background: var(--accent-gold-light, rgba(184, 151, 58, 0.15));
+  color: var(--accent-gold, #B8973A);
 }
 
 .feed-content {
@@ -232,12 +232,12 @@
 
 .feed-title {
   font-weight: 600;
-  color: var(--text-primary, #fff);
+  color: var(--text-primary, #1D1D1F);
   font-size: 0.9rem;
 }
 
 .pin-icon {
-  color: var(--accent, #6366f1);
+  color: var(--accent-gold, #B8973A);
 }
 
 .priority-badge {
@@ -249,28 +249,28 @@
 }
 
 .priority-badge.critical {
-  background: rgba(239, 68, 68, 0.2);
-  color: #ef4444;
+  background: var(--color-status-error-bg, rgba(255, 59, 48, 0.1));
+  color: var(--color-status-error, #FF3B30);
 }
 
 .priority-badge.high {
-  background: rgba(249, 115, 22, 0.2);
-  color: #f97316;
+  background: var(--color-status-warning-bg, rgba(255, 149, 0, 0.1));
+  color: var(--color-status-warning, #FF9500);
 }
 
 .priority-badge.normal {
-  background: rgba(59, 130, 246, 0.2);
-  color: #3b82f6;
+  background: var(--color-status-info-bg, rgba(0, 122, 255, 0.1));
+  color: var(--color-status-info, #007AFF);
 }
 
 .priority-badge.low {
-  background: rgba(107, 114, 128, 0.2);
-  color: #6b7280;
+  background: var(--bg-tertiary, #FAFAFA);
+  color: var(--text-secondary, #6E6E73);
 }
 
 .feed-message {
   margin: 0 0 8px 0;
-  color: var(--text-muted, #8b8ba3);
+  color: var(--text-secondary, #6E6E73);
   font-size: 0.85rem;
   line-height: 1.5;
 }
@@ -280,7 +280,7 @@
   align-items: center;
   gap: 12px;
   font-size: 0.75rem;
-  color: var(--text-dim, #6b6b8a);
+  color: var(--text-tertiary, #AEAEB2);
 }
 
 .feed-time {
@@ -300,12 +300,12 @@
 }
 
 .tag {
-  color: var(--accent, #6366f1);
+  color: var(--accent-gold, #B8973A);
 }
 
 .unread-badge {
-  background: rgba(239, 68, 68, 0.2);
-  color: #ef4444;
+  background: var(--color-status-error-bg, rgba(255, 59, 48, 0.1));
+  color: var(--color-status-error, #FF3B30);
   padding: 2px 6px;
   border-radius: 4px;
   font-size: 0.7rem;
@@ -314,15 +314,15 @@
 
 /* Service note specific */
 .feed-item.service-note {
-  background: var(--card-bg-dark, #15152a);
+  background: var(--bg-tertiary, #FAFAFA);
 }
 
 .feed-item.service-note.priority-critical {
-  border-left: 3px solid #ef4444;
+  border-left: 3px solid var(--color-status-error, #FF3B30);
 }
 
 .feed-item.service-note.priority-high {
-  border-left: 3px solid #f97316;
+  border-left: 3px solid var(--color-status-warning, #FF9500);
 }
 
 .acknowledge-btn {
@@ -331,7 +331,7 @@
   gap: 6px;
   margin-top: 10px;
   padding: 6px 12px;
-  background: var(--accent, #6366f1);
+  background: var(--accent-gold, #B8973A);
   color: white;
   border: none;
   border-radius: 4px;
@@ -341,7 +341,7 @@
 }
 
 .acknowledge-btn:hover {
-  background: var(--accent-hover, #5558e3);
+  background: var(--accent-gold-hover, #A6872F);
 }
 
 .acknowledged-badge {
@@ -349,13 +349,13 @@
   align-items: center;
   gap: 4px;
   margin-top: 8px;
-  color: #22c55e;
+  color: var(--color-status-success, #34C759);
   font-size: 0.8rem;
 }
 
 /* Notification read state */
 .feed-item.notification.unread {
-  background: rgba(99, 102, 241, 0.05);
+  background: var(--accent-gold-light, rgba(184, 151, 58, 0.05));
 }
 
 .feed-item.notification.read {
@@ -368,14 +368,14 @@
 }
 
 .feed-list::-webkit-scrollbar-track {
-  background: var(--card-bg-dark, #15152a);
+  background: var(--bg-tertiary, #FAFAFA);
 }
 
 .feed-list::-webkit-scrollbar-thumb {
-  background: var(--border-color, #2a2a4e);
+  background: var(--color-black-300, #AEAEB2);
   border-radius: 3px;
 }
 
 .feed-list::-webkit-scrollbar-thumb:hover {
-  background: var(--text-dim, #6b6b8a);
+  background: var(--color-black-400, #8E8E93);
 }
