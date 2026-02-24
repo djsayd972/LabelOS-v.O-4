@@ -3,95 +3,103 @@
 ## Original Problem Statement
 Build LabelOS as a professional SaaS music label management platform with workspace-based multi-tenancy, artist collaboration, modular architecture, and enterprise-grade security.
 
-**Latest Update (Feb 24, 2026)**: Real-time WebSocket synchronization implemented
+**Latest Update (Feb 24, 2026)**: Enterprise Architecture Implementation (Redis, Storage, AI Modules)
 
 ---
 
-## Session Summary - Feb 24, 2026 (Session 2 - Final)
+## Enterprise Architecture Implementation (Feb 24, 2026)
 
-### Completed Work This Session
+### 1. Redis Service (`/app/backend/services/redis_service.py`)
 
-#### 1. Real-Time WebSocket Synchronization (P1) ✅
-**Full implementation of real-time data sync across the application**
+**Features Implemented:**
+- Rate Limiting (sliding window algorithm)
+  - Per IP: 100 req/min
+  - Per User: 300 req/min
+  - Per Endpoint: 30 req/min
+  - AI Special: 20 req/min
+- Caching with TTL
+  - REALTIME: 10s
+  - NEAR_REALTIME: 3min
+  - HOURLY: 30min
+  - DAILY: 12h
+- Distributed Locking
+  - Payout lock to prevent double processing
+  - Context manager for easy usage
+- In-memory fallback when Redis unavailable
 
-**Backend Changes:**
-- Created `/app/backend/realtime_broadcast.py` - Utility module for broadcasting updates
-- Modified `/app/backend/pms_core.py` - Added broadcasts for task/release CRUD operations
-- Integrated with existing WebSocket manager at `/app/backend/websocket_manager.py`
-
-**Frontend Changes:**
-- Created `/app/frontend/src/components/RealtimeHooks.js` - Custom hooks for real-time data:
-  - `useRealtimeSync` - Auto-refresh on entity updates
-  - `useRealtimeSyncMultiple` - Watch multiple entity types
-  - `useRealtimeNotifications` - Real-time notifications
-  - `usePresence` - User presence tracking
-  - `useDashboardSync` - Dashboard auto-refresh
-- Updated `/app/frontend/src/components/cockpits/LabelAdminCockpit.js`:
-  - Added WebSocket subscription for release/task updates
-  - Added "Temps réel" indicator badge
-  - Auto-refresh data when updates arrive
-- Updated `/app/frontend/src/App.js`:
-  - Added RealtimeIndicator in header
-  - Shows connection status to all users
-
-**Visual Indicators:**
-- Green "Temps réel" badge in header shows WebSocket is connected
-- "Temps réel" badge in cockpit header
-- Connection status changes color based on state (connected/reconnecting/error)
-
-#### 2. Light Mode Design Fixes (P0) ✅ (Previous)
-- AdminApprovalsPage.css - Converted to light mode
-- TeamMatrix.css - Converted to light mode
-- DSPOps.css - Converted to light mode
-
-#### 3. Error Boundary (P1) ✅ (Previous)
-- Added ErrorBoundary in index.js for graceful error handling
-
-#### 4. Navigation Crash Fixes (P0) ✅ (Previous)
-- Added isMounted cleanups to multiple components
+**Configuration Required:**
+```env
+UPSTASH_REDIS_REST_URL=https://your-instance.upstash.io
+UPSTASH_REDIS_REST_TOKEN=your-token
+```
 
 ---
 
-## WebSocket Architecture
+### 2. Storage Service (`/app/backend/services/storage_service.py`)
 
-### Backend (Python/FastAPI)
-```
-/app/backend/
-├── websocket_manager.py     # Core WebSocket connection manager
-│   ├── ConnectionManager    # Manages all WebSocket connections
-│   ├── /ws endpoint         # WebSocket connection endpoint
-│   └── broadcast_*          # Broadcasting helper functions
-├── realtime_broadcast.py    # NEW: High-level broadcast utilities
-│   ├── broadcast_entity_change()
-│   ├── broadcast_user_notification()
-│   ├── broadcast_workspace_notification()
-│   └── Entity-specific helpers (task, release, artist, etc.)
-└── pms_core.py              # MODIFIED: Broadcasts on CRUD operations
+**Buckets Configured:**
+| Bucket | Purpose | Max Size |
+|--------|---------|----------|
+| `audio` | Tracks, masters, stems | 500 MB |
+| `images` | Covers, artworks, photos | 50 MB |
+| `documents` | Contracts, legal docs | 100 MB |
+
+**Security Features:**
+- MIME type validation per bucket
+- Max file size enforcement
+- SHA-256 hash for integrity
+- No public URLs (all through backend)
+- Signed URLs via backend endpoint
+
+**API Endpoints:**
+- `POST /api/storage/upload/{bucket}` - Upload file
+- `GET /api/storage/files/{file_id}/download` - Download file
+- `GET /api/storage/files` - List files
+- `DELETE /api/storage/files/{file_id}` - Soft-delete file
+
+---
+
+### 3. AI Module Manager (`/app/backend/services/ai_module_manager.py`)
+
+**Modules Configured:**
+| Module | Max Tokens | Daily Limit | Monthly Budget |
+|--------|------------|-------------|----------------|
+| EXECUTIVE | 2,000 | 50 | 50K tokens |
+| RISK | 3,000 | 100 | 100K tokens |
+| CONTRACTS | 4,000 | 30 | 80K tokens |
+| KPI_DIGEST | 2,000 | 50 | 50K tokens |
+| CHAT | 4,000 | 200 | 200K tokens |
+
+**Features:**
+- Kill switch (global + per module)
+- Usage tracking per user/workspace
+- Budget monitoring
+- Prompt versioning
+- Token counting
+
+---
+
+### 4. Enterprise Services Status Endpoint
+
+`GET /api/enterprise/services/status` (Admin only)
+
+Returns:
+```json
+{
+  "redis": {"type": "memory|upstash", "available": true},
+  "storage": {"initialized": true, "buckets": ["audio", "images", "documents"]},
+  "websocket": {"active": true},
+  "database": {"connected": true}
+}
 ```
 
-### Frontend (React)
-```
-/app/frontend/src/components/
-├── WebSocketContext.jsx     # WebSocket provider and hooks
-│   ├── WebSocketProvider    # Context provider
-│   ├── useWebSocket         # Main WebSocket hook
-│   ├── useRealtimeData      # Auto-refresh on updates
-│   └── useOnlinePresence    # Presence tracking
-├── RealtimeHooks.js         # NEW: Additional real-time hooks
-│   ├── useRealtimeSync      # Entity-specific sync
-│   ├── useDashboardSync     # Dashboard auto-refresh
-│   └── useRealtimeNotifications
-└── RealtimeIndicator.jsx    # Visual connection status
-```
+---
 
-### Message Types
-| Type | Description |
-|------|-------------|
-| `data_update` | Entity created/updated/deleted |
-| `data_update:{entity}` | Specific entity type update |
-| `notification` | User notification |
-| `presence` | User online/offline status |
-| `connected` | Initial connection confirmation |
+## Real-Time WebSocket (Previous Session)
+
+- Backend broadcasts on CRUD operations
+- Frontend hooks for auto-refresh
+- "Temps réel" indicator in header
 
 ---
 
@@ -102,12 +110,53 @@ Build LabelOS as a professional SaaS music label management platform with worksp
 
 ---
 
+## Environment Variables Required
+
+### Redis (Upstash)
+```env
+UPSTASH_REDIS_REST_URL=
+UPSTASH_REDIS_REST_TOKEN=
+```
+
+### Storage (uses Emergent key)
+```env
+EMERGENT_LLM_KEY=  # Already configured
+```
+
+### AI Module
+```env
+AI_ENABLED=true
+AI_BUDGET_MONTHLY_LIMIT=1000
+```
+
+---
+
+## Files Created This Session
+
+```
+/app/backend/services/
+├── __init__.py
+├── redis_service.py      # Rate limiting, caching, locking
+├── storage_service.py    # R2-compatible storage
+└── ai_module_manager.py  # AI modules with monitoring
+
+/app/backend/server.py    # Updated startup event
+```
+
+---
+
 ## Remaining Work
 
-### P2 - Future Tasks
-- Redis/Cloudflare R2 integration (user requested)
-- Write unit tests for backend endpoints
-- Configure SendGrid with user API key
+### P2 - Observability (Recommended)
+- Sentry integration for error tracking
+- Structured logging (pino-style)
+- Uptime monitoring
+- Slack/Telegram alerts
+
+### P3 - Production Hardening
+- Cloudflare edge configuration
+- MongoDB Atlas dedicated
+- Backup automation
 
 ---
 
@@ -115,61 +164,3 @@ Build LabelOS as a professional SaaS music label management platform with worksp
 - **App**: https://sidebar-fix-19.preview.emergentagent.com
 - **API**: https://sidebar-fix-19.preview.emergentagent.com/api
 - **WebSocket**: wss://sidebar-fix-19.preview.emergentagent.com/ws
-
----
-
-## Files Modified This Session
-
-### Real-Time Synchronization
-- `/app/backend/realtime_broadcast.py` - NEW
-- `/app/backend/pms_core.py` - Added broadcasts
-- `/app/frontend/src/components/RealtimeHooks.js` - NEW
-- `/app/frontend/src/components/cockpits/LabelAdminCockpit.js` - Real-time updates
-- `/app/frontend/src/App.js` - RealtimeIndicator in header
-
-### Design Fixes (Previous)
-- `/app/frontend/src/components/entry/AdminApprovalsPage.css`
-- `/app/frontend/src/components/TeamMatrix.css`
-- `/app/frontend/src/components/DSPOps.css`
-- `/app/frontend/src/index.js` - ErrorBoundary
-
----
-
-## Architecture Overview
-
-```
-LabelOS Real-Time Architecture
-==============================
-
-┌─────────────────────────────────────────────────────────────────┐
-│                         FRONTEND                                 │
-├─────────────────────────────────────────────────────────────────┤
-│  WebSocketProvider (Context)                                     │
-│       │                                                          │
-│       ├── useWebSocket() → subscribe/send/broadcast              │
-│       ├── useRealtimeSync() → auto-refresh on updates           │
-│       └── RealtimeIndicator → visual status                      │
-│                                                                  │
-│  Components subscribe to:                                        │
-│  - data_update:release → refresh releases                        │
-│  - data_update:task → refresh tasks                              │
-│  - notification → show toast                                     │
-│  - presence → update online users                                │
-└─────────────────────────────────────────────────────────────────┘
-                              │
-                              │ WebSocket (wss://)
-                              │
-┌─────────────────────────────────────────────────────────────────┐
-│                         BACKEND                                  │
-├─────────────────────────────────────────────────────────────────┤
-│  ConnectionManager                                               │
-│       │                                                          │
-│       ├── channels: {workspace:id, user:id, global}             │
-│       └── broadcast_to_channel() / broadcast_to_workspace()      │
-│                                                                  │
-│  On CRUD operations:                                             │
-│  1. Save to MongoDB                                              │
-│  2. Log audit                                                    │
-│  3. broadcast_entity_change() → all connected clients            │
-└─────────────────────────────────────────────────────────────────┘
-```
