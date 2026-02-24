@@ -1429,6 +1429,8 @@ const AppRoutes = () => {
 
   // Fetch user status when authenticated
   useEffect(() => {
+    let isMounted = true;
+    
     const fetchUserStatus = async () => {
       if (!isAuthenticated || !token) return;
       
@@ -1437,18 +1439,22 @@ const AppRoutes = () => {
         const res = await fetch(`${API}/enterprise/my-status`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
-        if (res.ok) {
+        if (res.ok && isMounted) {
           const data = await res.json();
           setUserStatus(data);
         }
       } catch (err) {
-        console.error('Failed to fetch user status:', err);
+        if (isMounted) console.error('Failed to fetch user status:', err);
       } finally {
-        setStatusLoading(false);
+        if (isMounted) setStatusLoading(false);
       }
     };
     
     fetchUserStatus();
+    
+    return () => {
+      isMounted = false;
+    };
   }, [isAuthenticated, token]);
 
   if (loading || statusLoading) {
