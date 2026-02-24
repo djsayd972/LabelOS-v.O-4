@@ -111,11 +111,14 @@ body {
   background: var(--bg-card);
   border-right: 1px solid var(--border-color);
   position: fixed;
+  top: 0;
+  left: 0;
   height: 100vh;
   z-index: 100;
   display: flex;
   flex-direction: column;
   box-shadow: var(--shadow-sm, 0 2px 4px rgba(0, 0, 0, 0.04));
+  overflow: hidden;
 }
 
 .sidebar-header {
@@ -156,6 +159,29 @@ body {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 0;
+  /* Custom scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color) transparent;
+}
+
+.sidebar-nav::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar-nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+  background-color: var(--border-color);
+  border-radius: 3px;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb:hover {
+  background-color: var(--text-muted);
 }
 
 /* Navigation section labels */
@@ -1174,23 +1200,113 @@ body {
 }
 
 @media (max-width: 768px) {
+  :root {
+    --sidebar-width: 72px;
+  }
+  
   .sidebar {
     width: 72px;
   }
+  
   .sidebar .logo-text,
-  .sidebar .nav-item span {
+  .sidebar .nav-item span,
+  .sidebar .nav-section-label,
+  .sidebar .nav-badge {
     display: none;
   }
+  
+  .sidebar .nav-item {
+    justify-content: center;
+    padding: 12px;
+  }
+  
+  .sidebar .nav-item.active::before {
+    display: none;
+  }
+  
+  .sidebar-header {
+    padding: 16px 12px;
+  }
+  
+  .logo-container {
+    justify-content: center;
+  }
+  
+  .sidebar-decoration {
+    display: none;
+  }
+  
   .main-wrapper {
     margin-left: 72px;
   }
+  
   .stats-row {
     grid-template-columns: 1fr;
   }
+  
   .form-grid {
     grid-template-columns: 1fr;
   }
+  
   .main-content {
-    padding: 20px;
+    padding: 16px;
+  }
+  
+  .page-title h1 {
+    font-size: 22px;
+  }
+  
+  .header-right {
+    gap: 8px;
+  }
+  
+  .search-container {
+    width: 180px;
+  }
+  
+  .db-indicator,
+  .realtime-status {
+    display: none;
+  }
+  
+  .user-name {
+    display: none;
+  }
+}
+
+/* Extra small screens - hide sidebar completely */
+@media (max-width: 480px) {
+  :root {
+    --sidebar-width: 0px;
+  }
+  
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+  
+  .sidebar.open {
+    transform: translateX(0);
+    width: 260px;
+  }
+  
+  .main-wrapper {
+    margin-left: 0;
+  }
+  
+  .main-header {
+    padding: 0 12px;
+  }
+  
+  .search-container {
+    width: 140px;
+  }
+  
+  .main-content {
+    padding: 12px;
+  }
+  
+  .detail-grid {
+    grid-template-columns: 1fr;
   }
 }
