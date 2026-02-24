@@ -13,10 +13,15 @@ RUN apt-get update && apt-get install -y \
 # Copy requirements
 COPY requirements.txt .
 
-# Install Python dependencies
+# Create a filtered requirements file without emergentintegrations
+RUN grep -v "emergentintegrations" requirements.txt > requirements_filtered.txt || cp requirements.txt requirements_filtered.txt
+
+# Install Python dependencies (excluding emergentintegrations)
 RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir -r requirements.txt && \
-    pip install --no-cache-dir emergentintegrations --extra-index-url https://d33sy5i8bnduwe.cloudfront.net/simple/
+    pip install --no-cache-dir -r requirements_filtered.txt
+
+# Install emergentintegrations from custom index
+RUN pip install --no-cache-dir emergentintegrations --extra-index-url https://d33sy5i8bnduwe.cloudfront.net/simple/
 
 # Copy application code
 COPY . .
