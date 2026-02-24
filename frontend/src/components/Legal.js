@@ -233,15 +233,27 @@ export const CookiesPage = () => {
 // ============== COOKIE BANNER (Only shown if analytics enabled) ==============
 export const CookieBanner = ({ onAccept, onDecline }) => {
   const [visible, setVisible] = React.useState(false);
+  const mountedRef = React.useRef(true);
 
   React.useEffect(() => {
+    mountedRef.current = true;
+    
     // Only show if analytics is enabled AND user hasn't chosen
     const analyticsEnabled = process.env.REACT_APP_ANALYTICS_ENABLED === 'true';
     const cookieChoice = localStorage.getItem('labelos_cookie_consent');
     
     if (analyticsEnabled && !cookieChoice) {
-      setVisible(true);
+      // Use requestAnimationFrame for stable mounting
+      requestAnimationFrame(() => {
+        if (mountedRef.current) {
+          setVisible(true);
+        }
+      });
     }
+    
+    return () => {
+      mountedRef.current = false;
+    };
   }, []);
 
   const handleAccept = () => {
@@ -256,7 +268,10 @@ export const CookieBanner = ({ onAccept, onDecline }) => {
     onDecline?.();
   };
 
-  if (!visible) return null;
+  // Return a placeholder div instead of null to prevent DOM manipulation issues
+  if (!visible) {
+    return <div data-testid="cookie-banner-placeholder" style={{ display: 'none' }} />;
+  }
 
   return (
     <div className="cookie-banner" data-testid="cookie-banner">
