@@ -321,6 +321,35 @@ body {
   animation: pulse-glow 2s ease-in-out infinite;
 }
 
+/* Real-time Status Indicator */
+.realtime-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  border-radius: 20px;
+}
+
+.realtime-status .realtime-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: realtime-pulse 2s ease-in-out infinite;
+}
+
+@keyframes realtime-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0);
+  }
+}
+
 @keyframes pulse-glow {
   0%, 100% { opacity: 1; box-shadow: 0 0 10px var(--accent-green); }
   50% { opacity: 0.6; box-shadow: 0 0 5px var(--accent-green); }
