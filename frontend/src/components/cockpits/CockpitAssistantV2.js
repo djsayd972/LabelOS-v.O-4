@@ -306,13 +306,35 @@ export const CockpitAssistantV2 = ({ compact = false }) => {
       {counterEntries.length > 0 && (
         <div className="counters-row-v2">
           {counterEntries.map(([key, value]) => {
-            const label = key.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+            // French translations for counter keys
+            const translations = {
+              'releases_pending': 'En attente',
+              'pending_approvals': 'Approbations',
+              'total_artists': 'Artistes',
+              'total_releases': 'Releases',
+              'active_tasks': 'Tâches',
+              'overdue': 'En retard',
+              'active_members': 'Membres',
+              'pending_requests': 'Demandes',
+              'active_sessions': 'Sessions',
+              'my_tasks': 'Mes tâches',
+              'my_releases': 'Mes sorties',
+              'documents': 'Documents',
+              'unassigned': 'Non assigné',
+              'total_tasks': 'Total tâches',
+              'completed': 'Terminé',
+              'in_progress': 'En cours',
+              'pending': 'En attente',
+              'critical': 'Critique'
+            };
+            const label = translations[key] || key.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+            const displayLabel = label.length > 12 ? label.substring(0, 10) + '...' : label;
             const isWarning = key.includes('overdue') || key.includes('pending');
             const isCritical = key.includes('critical') || (key.includes('overdue') && value > 3);
             return (
               <CounterPill 
                 key={key}
-                label={label.length > 15 ? label.substring(0, 12) + '...' : label}
+                label={displayLabel}
                 value={value}
                 variant={isCritical ? 'critical' : isWarning && value > 0 ? 'warning' : 'default'}
               />
