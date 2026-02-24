@@ -1,5 +1,5 @@
 # LabelOS Backend - Production Dependencies
-# Minimal requirements for Railway deployment
+# Compatible versions for Railway
 
 # Core Framework
 fastapi>=0.100.0
@@ -49,7 +49,7 @@ requests>=2.31.0
 Jinja2>=3.1.0
 PyYAML>=6.0.0
 
-# AWS (for S3)
+# AWS
 boto3>=1.34.0
 
 # Data Processing
