@@ -1,5 +1,5 @@
 # LabelOS Frontend - Railway Deployment
-# Build version: 2026-02-24-v3
+# Build version: 2026-02-24-v4
 FROM node:20-alpine AS builder
 
 WORKDIR /app
@@ -10,33 +10,33 @@ COPY package.json ./
 # Install dependencies
 RUN yarn install --ignore-engines --network-timeout 100000
 
-# Copy source code
+# Copy source code  
 COPY . .
 
-# Build argument for API URL (with default fallback)
-ARG REACT_APP_BACKEND_URL=https://fmsapp-io.up.railway.app
-ENV REACT_APP_BACKEND_URL=$REACT_APP_BACKEND_URL
+# Build argument for API URL
+ARG REACT_APP_BACKEND_URL
+ENV REACT_APP_BACKEND_URL=${REACT_APP_BACKEND_URL:-https://fmsapp-io.up.railway.app}
 
 # Build the app
-RUN yarn build
+RUN yarn build && ls -la build/
 
-# Production stage - use nginx for better performance
-FROM nginx:alpine AS runner
+# Production stage
+FROM node:20-alpine
+WORKDIR /app
 
-# Copy built files to nginx
-COPY --from=builder /app/build /usr/share/nginx/html
+# Install serve globally
+RUN npm install -g serve@14
 
-# Copy nginx config for SPA routing
-RUN echo 'server { \
-    listen 80; \
-    location / { \
-        root /usr/share/nginx/html; \
-        index index.html; \
-        try_files $uri $uri/ /index.html; \
-    } \
-}' > /etc/nginx/conf.d/default.conf
+# Copy built files
+COPY --from=builder /app/build ./build
 
-# Railway uses PORT env variable - nginx needs custom config
-EXPOSE 80
+# Verify build exists
+RUN ls -la build/
 
-CMD ["nginx", "-g", "daemon off;"]
+# Default port (Railway will override with $PORT)
+ENV PORT=3000
+
+EXPOSE 3000
+
+# Start serve - listen on 0.0.0.0 to accept external connections
+CMD ["sh", "-c", "echo Starting on port $PORT && serve -s build -l tcp://0.0.0.0:$PORT"]
