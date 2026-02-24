@@ -1167,34 +1167,34 @@ const NotFoundPage = () => {
 
 // ============== PAGE CONFIGS ==============
 const artistFields = [
-  { name: "stage_name", label: "Stage Name", required: true, placeholder: "e.g., DJ Sayd" },
-  { name: "legal_name", label: "Legal Name", placeholder: "Full legal name" },
-  { name: "main_genre", label: "Main Genre", placeholder: "e.g., Hip Hop / EDM" },
-  { name: "country", label: "Country", placeholder: "e.g., France" },
-  { name: "email", label: "Email", type: "email", placeholder: "artist@email.com" },
-  { name: "status", label: "Status", placeholder: "active / inactive" },
+  { name: "stage_name", label: "Nom de scène", required: true, placeholder: "ex: DJ Sayd" },
+  { name: "legal_name", label: "Nom légal", placeholder: "Nom complet légal" },
+  { name: "main_genre", label: "Genre principal", placeholder: "ex: Hip Hop / EDM" },
+  { name: "country", label: "Pays", placeholder: "ex: France" },
+  { name: "email", label: "Email", type: "email", placeholder: "artiste@email.com" },
+  { name: "status", label: "Statut", placeholder: "actif / inactif" },
 ];
 
 const projectFields = [
-  { name: "title", label: "Title", required: true, placeholder: "Project title" },
-  { name: "type", label: "Type", placeholder: "album / single / tour" },
-  { name: "status", label: "Status", placeholder: "planning / production" },
-  { name: "description", label: "Description", placeholder: "Project description" },
+  { name: "title", label: "Titre", required: true, placeholder: "Titre du projet" },
+  { name: "type", label: "Type", placeholder: "album / single / tournée" },
+  { name: "status", label: "Statut", placeholder: "planification / production" },
+  { name: "description", label: "Description", placeholder: "Description du projet" },
 ];
 
 const partnerFields = [
-  { name: "name", label: "Name", required: true, placeholder: "Partner name" },
-  { name: "type", label: "Type", placeholder: "media / sponsor" },
-  { name: "email", label: "Email", type: "email", placeholder: "contact@partner.com" },
-  { name: "country", label: "Country", placeholder: "Country" },
-  { name: "status", label: "Status", placeholder: "active / inactive" },
+  { name: "name", label: "Nom", required: true, placeholder: "Nom du partenaire" },
+  { name: "type", label: "Type", placeholder: "média / sponsor" },
+  { name: "email", label: "Email", type: "email", placeholder: "contact@partenaire.com" },
+  { name: "country", label: "Pays", placeholder: "Pays" },
+  { name: "status", label: "Statut", placeholder: "actif / inactif" },
 ];
 
 const documentFields = [
-  { name: "title", label: "Title", required: true, placeholder: "Document title" },
-  { name: "status", label: "Status", placeholder: "draft / review / final" },
+  { name: "title", label: "Titre", required: true, placeholder: "Titre du document" },
+  { name: "status", label: "Statut", placeholder: "brouillon / révision / final" },
   { name: "version", label: "Version", placeholder: "1.0" },
-  { name: "description", label: "Description", placeholder: "Document description" },
+  { name: "description", label: "Description", placeholder: "Description du document" },
 ];
 
 // ============== MAIN APP WITH ALL ROUTES ==============
