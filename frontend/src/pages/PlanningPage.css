@@ -200,24 +200,24 @@
 }
 
 .day-cell:hover {
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--bg-tertiary, #FAFAFA);
 }
 
 .day-cell.other-month {
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--bg-primary, #F5F5F7);
 }
 
 .day-cell.other-month .day-number {
-  color: rgba(255, 255, 255, 0.3);
+  color: var(--text-tertiary, #AEAEB2);
 }
 
 .day-cell.today {
-  background: rgba(0, 224, 198, 0.05);
+  background: var(--accent-gold-light, rgba(184, 151, 58, 0.08));
 }
 
 .day-cell.today .day-number {
-  background: #00E0C6;
-  color: #0a0f1c;
+  background: var(--accent-gold, #B8973A);
+  color: var(--text-inverse, #FFFFFF);
   border-radius: 50%;
   width: 28px;
   height: 28px;
@@ -237,16 +237,16 @@
 .day-number {
   font-size: 0.9rem;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--text-primary, #1D1D1F);
 }
 
 .add-event-btn {
   width: 20px;
   height: 20px;
   background: transparent;
-  border: 1px dashed rgba(255, 255, 255, 0.2);
+  border: 1px dashed var(--border-default, rgba(0, 0, 0, 0.12));
   border-radius: 4px;
-  color: rgba(255, 255, 255, 0.3);
+  color: var(--text-tertiary, #AEAEB2);
   cursor: pointer;
   opacity: 0;
   transition: all 0.2s;
@@ -260,8 +260,8 @@
 }
 
 .add-event-btn:hover {
-  border-color: #00E0C6;
-  color: #00E0C6;
+  border-color: var(--accent-gold, #B8973A);
+  color: var(--accent-gold, #B8973A);
 }
 
 .day-events {
@@ -276,18 +276,18 @@
   align-items: center;
   gap: 4px;
   padding: 2px 6px;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--bg-tertiary, #FAFAFA);
   border-left: 2px solid;
   border-radius: 0 4px 4px 0;
   font-size: 0.7rem;
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--text-primary, #1D1D1F);
   cursor: pointer;
   overflow: hidden;
   transition: background 0.2s;
 }
 
 .event-badge:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--bg-primary, #F5F5F7);
 }
 
 .event-badge .event-title {
