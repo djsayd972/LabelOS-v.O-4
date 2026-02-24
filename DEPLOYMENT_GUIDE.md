@@ -1,7 +1,55 @@
-# Guide de Déploiement Railway - LabelOS
+# Guide de Déploiement Railway - LabelOS (via GitHub)
 
 ## Votre Projet Railway
 https://railway.com/project/befd9255-ed89-440b-a1c9-5342a2b35a51
+
+---
+
+## 🚀 Déploiement via GitHub (Recommandé)
+
+### Étape 1: Sauvegarder le code sur GitHub
+
+1. Cliquez sur **"Save to GitHub"** dans l'interface Emergent (icône GitHub dans la barre d'input)
+2. Créez un nouveau repo ou utilisez un existant
+3. Notez l'URL du repo (ex: `github.com/votre-user/labelos`)
+
+### Étape 2: Créer le Service Backend sur Railway
+
+1. Dans Railway: **"+ New"** → **"GitHub Repo"**
+2. Sélectionnez votre repo GitHub
+3. **IMPORTANT**: Dans "Root Directory", entrez: `/backend`
+4. Railway détectera automatiquement Python/FastAPI
+
+### Étape 3: Variables d'Environnement Backend
+
+Dans Railway → Service Backend → Variables, ajoutez:
+
+```
+MONGO_URL=mongodb://mongo:wjEubAInhHqscsCZeYnrBSXNMMSvDovg@trolley.proxy.rlwy.net:57923
+DB_NAME=labelos
+JWT_SECRET=6e591e62c6bbce60230606633f27090a265c5173f70f8ab9d66c6fe270a9111c
+CORS_ORIGINS=*
+```
+
+### Étape 4: Créer le Service Frontend sur Railway
+
+1. **"+ New"** → **"GitHub Repo"** (même repo)
+2. **IMPORTANT**: Dans "Root Directory", entrez: `/frontend`
+3. Railway détectera automatiquement Node.js/React
+
+### Étape 5: Variables d'Environnement Frontend
+
+```
+REACT_APP_BACKEND_URL=https://[URL-BACKEND-GENEREE].railway.app
+```
+
+⚠️ Remplacez `[URL-BACKEND-GENEREE]` par l'URL de votre service backend (Settings → Networking → Generate Domain)
+
+### Étape 6: Générer les Domaines Publics
+
+Pour chaque service:
+1. Railway → Settings → Networking
+2. Cliquez **"Generate Domain"**
 
 ---
 
