@@ -3,26 +3,55 @@ import ReactDOM from "react-dom/client";
 import "@/index.css";
 import App from "@/App";
 
-// Error Boundary Component
+// Error Boundary Component with specific handling for DOM errors
 class ErrorBoundary extends React.Component {
   constructor(props) {
     super(props);
-    this.state = { hasError: false, error: null };
+    this.state = { hasError: false, error: null, errorInfo: null };
   }
 
   static getDerivedStateFromError(error) {
+    // Check if it's a DOM manipulation error (removeChild, appendChild, etc.)
+    const isDOMError = error?.message?.includes('removeChild') || 
+                       error?.message?.includes('appendChild') ||
+                       error?.message?.includes('insertBefore') ||
+                       error?.name === 'NotFoundError';
+    
+    // For DOM errors, try to recover silently first
+    if (isDOMError) {
+      console.warn('DOM manipulation error caught, attempting recovery:', error.message);
+      return { hasError: false, error: null, domErrorCount: (this?.state?.domErrorCount || 0) + 1 };
+    }
+    
     return { hasError: true, error };
   }
 
   componentDidCatch(error, errorInfo) {
+    const isDOMError = error?.message?.includes('removeChild') || 
+                       error?.message?.includes('appendChild') ||
+                       error?.name === 'NotFoundError';
+    
+    // Log all errors for debugging
     console.error('LabelOS Error:', error, errorInfo);
+    
+    // For DOM errors, only show UI if they happen repeatedly
+    if (isDOMError) {
+      const count = (this.state.domErrorCount || 0);
+      if (count >= 3) {
+        // Too many DOM errors, show recovery UI
+        this.setState({ hasError: true, error, errorInfo });
+      }
+      return;
+    }
+    
+    this.setState({ errorInfo });
   }
 
   handleRetry = () => {
     // Clear potentially corrupted state
     localStorage.removeItem('labelos_cache');
     sessionStorage.clear();
-    this.setState({ hasError: false, error: null });
+    this.setState({ hasError: false, error: null, errorInfo: null, domErrorCount: 0 });
     window.location.reload();
   };
 
