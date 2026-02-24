@@ -569,7 +569,7 @@ def create_pms_routes(db, audit_logger, rbac_checker):
         if REALTIME_ENABLED:
             try:
                 await broadcast_task_update(task_id, "created", task, user["tenant_id"])
-            except Exception as e:
+            except Exception:
                 pass  # Don't fail on broadcast error
         
         return TaskResponse(
@@ -678,7 +678,7 @@ def create_pms_routes(db, audit_logger, rbac_checker):
         if "status" in updates:
             old_status = task.get("status")
             new_status = updates["status"]
-            history_entry["action"] = f"status_changed"
+            history_entry["action"] = "status_changed"
             history_entry["from"] = old_status
             history_entry["to"] = new_status
             
@@ -720,7 +720,7 @@ def create_pms_routes(db, audit_logger, rbac_checker):
             try:
                 updated_task = await db.pms_tasks.find_one({"id": task_id}, {"_id": 0})
                 await broadcast_task_update(task_id, "updated", updated_task, user["tenant_id"])
-            except Exception as e:
+            except Exception:
                 pass  # Don't fail on broadcast error
         
         return await get_task(request, task_id, user)
@@ -759,7 +759,7 @@ def create_pms_routes(db, audit_logger, rbac_checker):
         if REALTIME_ENABLED:
             try:
                 await broadcast_task_update(task_id, "deleted", {"id": task_id, "title": task["title"]}, user["tenant_id"])
-            except Exception as e:
+            except Exception:
                 pass  # Don't fail on broadcast error
         
         return {"message": "Task deleted", "id": task_id}
@@ -1253,7 +1253,7 @@ def create_pms_routes(db, audit_logger, rbac_checker):
         if REALTIME_ENABLED:
             try:
                 await broadcast_release_update(release["id"], "created", release, workspace_id)
-            except Exception as e:
+            except Exception:
                 pass  # Don't fail on broadcast error
         
         return {"release": release, "message": "Release créée avec succès"}
