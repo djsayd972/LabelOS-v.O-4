@@ -893,7 +893,30 @@ async def startup_event():
         logger.error(f"❌ MongoDB connection failed: {e}")
         raise
     
-    # 2. Create indexes for performance and data integrity
+    # 2. Initialize Redis service
+    try:
+        from services.redis_service import redis_service, get_redis_stats
+        stats = get_redis_stats()
+        if stats["available"]:
+            logger.info(f"✅ Redis initialized ({stats['type']})")
+        else:
+            logger.warning("⚠️ Redis not available - using in-memory fallback")
+    except Exception as e:
+        logger.warning(f"⚠️ Redis initialization skipped: {e}")
+    
+    # 3. Initialize Storage service
+    try:
+        from services.storage_service import storage_service, get_storage_status
+        storage_service.ensure_initialized()
+        status = get_storage_status()
+        if status["initialized"]:
+            logger.info(f"✅ Storage initialized (buckets: {', '.join(status['buckets'])})")
+        else:
+            logger.warning("⚠️ Storage not initialized - file uploads disabled")
+    except Exception as e:
+        logger.warning(f"⚠️ Storage initialization skipped: {e}")
+    
+    # 4. Create indexes for performance and data integrity
     logger.info("📊 Creating MongoDB indexes...")
     
     try:
