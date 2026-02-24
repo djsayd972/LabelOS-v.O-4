@@ -28,11 +28,11 @@ const CATEGORY_CONFIG = {
 };
 
 const STATUS_STYLES = {
-  excellent: 'bg-emerald-500/10 text-emerald-500 border-emerald-500/30',
-  good: 'bg-green-500/10 text-green-500 border-green-500/30',
-  normal: 'bg-blue-500/10 text-blue-500 border-blue-500/30',
-  warning: 'bg-amber-500/10 text-amber-500 border-amber-500/30',
-  critical: 'bg-red-500/10 text-red-500 border-red-500/30'
+  excellent: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40',
+  good: 'bg-green-500/20 text-green-400 border-green-500/40',
+  normal: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40',
+  warning: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+  critical: 'bg-red-500/20 text-red-400 border-red-500/40'
 };
 
 function ExecutiveDashboard() {
