@@ -530,7 +530,7 @@
 
 .summary-item {
   padding: 16px;
-  background: var(--muted);
+  background: #1e1e2a;
   border-radius: 10px;
   text-align: center;
 }
@@ -538,7 +538,7 @@
 .summary-label {
   display: block;
   font-size: 11px;
-  color: var(--muted-foreground);
+  color: #8080a0;
   text-transform: uppercase;
   margin-bottom: 4px;
 }
@@ -546,13 +546,14 @@
 .summary-value {
   font-size: 18px;
   font-weight: 700;
+  color: #ffffff;
 }
 
 .simulation-insights,
 .simulation-recommendations {
   margin-top: 20px;
   padding: 16px;
-  background: var(--muted);
+  background: #1e1e2a;
   border-radius: 10px;
 }
 
@@ -560,14 +561,16 @@
 .simulation-recommendations h4 {
   font-size: 14px;
   margin-bottom: 12px;
+  color: #e0e0e8;
 }
 
 .insight-item {
   padding: 8px 12px;
-  background: var(--background);
+  background: #12121a;
   border-radius: 6px;
   margin-bottom: 8px;
   font-size: 14px;
+  color: #c0c0d0;
 }
 
 .simulation-recommendations ul {
