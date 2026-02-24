@@ -365,7 +365,7 @@ const Sidebar = () => {
             data-testid="nav-executive"
           >
             <Target size={18} />
-            <span>Executive</span>
+            <span>Intelligence Stratégique</span>
           </NavLink>
         )}
         
