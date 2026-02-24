@@ -10,3 +10,4 @@ export { CreativeCockpit } from './CreativeCockpit';
 export { ArtistCockpit } from './ArtistCockpit';
 export { FinanceCockpit } from './FinanceCockpit';
 export { PartnerCockpit } from './PartnerCockpit';
+export { PressAttacheCockpit } from './PressAttacheCockpit';
