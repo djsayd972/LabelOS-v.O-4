@@ -292,6 +292,11 @@ export const DashboardHome = () => {
           emptyMessage="Ajoutez vos premiers documents"
         />
       </div>
+
+      {/* Music Industry News */}
+      <div className="los-dashboard__section" style={{ marginTop: '2rem' }}>
+        <MusicNewsWidget maxItems={6} />
+      </div>
     </div>
   );
 };
