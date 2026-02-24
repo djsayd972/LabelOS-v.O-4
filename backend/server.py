@@ -854,6 +854,10 @@ app.include_router(websocket_router)
 ledger_router, _ = create_ledger_routes(db)
 app.include_router(ledger_router)
 
+# Press Relations Module
+press_router = create_press_routes(db, get_current_user_required)
+app.include_router(press_router)
+
 # Setup API Versioning (adds /api/v1/public/ and /api/v1/internal/ routes)
 setup_api_versioning(app, db)
 
