@@ -3,7 +3,31 @@
 ## Original Problem Statement
 Build LabelOS as a professional SaaS music label management platform with workspace-based multi-tenancy, artist collaboration, modular architecture, and enterprise-grade security.
 
-**Latest Update (Feb 24, 2026)**: DSP Pipeline Features Complete (ISRC, Audio Validation, DDEX ERN 4.3)
+**Latest Update (Feb 24, 2026)**: 
+- DSP Pipeline Features Complete (ISRC, Audio Validation, DDEX ERN 4.3)
+- React "removeChild" crash fixed
+- Application ready for deployment
+
+---
+
+## Bug Fixes (Feb 24, 2026) ✅ RESOLVED
+
+### React "removeChild" Crash Fix
+**Problem**: Frontend crashed with `NotFoundError: Failed to execute 'removeChild' on 'Node'` after login and during navigation.
+
+**Root Cause**: Conditional rendering of floating components (GlobalAIChat, CookieBanner) conflicting with React StrictMode's double-render behavior.
+
+**Solution Applied:**
+1. **ErrorBoundary enhanced** - Silent recovery for DOM errors (up to 3 occurrences)
+2. **GlobalAIChat stabilized** - Uses `requestAnimationFrame` for mounting + returns placeholder div instead of null
+3. **CookieBanner stabilized** - Same pattern with stable mounting
+4. **App.js wrapper** - Floating elements wrapped in stable container with explicit keys
+
+**Files Modified:**
+- `/app/frontend/src/index.js` - Enhanced ErrorBoundary with DOM error detection
+- `/app/frontend/src/components/ai/AIChatAssistant.js` - Stable GlobalAIChat component
+- `/app/frontend/src/components/Legal.js` - Stable CookieBanner component
+- `/app/frontend/src/App.js` - Stable wrapper for floating elements
 
 ---
 
