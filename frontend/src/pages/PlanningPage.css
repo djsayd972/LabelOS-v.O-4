@@ -75,7 +75,7 @@
 .toolbar-left h2 {
   font-size: 1.25rem;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--text-primary, #1D1D1F);
   margin: 0;
   min-width: 180px;
   text-align: center;
@@ -84,32 +84,32 @@
 
 .nav-btn {
   padding: 0.5rem;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--bg-secondary, #FFFFFF);
+  border: 1px solid var(--border-default, rgba(0, 0, 0, 0.08));
   border-radius: 8px;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--text-secondary, #6E6E73);
   cursor: pointer;
   transition: all 0.2s;
 }
 
 .nav-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
+  background: var(--bg-tertiary, #FAFAFA);
+  color: var(--text-primary, #1D1D1F);
 }
 
 .today-btn {
   padding: 0.5rem 1rem;
-  background: rgba(0, 224, 198, 0.1);
-  border: 1px solid rgba(0, 224, 198, 0.3);
+  background: var(--accent-gold-light, rgba(184, 151, 58, 0.1));
+  border: 1px solid var(--accent-gold, #B8973A);
   border-radius: 8px;
-  color: #00E0C6;
+  color: var(--accent-gold, #B8973A);
   font-size: 0.85rem;
   cursor: pointer;
   transition: all 0.2s;
 }
 
 .today-btn:hover {
-  background: rgba(0, 224, 198, 0.2);
+  background: var(--accent-gold-muted, rgba(184, 151, 58, 0.15));
 }
 
 .toolbar-right {
@@ -122,22 +122,23 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--text-secondary, #6E6E73);
 }
 
 .filter-group select {
   padding: 0.5rem 1rem;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--bg-secondary, #FFFFFF);
+  border: 1px solid var(--border-default, rgba(0, 0, 0, 0.08));
   border-radius: 8px;
-  color: #ffffff;
+  color: var(--text-primary, #1D1D1F);
   font-size: 0.9rem;
   cursor: pointer;
 }
 
 .view-toggle {
   display: flex;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--bg-secondary, #FFFFFF);
+  border: 1px solid var(--border-default, rgba(0, 0, 0, 0.08));
   border-radius: 8px;
   overflow: hidden;
 }
@@ -146,14 +147,14 @@
   padding: 0.5rem 0.75rem;
   background: transparent;
   border: none;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--text-tertiary, #AEAEB2);
   cursor: pointer;
   transition: all 0.2s;
 }
 
 .view-toggle button.active {
-  background: rgba(0, 224, 198, 0.2);
-  color: #00E0C6;
+  background: var(--accent-gold-light, rgba(184, 151, 58, 0.1));
+  color: var(--accent-gold, #B8973A);
 }
 
 /* Calendar Grid */
