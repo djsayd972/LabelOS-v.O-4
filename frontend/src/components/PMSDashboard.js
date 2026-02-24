@@ -1010,7 +1010,7 @@ export const PMSDashboardPage = () => {
           data-testid="tab-tasks"
         >
           <ListTodo size={18} />
-          Tasks
+          Tâches
           {stats?.tasks.total > 0 && <span className="tab-count">{stats.tasks.total}</span>}
         </button>
         <button
@@ -1019,7 +1019,7 @@ export const PMSDashboardPage = () => {
           data-testid="tab-alerts"
         >
           <Bell size={18} />
-          Alerts
+          Alertes
           {stats?.alerts.unread > 0 && <span className="tab-count alert">{stats.alerts.unread}</span>}
         </button>
         <button
