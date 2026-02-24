@@ -1,12 +1,12 @@
-/* LabelOS - Cockpit Today Widget Styles */
+/* LabelOS - Cockpit Today Widget Styles - Light Theme */
 
 .cockpit-today-widget {
-  background: linear-gradient(135deg, rgba(30, 30, 40, 0.95) 0%, rgba(20, 20, 30, 0.98) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--bg-card, #FFFFFF);
+  border: 1px solid var(--border-default, rgba(0, 0, 0, 0.08));
   border-radius: 16px;
   padding: 1.25rem 1.5rem;
   margin-bottom: 1.5rem;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--shadow-card, 0 2px 8px rgba(0, 0, 0, 0.04));
 }
 
 .cockpit-today-widget.loading,
@@ -21,7 +21,7 @@
   align-items: center;
   margin-bottom: 1rem;
   padding-bottom: 0.75rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid var(--border-default, rgba(0, 0, 0, 0.08));
 }
 
 .cockpit-today-widget .header-left {
@@ -34,35 +34,34 @@
   margin: 0;
   font-size: 1.1rem;
   font-weight: 600;
-  color: #fff;
+  color: var(--text-primary, #1D1D1F);
 }
 
 .cockpit-today-widget .sunrise-icon {
-  color: #FFB347;
-  filter: drop-shadow(0 0 4px rgba(255, 179, 71, 0.4));
+  color: #FF9500;
 }
 
 .cockpit-today-widget .assistant-name {
   font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--text-secondary, #6E6E73);
   padding: 0.2rem 0.6rem;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--bg-tertiary, #FAFAFA);
   border-radius: 20px;
 }
 
 .cockpit-today-widget .refresh-btn {
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--border-default, rgba(0, 0, 0, 0.08));
   border-radius: 8px;
   padding: 0.4rem;
   cursor: pointer;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--text-secondary, #6E6E73);
   transition: all 0.2s ease;
 }
 
 .cockpit-today-widget .refresh-btn:hover {
-  background: rgba(255, 255, 255, 0.05);
-  color: #fff;
+  background: var(--bg-tertiary, #FAFAFA);
+  color: var(--text-primary, #1D1D1F);
 }
 
 .cockpit-today-widget .refresh-btn.refreshing {
@@ -78,17 +77,17 @@
   justify-content: center;
   gap: 0.75rem;
   padding: 1.5rem;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--text-secondary, #6E6E73);
 }
 
 .cockpit-today-widget .widget-error {
-  color: #FF6B6B;
+  color: var(--color-status-error, #FF3B30);
 }
 
 .cockpit-today-widget .retry-btn {
-  background: rgba(255, 107, 107, 0.15);
-  border: 1px solid rgba(255, 107, 107, 0.3);
-  color: #FF6B6B;
+  background: rgba(255, 59, 48, 0.1);
+  border: 1px solid rgba(255, 59, 48, 0.2);
+  color: var(--color-status-error, #FF3B30);
   padding: 0.3rem 0.75rem;
   border-radius: 6px;
   cursor: pointer;
@@ -97,7 +96,7 @@
 }
 
 .cockpit-today-widget .retry-btn:hover {
-  background: rgba(255, 107, 107, 0.25);
+  background: rgba(255, 59, 48, 0.15);
 }
 
 /* Counters Row */
@@ -113,8 +112,8 @@
   flex-direction: column;
   align-items: center;
   padding: 0.5rem 1rem;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--bg-tertiary, #FAFAFA);
+  border: 1px solid var(--border-default, rgba(0, 0, 0, 0.06));
   border-radius: 10px;
   min-width: 80px;
 }
@@ -122,26 +121,26 @@
 .cockpit-today-widget .counter-pill .counter-value {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #fff;
+  color: var(--text-primary, #1D1D1F);
 }
 
 .cockpit-today-widget .counter-pill .counter-label {
   font-size: 0.7rem;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--text-secondary, #6E6E73);
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 
 .cockpit-today-widget .counter-pill.warning .counter-value {
-  color: #FFB347;
+  color: #FF9500;
 }
 
 .cockpit-today-widget .counter-pill.critical .counter-value {
-  color: #FF6B6B;
+  color: #FF3B30;
 }
 
 .cockpit-today-widget .counter-pill.success .counter-value {
-  color: #4ADE80;
+  color: #34C759;
 }
 
 /* Messages List */
@@ -156,28 +155,28 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.6rem 0.85rem;
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--bg-tertiary, #FAFAFA);
   border-radius: 10px;
   border-left: 3px solid transparent;
   transition: all 0.2s ease;
 }
 
 .cockpit-today-widget .message-item:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--bg-card, #FFFFFF);
 }
 
 .cockpit-today-widget .message-item.severity-critical {
-  border-left-color: #FF6B6B;
-  background: rgba(255, 107, 107, 0.05);
+  border-left-color: #FF3B30;
+  background: rgba(255, 59, 48, 0.04);
 }
 
 .cockpit-today-widget .message-item.severity-warning {
-  border-left-color: #FFB347;
-  background: rgba(255, 179, 71, 0.05);
+  border-left-color: #FF9500;
+  background: rgba(255, 149, 0, 0.04);
 }
 
 .cockpit-today-widget .message-item.severity-info {
-  border-left-color: rgba(255, 255, 255, 0.2);
+  border-left-color: var(--border-strong, rgba(0, 0, 0, 0.12));
 }
 
 /* Severity Badges */
@@ -192,24 +191,24 @@
 }
 
 .cockpit-today-widget .severity-badge.badge-critical {
-  background: rgba(255, 107, 107, 0.15);
-  color: #FF6B6B;
+  background: rgba(255, 59, 48, 0.1);
+  color: #FF3B30;
 }
 
 .cockpit-today-widget .severity-badge.badge-warning {
-  background: rgba(255, 179, 71, 0.15);
-  color: #FFB347;
+  background: rgba(255, 149, 0, 0.1);
+  color: #FF9500;
 }
 
 .cockpit-today-widget .severity-badge.badge-info {
-  background: rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.5);
+  background: var(--border-default, rgba(0, 0, 0, 0.06));
+  color: var(--text-secondary, #6E6E73);
 }
 
 .cockpit-today-widget .message-text {
   flex: 1;
   font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--text-primary, #1D1D1F);
   line-height: 1.4;
 }
 
@@ -218,9 +217,9 @@
   display: flex;
   align-items: center;
   gap: 0.35rem;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #fff;
+  background: var(--bg-card, #FFFFFF);
+  border: 1px solid var(--border-default, rgba(0, 0, 0, 0.08));
+  color: var(--text-primary, #1D1D1F);
   padding: 0.35rem 0.75rem;
   border-radius: 6px;
   font-size: 0.8rem;
@@ -230,8 +229,8 @@
 }
 
 .cockpit-today-widget .cta-btn:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.2);
+  background: var(--bg-tertiary, #FAFAFA);
+  border-color: var(--border-strong, rgba(0, 0, 0, 0.12));
 }
 
 /* Footer */
@@ -241,19 +240,19 @@
   gap: 0.75rem;
   margin-top: 1rem;
   padding-top: 0.75rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid var(--border-default, rgba(0, 0, 0, 0.08));
 }
 
 .cockpit-today-widget .workspace-name {
   font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--text-muted, #AEAEB2);
 }
 
 .cockpit-today-widget .department-badge {
   font-size: 0.7rem;
-  color: rgba(138, 180, 255, 0.8);
+  color: #007AFF;
   padding: 0.15rem 0.5rem;
-  background: rgba(138, 180, 255, 0.1);
+  background: rgba(0, 122, 255, 0.08);
   border-radius: 4px;
 }
 
