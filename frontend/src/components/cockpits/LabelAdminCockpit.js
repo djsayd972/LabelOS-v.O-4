@@ -7,6 +7,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../Auth';
 import { CockpitAssistantV2 } from './CockpitAssistantV2';
 import { CommunicationFeed } from '../communication/CommunicationFeed';
+import MusicNewsWidget from '../dashboard/MusicNewsWidget';
 import './CockpitAssistantV2.css';
 import { 
   Music, Calendar, Users, CheckSquare, Clock, TrendingUp,
