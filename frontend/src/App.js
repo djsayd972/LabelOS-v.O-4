@@ -1472,10 +1472,10 @@ const AppRoutes = () => {
         <Route path="/pricing" element={<PricingPage />} />
         
         {/* Auth Routes */}
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/register" element={<RegisterPage />} />
-        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-        <Route path="/reset-password" element={<ResetPasswordPage />} />
+        <Route path="/login" element={<RefactoredLoginPage />} />
+        <Route path="/register" element={<RefactoredRegisterPage />} />
+        <Route path="/forgot-password" element={<RefactoredForgotPasswordPage />} />
+        <Route path="/reset-password" element={<RefactoredResetPasswordPage />} />
         <Route path="/invite/accept" element={<InviteAcceptPage />} />
         <Route path="/activate" element={<ActivateAccountPage />} />
         
@@ -1483,7 +1483,7 @@ const AppRoutes = () => {
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/cookies" element={<CookiesPage />} />
-        <Route path="*" element={<LoginPage />} />
+        <Route path="*" element={<RefactoredLoginPage />} />
       </Routes>
     );
   }
@@ -1500,10 +1500,10 @@ const AppRoutes = () => {
         <Route path="/pricing" element={<PricingPage />} />
         
         {/* Auth Routes */}
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/register" element={<RegisterPage />} />
-        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-        <Route path="/reset-password" element={<ResetPasswordPage />} />
+        <Route path="/login" element={<RefactoredLoginPage />} />
+        <Route path="/register" element={<RefactoredRegisterPage />} />
+        <Route path="/forgot-password" element={<RefactoredForgotPasswordPage />} />
+        <Route path="/reset-password" element={<RefactoredResetPasswordPage />} />
         <Route path="/invite/accept" element={<InviteAcceptPage />} />
         <Route path="/activate" element={<ActivateAccountPage />} />
         
