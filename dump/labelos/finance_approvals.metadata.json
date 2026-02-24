@@ -1,0 +1,1 @@
+{"indexes":[{"v":{"$numberInt":"2"},"key":{"_id":{"$numberInt":"1"}},"name":"_id_"}],"uuid":"14e81d501fd946959bad26bb1415beab","collectionName":"finance_approvals","type":"collection"}

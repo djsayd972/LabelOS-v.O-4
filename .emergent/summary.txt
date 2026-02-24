@@ -2,189 +2,301 @@
 The user's initial goal was to build LabelOS, an enterprise SaaS platform. This has evolved into a far more ambitious long-term vision: architecting and implementing a modular, scalable AI Operating System for a music conglomerate. The user emphasizes building a nuclear power plant, not a food truck, prioritizing strategic control, standardization, and long-term value over simple features.
 
 The work is divided into phases:
-- **Phase 10 (Completed):** Implement core AI systems (AI Orchestrator, KPI Engine, Report Scheduler).
-- **Phase 11 (In Progress):** Implement strategic systems (Risk Engine, Executive Intelligence, Simulation Engine).
-- **Future Phases:** Focus on infrastructure stabilization, inter-label standardization, and building a strategic data lake.
+-   **Phase 10 (Completed):** Implement core AI systems.
+-   **Phase 11 (Completed):** Implement strategic systems.
+-   **Phase 12 (In Progress):** Harden the architecture to be enterprise-grade (versioning, cryptographic ledger, rate-limiting, testing, OpenAPI docs).
+-   **Phase 13 (Next):** Deploy the application to a live environment (Railway).
+
+PRODUCT REQUIREMENTS: The user has requested the following features and improvements:
+1.  Connect the application to a production database (Now using Railway).
+2.  Implement carte bancaire (Stripe payments).
+3.  Add a commentaire feature in the centre de commande ia (AI command center).
+4.  Address significant technical debt, including 292 endpoints without tests.
+5.  Deploy the application to Railway.
 
 **User's preferred language**: French
 
 **what currently exists?**
-- A full-stack application (React + FastAPI + MongoDB).
-- **Core AI Systems (Phase 10):** A fully implemented and tested suite including an AI Orchestrator, KPI Engine, and Report Scheduler. This includes both backend logic and a corresponding AI Cockpit frontend interface.
-- **Strategic Systems (Phase 11):** The backend for a Risk Engine and Simulation Engine has been created and integrated. A corresponding Executive Dashboard frontend page has been built but is currently debugging an error.
-- All enterprise documentation, AI API refactoring, and pre-deployment hardening from the previous session remain in place.
-- The application is still running on a local MongoDB instance due to a persistent, unresolved issue with connecting to the user's production MongoDB Atlas.
+A full-stack application (React + FastAPI) connected to a Railway-hosted MongoDB instance, with all data migrated from the previous local setup. The core AI (Phase 10) and Strategic (Phase 11) systems are functionally complete. Foundational modules for enterprise-grade features (API versioning, rate-limiting, cryptographic ledger, unit tests, OpenAPI) have been created. Configuration files (, , ) for deploying both the frontend and backend to Railway have been generated and are ready for the user to use for manual deployment.
 
 **Last working item**:
-- Last item agent was working: Debugging the Executive Dashboard. The dashboard page loads but displays an error. Backend logs indicate an  originating from the  file. This suggests a database query within the risk engine is returning , and the code is attempting to access its properties without a proper check.
-- Status: IN PROGRESS
-- Agent Testing Done: N
-- Which testing method agent to use? screenshot tool (after the bug is fixed to verify the UI)
-- User Testing Done: N
+-   Last item agent was working: Preparing all necessary configuration files for a manual deployment of the full-stack application to the Railway platform. This was in response to the user's direct request after automated CLI deployment failed due to invalid tokens. The agent created Dockerfiles, Nixpacks configurations, and a deployment guide.
+-   Status: FINISHED
+-   Agent Testing Done: N/A
+-   Which testing method agent to use? After the user completes the manual deployment on Railway, the next agent must use the  to conduct a comprehensive test of the live application across all features.
+-   User Testing Done: N
 
 **All Pending/In progress Issue list**:
-  - Issue 1: ** in Risk Engine (P0, CRITICAL)**
-  - Issue 2: **MongoDB Atlas Connection Failure (P1, CRITICAL BLOCKER)**
+-   Issue 1: **MongoDB Atlas Connection Failure (P2, BLOCKED)**
+-   Issue 2: **Low Test Coverage and Technical Debt (P0, CRITICAL)**
 
   Issues Detail:
   - Issue 1: 
-     - **Description**: The  page shows an error, and backend logs show an  in . This blocks the completion of the Executive Dashboard.
-     - **Attempted fixes**: The agent identified the error by checking the backend logs.
-     - **Next debug checklist**:
-        1. View the file .
-        2. Locate the line of code that queries the database and subsequently triggers the .
-        3. Add a check to handle cases where the database query returns  before attempting to access its attributes.
-        4. Restart the backend and test the  endpoint again with .
-        5. Once the backend is fixed, use the screenshot tool to verify the  page loads correctly.
-     - **Why fix this issue and what will be achieved with the fix?**: This will make the Executive Dashboard functional and complete the initial implementation of the strategic systems (Phase 11).
-     - **Status**:  IN PROGRESS
-     - **Is recurring issue?** N
-     - **Should Test frontend/backend/both after fix?** both
-     - **Blocked on other issue**: None
-
-  - Issue 2: 
-     - **Description**: The backend crashes when using the user-provided MongoDB Atlas connection string. The application has been reverted to a local MongoDB instance. This is a complete blocker for production deployment.
-     - **Attempted fixes**: Connection attempts via application and a direct Python script failed.
-     - **Next debug checklist**:
-        1. Guide the user to re-verify that **Network Access** in MongoDB Atlas is set to **Allow Access from Anywhere (0.0.0.0/0)**.
-        2. If that fails, ask the user to create a temporary new database user with a simple alphanumeric password to rule out special character issues.
-     - **Why fix this issue and what will be achieved with the fix?**: This is mandatory for deploying the application to production.
+     - **Description**: The application fails to connect to the user-provided MongoDB Atlas URL due to an SSL/TLS certificate error (). This is a recurring issue that blocks deployment to the user's preferred Atlas infrastructure.
+     - **Attempted fixes**: The agent tried updating the connection string with  and  using , but the error persisted. The issue was bypassed by migrating to a Railway-hosted MongoDB instance.
+     - **Next debug checklist**: 
+        1. Do not attempt to fix this unless the user explicitly prioritizes it over the current Railway setup.
+        2. If requested, investigate network/firewall rules on the user's cloud environment, as it may be blocking outbound connections required for TLS certificate validation.
+        3. Guide the user to ensure their Atlas cluster's network access list allows connections from .
+     - **Why fix this issue and what will be achieved with the fix?**: Resolving this would allow deployment on the user's preferred production infrastructure.
      - **Status**:  BLOCKED
      - **Is recurring issue?** Y
      - **Should Test frontend/backend/both after fix?** backend
-     - **Blocked on other issue**: User action required to check MongoDB Atlas settings.
+     - **Blocked on other issue**: Blocked on either user-side network configuration or a deeper platform issue.
+
+  - Issue 2: 
+     - **Description**: The user flagged significant technical debt, specifically highlighting that there are 292 endpoints without unit tests. The current test coverage is very low, posing a risk to application stability and future development.
+     - **Attempted fixes**: The agent set up the ============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.2, pluggy-1.6.0
+rootdir: /app
+plugins: asyncio-1.3.0, anyio-4.12.1, cov-7.0.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 533 items / 3 errors
+
+==================================== ERRORS ====================================
+__________ ERROR collecting backend/tests/test_billing_phase8_api.py ___________
+backend/tests/test_billing_phase8_api.py:15: in <module>
+    raise ValueError("REACT_APP_BACKEND_URL environment variable not set")
+E   ValueError: REACT_APP_BACKEND_URL environment variable not set
+_____________ ERROR collecting backend/tests/test_entry_system.py ______________
+backend/tests/test_entry_system.py:15: in <module>
+    API_URL = os.environ.get('REACT_APP_BACKEND_URL', 'http://localhost:8001') + "/api"
+              ^^
+E   NameError: name 'os' is not defined
+____________ ERROR collecting backend/tests/test_entry_system_p0.py ____________
+backend/tests/test_entry_system_p0.py:11: in <module>
+    API_URL = os.environ.get('REACT_APP_BACKEND_URL', 'http://localhost:8001') + "/api"
+              ^^
+E   NameError: name 'os' is not defined
+=============================== warnings summary ===============================
+../root/.venv/lib/python3.11/site-packages/starlette/formparsers.py:12
+  /root/.venv/lib/python3.11/site-packages/starlette/formparsers.py:12: PendingDeprecationWarning: Please use `import python_multipart` instead.
+    import multipart
+
+backend/core/events.py:132
+  /app/backend/core/events.py:132: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    class Event(BaseModel):
+
+backend/core/audit.py:34
+  /app/backend/core/audit.py:34: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    class AuditEntry(BaseModel):
+
+backend/core/crypto_ledger.py:46
+  /app/backend/core/crypto_ledger.py:46: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    class LedgerEntry(BaseModel):
+
+backend/core/openapi_docs.py:56
+  /app/backend/core/openapi_docs.py:56: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    class ErrorResponse(BaseModel):
+
+backend/core/openapi_docs.py:100
+  /app/backend/core/openapi_docs.py:100: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    class APIKeyCreate(BaseModel):
+
+backend/core/openapi_docs.py:146
+  /app/backend/core/openapi_docs.py:146: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    class WebhookCreate(BaseModel):
+
+backend/core/openapi_docs.py:162
+  /app/backend/core/openapi_docs.py:162: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    class WebhookPayload(BaseModel):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR backend/tests/test_billing_phase8_api.py - ValueError: REACT_APP_BACKEN...
+ERROR backend/tests/test_entry_system.py - NameError: name 'os' is not defined
+ERROR backend/tests/test_entry_system_p0.py - NameError: name 'os' is not def...
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+======================== 8 warnings, 3 errors in 1.24s ========================= framework, created the  directory structure, and wrote a few initial unit tests for core components like the event bus and crypto ledger.
+     - **Next debug checklist**:
+        1.  Resume work in the  directory.
+        2.  Prioritize writing tests for the most critical modules: , , , , and .
+        3.  Use  to measure coverage and aim for an initial target of 50%, with a final goal of 80%+.
+        4.  Use  or an in-memory DB for test fixtures to ensure tests are fast and isolated.
+     - **Why fix this issue and what will be achieved with the fix?**: Increases application stability, prevents regressions, and enables safer, faster future development, fulfilling the user's requirement for a nuclear grade system.
+     - **Status**:  IN PROGRESS
+     - **Is recurring issue?** N
+     - **Should Test frontend/backend/both after fix?** backend
+     - **Blocked on other issue**: None
 
 **In progress Task List**:
-- Task 1: **Finalize Strategic Systems (Phase 11)**
-  - **Description**: Complete the implementation of the Executive Dashboard, Risk Engine, and Simulation Engine.
-  - **Where to resume**: Fix the  in  as detailed in Issue 1. After the fix, perform a full visual verification of the Executive Dashboard UI and its three tabs (Overview, Risks, Simulation).
-  - **What will be achieved with this?**: A functional executive-level dashboard providing strategic insights into risk and simulations, aligning with the user's AI Operating System vision.
-  - **Status**:  IN PROGRESS
-  - **Should Test frontend/backend/both after fix?** both
-  - **Blocked on something**: Issue 1: in Risk Engine.
+-   Task 1: **Complete Enterprise-Grade Architecture Hardening**
+  -   **Description**: Fully implement the five key areas identified in the architecture audit to make the system nuclear grade. The foundational files have been created.
+  -   **Where to resume**: The  file has been updated to include the new modules. The next step is to flesh out the logic within each new module and write comprehensive tests.
+  -   **What will be achieved with this?**: The application will have a retro-compatible, secure, auditable, and well-documented API, meeting the user's enterprise-grade requirements.
+  -   **Status**:  IN PROGRESS
+  -   **Should Test frontend/backend/both after fix?** backend
+  -   **Blocked on something**: None
 
 **Upcoming and Future Tasks**
 Upcoming Tasks:
-*   **P1: Deploy to Production ():** Blocked by the MongoDB Atlas connection issue and the need for production Stripe credentials.
-*   **P2: Activate Refactored Auth Pages:** Wire the new  and  into the main router in . This remains a de-prioritized task.
+*   **P0: Validate Railway Deployment:** After the user confirms manual deployment, perform a full end-to-end test of the live application.
+*   **P1: Implement Stripe Payments:** Integrate Stripe for carte bancaire payments.
+*   **P2: Implement Comments in AI Center:** Add a commenting feature to the AI command center UI and backend.
 
 Future Tasks:
-*   **P2: Implement AI Operating System - Phase 2:** Based on  and user feedback, implement Redis for caching, Cloudflare R2 for storage, and SendGrid for notifications.
-*   **P3: Implement CVL Academy Module:** Integrate Vimeo and dedicated Stripe subscriptions for the training section.
-*   **P3: Strategic Data Architecture:** Begin work on standardizing data pipelines across labels and designing a strategic data lake, as per the user's long-term vision.
+*   **P2: Implement AI Operating System - Phase 2:** Implement Redis for caching, Cloudflare R2 for storage, and SendGrid for notifications.
+*   **P3: Implement CVL Academy Module:** Integrate Vimeo and dedicated Stripe subscriptions.
+*   **P3: Strategic Data Architecture:** Design and implement a strategic data lake and standardized data pipelines.
+*   **P3: Activate Refactored Auth Pages:** Wire the new  and  into .
 
 **Completed work in this session**
-- **Phase 10: Core AI Systems (COMPLETED)**
-  - **Backend**:
-    - Created and integrated , , , and .
-    - Added all necessary API endpoints, Pydantic models, and MongoDB indexes.
-    - Implemented a  for shared helper functions like role normalization.
-    - Debugged and resolved several issues, including role-based access control (case sensitivity) and JSON serialization of Pydantic models.
-  - **Frontend**:
-    - Created the  page with tabs for the AI Orchestrator, KPI Dashboard, and Report Scheduler.
-    - Integrated the new page into the application router and sidebar navigation.
-  - **Testing**:
-    - Performed extensive  testing for all new backend endpoints.
-    - Verified all frontend functionality with the screenshot tool.
-    - Achieved a **100% pass rate** from the  for the entire AI systems suite ().
-- **Phase 11: Strategic Systems (PARTIALLY COMPLETED)**
-  - **Backend**: Created and integrated  and . Endpoints tested successfully with .
-- **Documentation**: Updated  with the completion of Phase 10 and the plan for Phase 11.
+-   **Executive Dashboard Bugs Fixed:** Resolved  JSON serialization error in  and a boolean check error in .
+-   **Role-Based Access Control Implemented:** Added Executive and Centre IA links to the sidebar with visibility conditioned on user roles.
+-   **Proactive Bug Hunting:** Cleaned MongoDB collections (, ) to fix index creation errors and added preventative  projections across the backend.
+-   **Database Migration to Railway:** Successfully connected to a Railway-hosted MongoDB instance and migrated over 3,700 documents from the local database.
+-   **Enterprise Architecture Hardening Initiated:** Created foundational files for API Versioning (), Rate Limiting (), a Cryptographic Ledger (), and OpenAPI documentation ().
+-   **Deployment Preparation:** Created , , and  configurations for both frontend and backend, along with a , to facilitate manual deployment on Railway.
 
 **Earlier issues found/mentioned but not fixed**
    - **Auth Page Routing:**  still points to the old authentication component. The user explicitly de-prioritized this.
    - **Resend Email Integration:** The service is disabled pending domain verification by the user.
 
 **Known issue recurrence from previous fork**
-  - **Live Deployment Blocker ()**: The fundamental requirement for a functional production  persists. The failure to connect to Atlas is a continuation of this blocker.
-  - **Recurrence count**: 8
-  - **Status**: BLOCKED
+  - **Live Deployment Blocker ()**: The inability to connect to MongoDB Atlas persists and is a continuation of this recurring blocker. The issue has been bypassed by pivoting to a Railway-hosted MongoDB instance, but the root cause for Atlas remains unfixed.
+  - **Recurrence count**: 9
+  - **Status**: BLOCKED (for Atlas), WORKAROUND IN PLACE (with Railway)
 
 **Code Architecture**
 
 
 **Key Technical Concepts**
-- **AI Operating System:** The user's core vision of building a centralized, strategic intelligence platform for a conglomerate, focusing on control, standardization, and competitive advantage.
-- **Modular Backend Services:** The architecture is composed of distinct, single-responsibility Python files for each major feature (AI Orchestrator, Risk Engine, etc.), all integrated via FastAPI routers.
-- **Role Normalization:** A utility function was created to standardize user roles (e.g., converting label-admin to LABEL_ADMIN) before performing access control checks, preventing case-sensitivity and format bugs.
-- **Strategic Engines:** New concepts like a  (calculates systemic risk scores) and a  (models financial scenarios) have been introduced.
+-   **Database Migration:** The database was successfully migrated from a local instance to a cloud-hosted MongoDB on Railway using  and .
+-   **Deployment Configuration:** Use of , , and  to prepare an application for deployment on platforms like Railway.
+-   **Enterprise Architecture Patterns:**
+    -   **API Versioning:** Structuring API endpoints under a versioned path (e.g., ) to ensure backward compatibility.
+    -   **Rate Limiting:** Protecting APIs from abuse by limiting the number of requests a user can make in a given time frame.
+    -   **Cryptographic Ledger:** Creating an immutable, verifiable log of actions using cryptographic hashing and chaining (Merkle Tree concept).
 
 **key DB schema**
-- New collections were added for the new modules:
-  - : Logs for the AI orchestrator.
-  - : Stores periodic snapshots of Key Performance Indicators.
-  - : Stores generated reports.
-  - : Stores identified risks for analysis.
-  - : Stores results of financial simulations.
-- Indexes for these new collections were added to the  function in .
+  - : 
 
 **changes in tech stack**
-- No changes to the core stack (React, FastAPI, MongoDB). The architecture was extended with new Python modules.
+-   **Database Hosting:** Shifted from local MongoDB to cloud-hosted MongoDB on Railway.
+-   **Deployment Platform:** Targeted Railway for deployment, preparing necessary config files.
 
 **All files of reference**
-*   **New Backend Files**: , , , , , , 
-*   **New Frontend Files**: , 
-*   **Updated Core Files**: , , 
-*   **Test Reports**: 
-*   **Documentation**: 
+*   **New Core Backend Files**: , , , 
+*   **New Test Files**: , , 
+*   **New Deployment Files**: , and , ,  in both  and  directories.
+*   **Updated Core Files**: , 
+
+**Areas that need refactoring**:
+The user explicitly called out 292 endpoint sans test and beaucoup de dette technique. The entire application requires a significant testing and refactoring pass to improve code quality and stability, starting with the  directory.
 
 **key api endpoints**
-- **AI Core Endpoints**:
-    - 
-    - 
-    - 
-- **Strategic Endpoints**:
-    - 
-    - 
-    - 
+- **New Enterprise Endpoints (V1)**:
+    - : Public status check endpoint.
+    - : Internal endpoint to add an entry to the cryptographic ledger.
+    - : OpenAPI documentation for public partners.
 
 **Critical Info for New Agent**
-- **USER VISION IS PARAMOUNT:** The user's focus is on building a strategic AI Operating System, not just adding features. All implementation should reflect this nuclear power plant philosophy of robustness, scalability, and strategic value.
-- **COMMUNICATE IN FRENCH.** All user-facing communication must be in French.
-- **IMMEDIATE TASK:** Your first priority is to fix the  in the  to get the  working. This is the last piece of the current implementation phase.
-- **DEPLOYMENT IS BLOCKED.** Do not attempt to deploy. The MongoDB Atlas connection issue is a hard blocker that requires user action.
+-   **USER IS DEPLOYING MANUALLY.** Your first task is to support the user post-deployment. The configuration files are in the workspace. Once the user confirms the app is live, you must perform a full test.
+-   **PRIORITIES ARE CLEAR:** The user's priorities are: 1. **Deploy to Railway**, 2. **Test Endpoints**, 3. **Configure Stripe**, 4. **Apply Design System**. Stick to this order.
+-   **CONTINUE ARCHITECTURE HARDENING:** The biggest pending task is to complete the nuclear grade architecture, with the highest priority on writing unit tests to address the massive technical debt.
+-   **MONGODB ATLAS ISSUE IS A NO-GO (for now):** Do not attempt to fix the MongoDB Atlas SSL connection issue. The project is successfully running on Railway. Only revisit the Atlas issue if the user explicitly makes it the top priority again.
+-   **COMMUNICATE IN FRENCH.**
 
 **documents and test reports created in this job**
-- 
--  (updated)
+-   
 
 **Last 10 User Messages and any pending HUMAN messages** 
-1. **User asks to continue:** Agent was in the middle of a thought process, user prompted to continue. (DONE)
-2. **User provides new strategic vision:** Explained the goal is not a simple app but an AI Operating System for a conglomerate. (ACKNOWLEDGED, PIVOTED)
-3. **User clarifies vision with analogy:** Build a nuclear power plant. Not a food truck. (ACKNOWLEDGED)
-4. **User asks to continue (again):** Prompt to continue implementation. (DONE)
-5. **Agent successfully tests AI systems:** Testing agent confirms 100% pass rate for Core AI systems. (DONE)
-6. **Agent presents final work of AI systems:** Showed screenshots of the completed AI Cockpit. (DONE)
-7. **Agent starts next phase:** Agent announced the start of the strategic systems implementation. (DONE)
-8. **User asks to continue (again):** Prompt to continue. (DONE)
-9. **Agent shows working Executive Dashboard screenshot:** Screenshot shows the dashboard is visible but has an error. (IN PROGRESS)
-10. **Agent starts debugging:** Agent identifies the backend error from logs. (IN PROGRESS)
+10. : Provides a Railway project token for CLI deployment. (FAILED)
+9.  : Provides a second, different Railway token. (FAILED)
+8.  : Instructs the agent to switch to Option 3 - prepare all configuration files (, , ) for a manual deployment. (IN PROGRESS)
+7.  : Provides a MongoDB Atlas password to continue testing the connection. (IN PROGRESS)
+6.  : Acknowledges the Atlas connection is pending a password and asks to audit the current architecture against enterprise standards (nuclear grade). (DONE)
+5.  : Asks what is required to fix the identified architecture gaps (versioning, ledger, rate-limiting, docs, tests). (DONE)
+4.  : Asks for the reasoning behind the agent's proposed priority order (Rate-Limit -> Versioning -> Ledger). (DONE)
+3.  : Agrees with the plan and priorities. oui. (ACKNOWLEDGED)
+2.  : Updates the MONGO_URL to a new Railway instance and provides credentials, asking to restart the backend and then address other points (credit card, comments, tech debt). (DONE)
+1.  : States a clear priority list: 1. Deploy to Railway, 2. Test Endpoints, 3. Configure Stripe, 4. Apply Design System. (ACKNOWLEDGED)
 
 **Project Health Check:**
-- **Broken**:
-  - Production deployment is completely blocked by the failed MongoDB Atlas connection.
-  - The new Executive Dashboard feature is non-functional due to a backend bug.
-- **Mocked**: The Resend email service remains integrated but disabled pending user domain verification.
+-   **Broken**:
+    -   Deployment to the user's preferred MongoDB Atlas infrastructure is blocked due to an unresolved SSL/TLS issue.
+    -   The application is not yet deployed to any live environment.
+-   **Mocked**:
+    -   The Resend email service is integrated but disabled.
 
 **3rd Party Integrations**
 -   **Stripe**: Integrated, awaiting production keys. Uses User API Key.
 -   **OpenAI / Google AI**: Integrated for API calls via . Uses Emergent LLM Key.
--   **MongoDB**: Integrated. Connection to production Atlas is BROKEN.
+-   **MongoDB**: Successfully connected to and migrated data to a **Railway-hosted instance**. The connection to the user's production Atlas instance is BROKEN.
+-   **Railway**: Targeted for deployment. Config files are ready.
 -   **Resend**: Integrated but disabled. Requires User API Key.
 -   **slowapi**: Integrated for rate limiting.
 
 **Testing status**
-  - Testing agent used after significant changes: YES. A full test suite was run after completing the Core AI Systems, resulting in a 100% pass rate in .
+  - Testing agent used after significant changes: NO (Recent work was bug fixing and config file creation).
   - Troubleshoot agent used after agent stuck in loop: NO
-  - Test files created: None.
+  - Test files created: Yes, initial ============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.2, pluggy-1.6.0
+rootdir: /app
+plugins: asyncio-1.3.0, anyio-4.12.1, cov-7.0.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 533 items / 3 errors
+
+==================================== ERRORS ====================================
+__________ ERROR collecting backend/tests/test_billing_phase8_api.py ___________
+backend/tests/test_billing_phase8_api.py:15: in <module>
+    raise ValueError("REACT_APP_BACKEND_URL environment variable not set")
+E   ValueError: REACT_APP_BACKEND_URL environment variable not set
+_____________ ERROR collecting backend/tests/test_entry_system.py ______________
+backend/tests/test_entry_system.py:15: in <module>
+    API_URL = os.environ.get('REACT_APP_BACKEND_URL', 'http://localhost:8001') + "/api"
+              ^^
+E   NameError: name 'os' is not defined
+____________ ERROR collecting backend/tests/test_entry_system_p0.py ____________
+backend/tests/test_entry_system_p0.py:11: in <module>
+    API_URL = os.environ.get('REACT_APP_BACKEND_URL', 'http://localhost:8001') + "/api"
+              ^^
+E   NameError: name 'os' is not defined
+=============================== warnings summary ===============================
+../root/.venv/lib/python3.11/site-packages/starlette/formparsers.py:12
+  /root/.venv/lib/python3.11/site-packages/starlette/formparsers.py:12: PendingDeprecationWarning: Please use `import python_multipart` instead.
+    import multipart
+
+backend/core/events.py:132
+  /app/backend/core/events.py:132: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    class Event(BaseModel):
+
+backend/core/audit.py:34
+  /app/backend/core/audit.py:34: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    class AuditEntry(BaseModel):
+
+backend/core/crypto_ledger.py:46
+  /app/backend/core/crypto_ledger.py:46: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    class LedgerEntry(BaseModel):
+
+backend/core/openapi_docs.py:56
+  /app/backend/core/openapi_docs.py:56: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    class ErrorResponse(BaseModel):
+
+backend/core/openapi_docs.py:100
+  /app/backend/core/openapi_docs.py:100: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    class APIKeyCreate(BaseModel):
+
+backend/core/openapi_docs.py:146
+  /app/backend/core/openapi_docs.py:146: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    class WebhookCreate(BaseModel):
+
+backend/core/openapi_docs.py:162
+  /app/backend/core/openapi_docs.py:162: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    class WebhookPayload(BaseModel):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR backend/tests/test_billing_phase8_api.py - ValueError: REACT_APP_BACKEN...
+ERROR backend/tests/test_entry_system.py - NameError: name 'os' is not defined
+ERROR backend/tests/test_entry_system_p0.py - NameError: name 'os' is not def...
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+======================== 8 warnings, 3 errors in 0.79s ========================= structure and a few unit tests are in .
   - Known regressions: None.
 
 **Credentials to test flow:**
-- **Admin**:  / 
-- **Production Credentials Needed**:
-    - Functional  for MongoDB Atlas.
-    -  (production).
-    -  (production).
+-   **Active Database**: The  in  points to the Railway instance.
+-   **Admin User**:  / 
 
 **What agent forgot to execute**
-The agent correctly followed user direction, including the major pivot to the AI Operating System concept. No tasks were forgotten; work is blocked by a new bug and a persistent external configuration issue.</analysis>
+The agent followed all recent user directives and priorities. The remaining tasks from the user's list (Stripe, comments, tech debt) are correctly queued in the Upcoming Tasks and Pending Issues sections, to be addressed after the top-priority deployment is complete.</analysis>

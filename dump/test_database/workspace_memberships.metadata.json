@@ -1,0 +1,1 @@
+{"indexes":[{"v":{"$numberInt":"2"},"key":{"_id":{"$numberInt":"1"}},"name":"_id_"}],"uuid":"00e4514ca5f4445fa47e7e198423c78b","collectionName":"workspace_memberships","type":"collection"}

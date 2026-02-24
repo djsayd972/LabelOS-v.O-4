@@ -1,0 +1,1 @@
+{"indexes":[{"v":{"$numberInt":"2"},"key":{"_id":{"$numberInt":"1"}},"name":"_id_"}],"uuid":"a7edd9003930404d89cf45c9a679c582","collectionName":"comm_service_notes","type":"collection"}

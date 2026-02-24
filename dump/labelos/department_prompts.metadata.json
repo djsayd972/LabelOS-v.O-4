@@ -1,0 +1,1 @@
+{"indexes":[{"v":{"$numberInt":"2"},"key":{"_id":{"$numberInt":"1"}},"name":"_id_"},{"v":{"$numberInt":"2"},"key":{"workspace_id":{"$numberInt":"1"},"department":{"$numberInt":"1"},"intent":{"$numberInt":"1"}},"name":"workspace_id_1_department_1_intent_1","unique":true}],"uuid":"31252946a91049ee9f8ef29b6d1ada52","collectionName":"department_prompts","type":"collection"}

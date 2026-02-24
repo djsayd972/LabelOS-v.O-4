@@ -1,0 +1,1 @@
+{"indexes":[{"v":{"$numberInt":"2"},"key":{"_id":{"$numberInt":"1"}},"name":"_id_"}],"uuid":"2727f6ff4f5843acaf97f52231339b7b","collectionName":"external_contacts","type":"collection"}
