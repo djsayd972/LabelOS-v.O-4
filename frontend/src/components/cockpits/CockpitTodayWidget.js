@@ -91,16 +91,72 @@ export const CockpitTodayWidget = ({ roleName = 'Assistant' }) => {
   }, [API, token]);
 
   useEffect(() => {
-    // Only fetch when we have a token
-    if (token) {
-      fetchAssistantData();
-    }
+    let isMounted = true;
+    let intervalId;
+    
+    const loadData = async () => {
+      if (!token || !isMounted) return;
+      
+      const authToken = token || localStorage.getItem('accessToken');
+      
+      if (!authToken) {
+        if (isMounted) {
+          setError('Non authentifié');
+          setLoading(false);
+        }
+        return;
+      }
+
+      setLoading(true);
+      
+      try {
+        const response = await fetch(`${API}/api/cockpits/assistant/today`, {
+          headers: {
+            'Authorization': `Bearer ${authToken}`,
+            'Content-Type': 'application/json'
+          }
+        });
+
+        if (!isMounted) return;
+
+        if (!response.ok) {
+          const errData = await response.json().catch(() => ({}));
+          throw new Error(errData.detail || 'Erreur lors du chargement');
+        }
+
+        const result = await response.json();
+        if (isMounted) {
+          setData(result);
+          setError(null);
+        }
+      } catch (err) {
+        console.error('Assistant fetch error:', err);
+        if (isMounted) {
+          setError(err.message);
+        }
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+          setRefreshing(false);
+        }
+      }
+    };
+    
+    loadData();
+    
     // Refresh every 5 minutes
-    const interval = setInterval(() => {
-      if (token) fetchAssistantData(true);
+    intervalId = setInterval(() => {
+      if (token && isMounted) {
+        setRefreshing(true);
+        loadData();
+      }
     }, 5 * 60 * 1000);
-    return () => clearInterval(interval);
-  }, [token, fetchAssistantData]);
+    
+    return () => {
+      isMounted = false;
+      if (intervalId) clearInterval(intervalId);
+    };
+  }, [API, token]);
 
   const handleCTA = (href) => {
     if (href.startsWith('http')) {
