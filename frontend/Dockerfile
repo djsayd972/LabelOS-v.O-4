@@ -1,10 +1,10 @@
-FROM node:18-alpine AS builder
+FROM node:20-alpine AS builder
 
 WORKDIR /app
 
 COPY package.json ./
 
-RUN yarn install
+RUN yarn install --ignore-engines
 
 COPY . .
 
@@ -13,7 +13,7 @@ ENV REACT_APP_BACKEND_URL=$REACT_APP_BACKEND_URL
 
 RUN yarn build
 
-FROM node:18-alpine AS runner
+FROM node:20-alpine AS runner
 WORKDIR /app
 
 RUN npm install -g serve
