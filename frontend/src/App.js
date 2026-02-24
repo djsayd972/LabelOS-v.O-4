@@ -699,8 +699,8 @@ const Dashboard = () => {
           icon={FolderKanban} 
           data={projects}
           columns={[
-            { key: 'title', label: 'Title' },
-            { key: 'status', label: 'Status' }
+            { key: 'title', label: 'Titre' },
+            { key: 'status', label: 'Statut' }
           ]}
           linkTo="/projects"
         />
@@ -709,8 +709,8 @@ const Dashboard = () => {
           icon={FileText} 
           data={documents}
           columns={[
-            { key: 'title', label: 'Title' },
-            { key: 'status', label: 'Status' }
+            { key: 'title', label: 'Titre' },
+            { key: 'status', label: 'Statut' }
           ]}
           linkTo="/documents"
         />
