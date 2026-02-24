@@ -224,6 +224,11 @@ export const LabelAdminCockpit = ({ user }) => {
           refreshInterval={30000}
         />
       </section>
+
+      {/* Music Industry News Widget */}
+      <section className="cockpit-section full-width" style={{ marginTop: '1.5rem' }}>
+        <MusicNewsWidget maxItems={8} />
+      </section>
     </div>
   );
 };
