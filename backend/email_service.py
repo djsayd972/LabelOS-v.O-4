@@ -5,7 +5,6 @@
 import os
 import asyncio
 import logging
-import resend
 from typing import Optional
 from dotenv import load_dotenv
 
@@ -13,15 +12,25 @@ load_dotenv()
 
 logger = logging.getLogger(__name__)
 
+# Conditional import for resend
+try:
+    import resend
+    RESEND_AVAILABLE = True
+except ImportError:
+    logger.warning("resend module not installed - emails will be logged only")
+    resend = None
+    RESEND_AVAILABLE = False
+
 # Initialize Resend (optional - may be empty in INTERNAL mode)
 RESEND_API_KEY = os.environ.get("RESEND_API_KEY", "").strip()
-resend.api_key = RESEND_API_KEY if RESEND_API_KEY else None
+if RESEND_AVAILABLE and RESEND_API_KEY:
+    resend.api_key = RESEND_API_KEY
 SENDER_EMAIL = os.environ.get("SENDER_EMAIL", "onboarding@resend.dev")
 
 # Check if email service is available
-EMAIL_ENABLED = bool(RESEND_API_KEY)
+EMAIL_ENABLED = bool(RESEND_API_KEY) and RESEND_AVAILABLE
 if not EMAIL_ENABLED:
-    logger.warning("RESEND_API_KEY not configured - emails will be logged only (INTERNAL mode)")
+    logger.warning("Email service disabled - missing RESEND_API_KEY or resend module")
 
 class EmailService:
     """Real email service using Resend - gracefully degrades in INTERNAL mode"""
