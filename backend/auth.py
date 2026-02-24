@@ -8,11 +8,12 @@ import bcrypt
 import jwt
 import os
 import uuid
+import logging
 
-# JWT Configuration - No default value to force proper configuration
-JWT_SECRET = os.environ.get('JWT_SECRET')
-if not JWT_SECRET:
-    raise RuntimeError("JWT_SECRET environment variable is required")
+# JWT Configuration - Use default for development/testing, production should set it
+JWT_SECRET = os.environ.get('JWT_SECRET', 'labelos-dev-secret-change-in-production')
+if JWT_SECRET == 'labelos-dev-secret-change-in-production':
+    logging.getLogger(__name__).warning("⚠️ Using default JWT_SECRET - set JWT_SECRET env var in production!")
 JWT_ALGORITHM = "HS256"
 JWT_EXPIRATION_HOURS = 24
 
