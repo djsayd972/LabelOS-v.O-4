@@ -218,7 +218,7 @@ function AICockpit() {
         <div className="ai-cockpit__title-group">
           <h1 className="ai-cockpit__title">
             <Brain className="w-8 h-8" />
-            Centre de Commande IA
+            Assistant IA
           </h1>
           <p className="ai-cockpit__subtitle">
             Orchestrateur IA, KPIs temps réel et génération de rapports
