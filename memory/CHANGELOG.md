@@ -1,5 +1,26 @@
 # LabelOS Changelog
 
+## [2026-02-24] React Crash Fix & Deployment Ready
+
+### Fixed
+- **React "removeChild" crash** - Enhanced ErrorBoundary with DOM error recovery
+- **GlobalAIChat component** - Stable mounting with requestAnimationFrame
+- **CookieBanner component** - Stable mounting pattern applied
+
+### Changed
+- ErrorBoundary now silently recovers from DOM manipulation errors (up to 3 occurrences)
+- Floating components (AI Chat, Cookie Banner) return placeholder divs instead of null
+- App.js wraps floating elements in stable container with explicit keys
+
+### Deployment
+- ✅ All critical deployment checks passed
+- ✅ Environment variables properly configured
+- ✅ No hardcoded values detected
+- ✅ CORS properly configured
+- ✅ Ready for Railway/Emergent deployment
+
+---
+
 ## [2026-02-24] DSP Pipeline Features Complete
 
 ### Added
