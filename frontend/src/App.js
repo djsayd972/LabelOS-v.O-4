@@ -901,9 +901,9 @@ const ListPage = ({ title, icon: Icon, fetchFn, createFn, deleteFn, fields, enti
                   <td colSpan={6} className="empty-row">
                     <div className="empty-state">
                       <Icon size={32} />
-                      <span>No {entityName} found</span>
+                      <span>Aucun élément trouvé</span>
                       <button onClick={handleAddNew} className="cyber-btn primary small">
-                        <Plus size={14} /> Add First {entityName.slice(0, -1)}
+                        <Plus size={14} /> Ajouter
                       </button>
                     </div>
                   </td>
