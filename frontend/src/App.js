@@ -202,6 +202,8 @@ const Header = () => {
             <LogOut size={18} />
           </button>
         )}
+        {/* Real-time status indicator */}
+        <RealtimeIndicator compact />
         <div 
           className="user-profile" 
           data-testid="user-profile"
