@@ -6,13 +6,24 @@ from typing import Optional, Dict
 from datetime import datetime, timezone
 import os
 import uuid
+import logging
 
-from emergentintegrations.payments.stripe.checkout import (
-    StripeCheckout, 
-    CheckoutSessionResponse, 
-    CheckoutStatusResponse, 
-    CheckoutSessionRequest
-)
+# Conditional import for emergentintegrations
+try:
+    from emergentintegrations.payments.stripe.checkout import (
+        StripeCheckout, 
+        CheckoutSessionResponse, 
+        CheckoutStatusResponse, 
+        CheckoutSessionRequest
+    )
+    STRIPE_IMPORTS_AVAILABLE = True
+except ImportError:
+    logging.getLogger(__name__).warning("emergentintegrations not available - Stripe billing disabled")
+    StripeCheckout = None
+    CheckoutSessionResponse = None
+    CheckoutStatusResponse = None
+    CheckoutSessionRequest = None
+    STRIPE_IMPORTS_AVAILABLE = False
 
 from auth import decode_token, security
 
@@ -20,11 +31,10 @@ billing_router = APIRouter(prefix="/api/billing", tags=["billing"])
 
 # Stripe Configuration (optional in INTERNAL mode)
 STRIPE_API_KEY = os.environ.get('STRIPE_API_KEY', '').strip()
-BILLING_ENABLED = bool(STRIPE_API_KEY)
+BILLING_ENABLED = bool(STRIPE_API_KEY) and STRIPE_IMPORTS_AVAILABLE
 
 if not BILLING_ENABLED:
-    import logging
-    logging.getLogger(__name__).warning("STRIPE_API_KEY not configured - billing disabled (INTERNAL mode)")
+    logging.getLogger(__name__).warning("Billing disabled - missing STRIPE_API_KEY or emergentintegrations")
 
 # ============== SUBSCRIPTION PLANS ==============
 SUBSCRIPTION_PLANS = {
