@@ -10,6 +10,18 @@ from datetime import datetime, timezone, timedelta
 from enum import Enum
 import uuid
 
+# Real-time broadcast imports
+try:
+    from realtime_broadcast import (
+        broadcast_task_update, 
+        broadcast_release_update,
+        broadcast_entity_change,
+        broadcast_dashboard_refresh
+    )
+    REALTIME_ENABLED = True
+except ImportError:
+    REALTIME_ENABLED = False
+
 pms_router = APIRouter(prefix="/api/pms", tags=["pms"])
 security = HTTPBearer(auto_error=False)
 
