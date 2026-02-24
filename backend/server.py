@@ -845,6 +845,10 @@ app.include_router(simulation_router)
 from music_news import router as music_news_router
 app.include_router(music_news_router)
 
+# Include WebSocket Real-time Manager
+from websocket_manager import router as websocket_router
+app.include_router(websocket_router)
+
 # Include Phase 13: Enterprise Hardening - Crypto Ledger
 ledger_router, _ = create_ledger_routes(db)
 app.include_router(ledger_router)
