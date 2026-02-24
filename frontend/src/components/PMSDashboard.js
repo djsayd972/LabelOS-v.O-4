@@ -853,7 +853,7 @@ export const PMSDashboardPage = () => {
   
   const renderDashboard = () => {
     if (loading || !summary || !stats) {
-      return <div className="loading-state">Loading PMS Dashboard...</div>;
+      return <div className="loading-state">Chargement du tableau de bord PMS...</div>;
     }
     
     return (
@@ -866,13 +866,13 @@ export const PMSDashboardPage = () => {
             </div>
             <div className="stat-info">
               <span className="stat-value">{stats.tasks.total}</span>
-              <span className="stat-label">Total Tasks</span>
+              <span className="stat-label">Total Tâches</span>
             </div>
             <div className="stat-breakdown">
-              <span className="breakdown-item todo">{stats.tasks.by_status.todo} To Do</span>
-              <span className="breakdown-item progress">{stats.tasks.by_status.in_progress} In Progress</span>
+              <span className="breakdown-item todo">{stats.tasks.by_status.todo} À faire</span>
+              <span className="breakdown-item progress">{stats.tasks.by_status.in_progress} En cours</span>
               {stats.tasks.overdue > 0 && (
-                <span className="breakdown-item overdue">{stats.tasks.overdue} Overdue</span>
+                <span className="breakdown-item overdue">{stats.tasks.overdue} En retard</span>
               )}
             </div>
           </div>
@@ -883,14 +883,14 @@ export const PMSDashboardPage = () => {
             </div>
             <div className="stat-info">
               <span className="stat-value">{stats.alerts.unread}</span>
-              <span className="stat-label">Unread Alerts</span>
+              <span className="stat-label">Alertes non lues</span>
             </div>
             <div className="stat-breakdown">
               {stats.alerts.by_severity.critical > 0 && (
-                <span className="breakdown-item critical">{stats.alerts.by_severity.critical} Critical</span>
+                <span className="breakdown-item critical">{stats.alerts.by_severity.critical} Critique</span>
               )}
               {stats.alerts.by_severity.warning > 0 && (
-                <span className="breakdown-item warning">{stats.alerts.by_severity.warning} Warning</span>
+                <span className="breakdown-item warning">{stats.alerts.by_severity.warning} Avertissement</span>
               )}
             </div>
           </div>
@@ -904,16 +904,16 @@ export const PMSDashboardPage = () => {
               <span className="stat-label">Releases</span>
             </div>
             <div className="stat-breakdown">
-              <span className="breakdown-item draft">{stats.releases.by_status.DRAFT} Draft</span>
-              <span className="breakdown-item ready">{stats.releases.by_status.READY} Ready</span>
-              <span className="breakdown-item live">{stats.releases.by_status.LIVE} Live</span>
+              <span className="breakdown-item draft">{stats.releases.by_status.DRAFT} Brouillon</span>
+              <span className="breakdown-item ready">{stats.releases.by_status.READY} Prêt</span>
+              <span className="breakdown-item live">{stats.releases.by_status.LIVE} En ligne</span>
             </div>
           </div>
         </div>
         
         {/* Release Pipeline */}
         <div className="section pipeline-section">
-          <h3>Release Pipeline</h3>
+          <h3>Pipeline des Releases</h3>
           <div className="pipeline">
             {Object.entries(summary.releases_pipeline).map(([status, count]) => (
               <div key={status} className={`pipeline-stage ${status.toLowerCase()}`} data-testid={`pipeline-${status}`}>
