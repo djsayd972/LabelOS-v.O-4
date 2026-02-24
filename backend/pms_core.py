@@ -715,6 +715,14 @@ def create_pms_routes(db, audit_logger, rbac_checker):
             diff=diff
         )
         
+        # Real-time broadcast
+        if REALTIME_ENABLED:
+            try:
+                updated_task = await db.pms_tasks.find_one({"id": task_id}, {"_id": 0})
+                await broadcast_task_update(task_id, "updated", updated_task, user["tenant_id"])
+            except Exception as e:
+                pass  # Don't fail on broadcast error
+        
         return await get_task(request, task_id, user)
     
     @pms_router.delete("/tasks/{task_id}")
