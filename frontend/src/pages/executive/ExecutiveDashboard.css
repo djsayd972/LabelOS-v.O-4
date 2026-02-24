@@ -236,10 +236,12 @@
 .alert-name {
   flex: 1;
   font-weight: 500;
+  color: #e0e0e8;
 }
 
 .alert-value {
   font-weight: 600;
+  color: #ffffff;
 }
 
 /* Metrics */
