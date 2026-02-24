@@ -137,10 +137,29 @@ export const AIChatAssistant = ({
   }, [isOpen, token]);
 
   useEffect(() => {
-    if (currentConversationId) {
-      fetchMessages(currentConversationId);
+    let isMounted = true;
+    
+    if (currentConversationId && token) {
+      const load = async () => {
+        try {
+          const res = await fetch(`${API}/api/ai/conversations/${currentConversationId}/messages`, {
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+          if (res.ok && isMounted) {
+            const data = await res.json();
+            setMessages(data.messages || []);
+          }
+        } catch (err) {
+          if (isMounted) console.error('Failed to fetch messages:', err);
+        }
+      };
+      load();
     }
-  }, [currentConversationId, fetchMessages]);
+    
+    return () => {
+      isMounted = false;
+    };
+  }, [currentConversationId, token]);
 
   // Send message
   const sendMessage = async () => {
