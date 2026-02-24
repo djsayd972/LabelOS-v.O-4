@@ -255,6 +255,7 @@
   padding: 16px;
   border-radius: 10px;
   border: 1px solid;
+  background: #12121a;
 }
 
 .metric-header {
@@ -267,17 +268,19 @@
 .metric-name {
   font-size: 13px;
   font-weight: 500;
+  color: #c0c0d0;
 }
 
 .metric-value {
   font-size: 20px;
   font-weight: 700;
   margin-bottom: 8px;
+  color: #ffffff;
 }
 
 .metric-score-bar {
   height: 4px;
-  background: rgba(0, 0, 0, 0.1);
+  background: #2a2a3a;
   border-radius: 2px;
   overflow: hidden;
 }
