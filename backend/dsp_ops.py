@@ -643,29 +643,38 @@ class DSPOpsAccessChecker:
     def can_create_release(self, user: Dict) -> bool:
         """Admin and Manager can create releases"""
         role = user.get("role", "viewer")
-        return role in ["super_admin", "admin", "manager"]
+        system_role = user.get("system_role", "")
+        # Include both legacy roles and system roles
+        allowed_roles = ["super_admin", "admin", "manager", "label-admin"]
+        allowed_system_roles = ["SYSTEM_ADMIN", "LABEL_ADMIN", "MANAGER"]
+        return role in allowed_roles or system_role in allowed_system_roles
     
     def can_edit_release(self, user: Dict, release: Dict) -> bool:
         """Check if user can edit a release"""
         role = user.get("role", "viewer")
+        system_role = user.get("system_role", "")
         status = release.get("status", "DRAFT")
         
         # Viewers and Artists cannot edit
-        if role in ["viewer", "artist"]:
+        if role in ["viewer", "artist"] and system_role not in ["SYSTEM_ADMIN", "LABEL_ADMIN", "MANAGER"]:
             return False
         
         # After SENT, only admin can edit
         if status in [ReleaseStatus.SENT.value, ReleaseStatus.LIVE.value]:
-            return role in ["super_admin", "admin"]
+            return role in ["super_admin", "admin", "label-admin"] or system_role in ["SYSTEM_ADMIN", "LABEL_ADMIN"]
         
         return True
     
     def can_delete_release(self, user: Dict, release: Dict) -> bool:
         """Only admin can delete, and not after SENT"""
         role = user.get("role", "viewer")
+        system_role = user.get("system_role", "")
         status = release.get("status", "DRAFT")
         
-        if role not in ["super_admin", "admin"]:
+        allowed_roles = ["super_admin", "admin", "label-admin"]
+        allowed_system_roles = ["SYSTEM_ADMIN", "LABEL_ADMIN"]
+        
+        if role not in allowed_roles and system_role not in allowed_system_roles:
             return False
         
         # Cannot delete after SENT
