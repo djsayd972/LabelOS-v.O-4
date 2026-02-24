@@ -413,6 +413,36 @@ async def check_permission(
         "allowed": scope != "none"
     }
 
+@api_router.get("/enterprise/services/status")
+async def get_enterprise_services_status(
+    user: dict = Depends(get_current_user_required)
+):
+    """Get status of enterprise services (Redis, Storage, etc.)"""
+    role = user.get("system_role") or user.get("role")
+    if role not in ["SYSTEM_ADMIN", "LABEL_ADMIN"]:
+        raise HTTPException(status_code=403, detail="Admin access required")
+    
+    status = {
+        "redis": {"type": "unknown", "available": False},
+        "storage": {"initialized": False, "buckets": []},
+        "websocket": {"active": True},
+        "database": {"connected": True}
+    }
+    
+    try:
+        from services.redis_service import get_redis_stats
+        status["redis"] = get_redis_stats()
+    except Exception as e:
+        status["redis"]["error"] = str(e)
+    
+    try:
+        from services.storage_service import get_storage_status
+        status["storage"] = get_storage_status()
+    except Exception as e:
+        status["storage"]["error"] = str(e)
+    
+    return status
+
 @api_router.get("/enterprise/audit/logs")
 async def get_audit_logs(
     request: Request,
