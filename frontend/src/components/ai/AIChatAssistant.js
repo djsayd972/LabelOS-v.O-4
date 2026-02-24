@@ -419,23 +419,40 @@ export const AIChatAssistant = ({
 };
 
 // Global floating chat wrapper (for App.js)
+// Uses stable mounting to prevent "removeChild" errors during auth transitions
 export const GlobalAIChat = () => {
   const { isAuthenticated, token } = useAuth();
   const [shouldRender, setShouldRender] = useState(false);
+  const mountedRef = useRef(true);
   
-  // Delay rendering to avoid hydration issues
+  // Delay rendering to avoid hydration issues and DOM conflicts
   useEffect(() => {
+    mountedRef.current = true;
+    
     if (isAuthenticated && token) {
-      const timer = setTimeout(() => setShouldRender(true), 100);
-      return () => clearTimeout(timer);
+      // Use requestAnimationFrame for more stable mounting
+      const frame = requestAnimationFrame(() => {
+        if (mountedRef.current) {
+          setShouldRender(true);
+        }
+      });
+      return () => {
+        cancelAnimationFrame(frame);
+        mountedRef.current = false;
+      };
     } else {
       setShouldRender(false);
     }
+    
+    return () => {
+      mountedRef.current = false;
+    };
   }, [isAuthenticated, token]);
   
-  // Only show for authenticated users
+  // Only show for authenticated users - render nothing instead of null
+  // to avoid DOM node removal issues
   if (!shouldRender) {
-    return null;
+    return <div data-testid="ai-chat-placeholder" style={{ display: 'none' }} />;
   }
   
   return <AIChatAssistant embedded={false} defaultOpen={false} />;
