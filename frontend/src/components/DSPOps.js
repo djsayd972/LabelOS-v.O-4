@@ -14,7 +14,7 @@ const API_URL = process.env.REACT_APP_BACKEND_URL;
 // ============== HELPER FUNCTIONS ==============
 
 const getAuthHeaders = () => {
-  const token = localStorage.getItem('access_token');
+  const token = localStorage.getItem('labelos_token');
   return {
     'Authorization': `Bearer ${token}`,
     'Content-Type': 'application/json'
