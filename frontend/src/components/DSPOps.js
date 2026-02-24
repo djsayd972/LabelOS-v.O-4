@@ -833,13 +833,21 @@ export const DSPOpsPage = () => {
   
   // When release selected
   useEffect(() => {
+    let isMounted = true;
+    
     if (selectedRelease) {
       fetchTracks(selectedRelease.id);
       fetchQCResult(selectedRelease.id);
     } else {
-      setTracks([]);
-      setQcResult(null);
+      if (isMounted) {
+        setTracks([]);
+        setQcResult(null);
+      }
     }
+    
+    return () => {
+      isMounted = false;
+    };
   }, [selectedRelease, fetchTracks, fetchQCResult]);
   
   // ============== HANDLERS ==============
