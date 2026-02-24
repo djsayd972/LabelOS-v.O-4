@@ -200,15 +200,67 @@ export const CockpitAssistantV2 = ({ compact = false }) => {
   }, [API, token]);
 
   useEffect(() => {
-    if (token) {
-      fetchAssistantData();
-    }
+    let isMounted = true;
+    let intervalId;
+    
+    const loadData = async () => {
+      if (token && isMounted) {
+        const authToken = token || localStorage.getItem('accessToken');
+        if (!authToken) {
+          if (isMounted) {
+            setError('Non authentifié');
+            setLoading(false);
+          }
+          return;
+        }
+
+        try {
+          const response = await fetch(`${API}/api/cockpits/v2/assistant`, {
+            headers: {
+              'Authorization': `Bearer ${authToken}`,
+              'Content-Type': 'application/json'
+            }
+          });
+
+          if (!response.ok) {
+            const errData = await response.json().catch(() => ({}));
+            throw new Error(errData.detail || 'Erreur de chargement');
+          }
+
+          const result = await response.json();
+          if (isMounted) {
+            setData(result);
+            setError(null);
+          }
+        } catch (err) {
+          console.error('Assistant V2 fetch error:', err);
+          if (isMounted) {
+            setError(err.message);
+          }
+        } finally {
+          if (isMounted) {
+            setLoading(false);
+            setRefreshing(false);
+          }
+        }
+      }
+    };
+    
+    loadData();
+    
     // Refresh every 3 minutes
-    const interval = setInterval(() => {
-      if (token) fetchAssistantData(true);
+    intervalId = setInterval(() => {
+      if (token && isMounted) {
+        setRefreshing(true);
+        loadData();
+      }
     }, 3 * 60 * 1000);
-    return () => clearInterval(interval);
-  }, [token, fetchAssistantData]);
+    
+    return () => {
+      isMounted = false;
+      if (intervalId) clearInterval(intervalId);
+    };
+  }, [API, token]);
 
   const handleNavigate = (href) => {
     if (href.startsWith('http')) {
