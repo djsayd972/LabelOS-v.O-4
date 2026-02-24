@@ -90,8 +90,20 @@ function ExecutiveDashboard() {
   }, [getAuthHeaders]);
 
   useEffect(() => {
-    fetchHealth();
-    fetchRisks();
+    let isMounted = true;
+    
+    const loadData = async () => {
+      if (isMounted) {
+        await fetchHealth();
+        await fetchRisks();
+      }
+    };
+    
+    loadData();
+    
+    return () => {
+      isMounted = false;
+    };
   }, [fetchHealth, fetchRisks]);
 
   // Run Simulation

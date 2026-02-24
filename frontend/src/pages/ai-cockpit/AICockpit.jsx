@@ -81,18 +81,25 @@ function AICockpit() {
 
   // Fetch departments
   useEffect(() => {
+    let isMounted = true;
+    
     const fetchDepartments = async () => {
       try {
         const res = await fetch(`${API_URL}/api/ai/prompts/departments`, {
           headers: getAuthHeaders()
         });
+        if (!isMounted) return;
         const data = await res.json();
         setDepartments(data.departments || []);
       } catch (err) {
-        console.error('Error fetching departments:', err);
+        if (isMounted) console.error('Error fetching departments:', err);
       }
     };
     fetchDepartments();
+    
+    return () => {
+      isMounted = false;
+    };
   }, [getAuthHeaders]);
 
   // Fetch KPI Dashboard
@@ -133,8 +140,20 @@ function AICockpit() {
   }, [getAuthHeaders]);
 
   useEffect(() => {
-    fetchKPIDashboard();
-    fetchReports();
+    let isMounted = true;
+    
+    const loadData = async () => {
+      if (isMounted) {
+        await fetchKPIDashboard();
+        await fetchReports();
+      }
+    };
+    
+    loadData();
+    
+    return () => {
+      isMounted = false;
+    };
   }, [fetchKPIDashboard, fetchReports]);
 
   // AI Orchestrator submit
