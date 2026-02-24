@@ -142,19 +142,51 @@ function AICockpit() {
   useEffect(() => {
     let isMounted = true;
     
-    const loadData = async () => {
-      if (isMounted) {
-        await fetchKPIDashboard();
-        await fetchReports();
+    const loadKPIs = async () => {
+      setLoading(prev => ({ ...prev, kpi: true }));
+      try {
+        const res = await fetch(`${API_URL}/api/kpi/dashboard`, {
+          headers: getAuthHeaders()
+        });
+        if (!isMounted) return;
+        const data = await res.json();
+        setKpiDashboard(data);
+      } catch (err) {
+        if (isMounted) setError('Erreur lors du chargement des KPIs');
+      } finally {
+        if (isMounted) setLoading(prev => ({ ...prev, kpi: false }));
       }
     };
     
-    loadData();
+    const loadReports = async () => {
+      setLoading(prev => ({ ...prev, reports: true }));
+      try {
+        const [templatesRes, reportsRes] = await Promise.all([
+          fetch(`${API_URL}/api/reports/templates`, { headers: getAuthHeaders() }),
+          fetch(`${API_URL}/api/reports/generated?limit=10`, { headers: getAuthHeaders() })
+        ]);
+        
+        if (!isMounted) return;
+        
+        const templatesData = await templatesRes.json();
+        const reportsData = await reportsRes.json();
+        
+        setTemplates(templatesData.templates || []);
+        setReports(reportsData.reports || []);
+      } catch (err) {
+        if (isMounted) console.error('Error fetching reports:', err);
+      } finally {
+        if (isMounted) setLoading(prev => ({ ...prev, reports: false }));
+      }
+    };
+    
+    loadKPIs();
+    loadReports();
     
     return () => {
       isMounted = false;
     };
-  }, [fetchKPIDashboard, fetchReports]);
+  }, [getAuthHeaders]);
 
   // AI Orchestrator submit
   const handleAISubmit = async () => {
