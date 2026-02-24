@@ -260,7 +260,47 @@ export const TeamMatrixPage = () => {
   const [filter, setFilter] = useState({ role: "", status: "", search: "" });
   const [userRole, setUserRole] = useState(null);
   
-  const fetchData = useCallback(async () => {
+  useEffect(() => {
+    let isMounted = true;
+    
+    const fetchData = async () => {
+      setLoading(true);
+      try {
+        const [teamsRes, profilesRes, contactsRes, summaryRes, meRes] = await Promise.all([
+          axios.get(`${API}/admin/teams`, { headers: getAuthHeaders() }),
+          axios.get(`${API}/admin/user-profiles`, { headers: getAuthHeaders() }),
+          axios.get(`${API}/admin/external-contacts`, { headers: getAuthHeaders() }),
+          axios.get(`${API}/admin/team-matrix-summary`, { headers: getAuthHeaders() }),
+          axios.get(`${API}/auth/me`, { headers: getAuthHeaders() })
+        ]);
+        
+        if (!isMounted) return;
+        
+        setTeams(teamsRes.data.teams || []);
+        setProfiles(profilesRes.data.profiles || []);
+        setContacts(contactsRes.data.contacts || []);
+        setSummary(summaryRes.data);
+        setUserRole(meRes.data.role);
+        
+        // Expand first team by default
+        if (teamsRes.data.teams?.length > 0) {
+          setExpandedTeams({ [teamsRes.data.teams[0].id]: true });
+        }
+      } catch (err) {
+        if (isMounted) console.error("Failed to fetch team data:", err);
+      } finally {
+        if (isMounted) setLoading(false);
+      }
+    };
+    
+    fetchData();
+    
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+  
+  const refetchData = useCallback(async () => {
     setLoading(true);
     try {
       const [teamsRes, profilesRes, contactsRes, summaryRes, meRes] = await Promise.all([
@@ -277,7 +317,6 @@ export const TeamMatrixPage = () => {
       setSummary(summaryRes.data);
       setUserRole(meRes.data.role);
       
-      // Expand first team by default
       if (teamsRes.data.teams?.length > 0) {
         setExpandedTeams({ [teamsRes.data.teams[0].id]: true });
       }
@@ -287,10 +326,6 @@ export const TeamMatrixPage = () => {
       setLoading(false);
     }
   }, []);
-  
-  useEffect(() => {
-    fetchData();
-  }, [fetchData]);
   
   const toggleTeam = (teamId) => {
     setExpandedTeams(prev => ({ ...prev, [teamId]: !prev[teamId] }));
