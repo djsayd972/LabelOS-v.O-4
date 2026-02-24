@@ -23,6 +23,7 @@ import {
 
 // SaaS Components (Additive)
 import { AuthProvider, useAuth, ProtectedRoute, LoginPage, RegisterPage, ForgotPasswordPage, ResetPasswordPage } from "@/components/Auth";
+import { WebSocketProvider, useWebSocket } from "@/components/WebSocketContext";
 import { BillingPage, BillingSuccessPage, PaywallOverlay, useSubscription } from "@/components/Billing";
 import { TermsPage, PrivacyPage, CookiesPage, CookieBanner } from "@/components/Legal";
 import { SettingsPageEnhanced } from "@/components/SettingsEnhanced";
