@@ -220,7 +220,7 @@
 
 .empty-state h3 {
   font-size: 18px;
-  color: #ffffff;
+  color: var(--text-primary, #1D1D1F);
   margin: 0 0 8px;
 }
 
@@ -237,24 +237,24 @@
 .documents-table th {
   text-align: left;
   padding: 16px;
-  background: rgba(0, 224, 198, 0.05);
+  background: var(--bg-tertiary, #FAFAFA);
   font-size: 12px;
   font-weight: 600;
-  color: #8b9cb3;
+  color: var(--text-secondary, #6E6E73);
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  border-bottom: 1px solid #1e2d3d;
+  border-bottom: 1px solid var(--border-default, rgba(0, 0, 0, 0.08));
 }
 
 .documents-table td {
   padding: 16px;
   font-size: 14px;
-  color: #ffffff;
-  border-bottom: 1px solid #1e2d3d;
+  color: var(--text-primary, #1D1D1F);
+  border-bottom: 1px solid var(--border-default, rgba(0, 0, 0, 0.08));
 }
 
 .documents-table tr:hover {
-  background: rgba(0, 224, 198, 0.02);
+  background: var(--bg-tertiary, #FAFAFA);
 }
 
 .doc-name {
@@ -264,13 +264,13 @@
 }
 
 .doc-name svg {
-  color: #00E0C6;
+  color: var(--accent-gold, #B8973A);
 }
 
 .category-badge {
   display: inline-block;
   padding: 4px 8px;
-  background: rgba(139, 156, 179, 0.1);
+  background: var(--bg-tertiary, #FAFAFA);
   border-radius: 4px;
   font-size: 12px;
   text-transform: capitalize;
@@ -287,7 +287,7 @@
 }
 
 .doc-size, .doc-date {
-  color: #8b9cb3;
+  color: var(--text-secondary, #6E6E73);
 }
 
 .doc-actions {
@@ -297,33 +297,33 @@
 
 .action-btn {
   padding: 8px;
-  background: #1a2332;
-  border: 1px solid #2a3a4a;
+  background: var(--bg-secondary, #FFFFFF);
+  border: 1px solid var(--border-default, rgba(0, 0, 0, 0.08));
   border-radius: 6px;
-  color: #8b9cb3;
+  color: var(--text-secondary, #6E6E73);
   cursor: pointer;
   transition: all 0.2s;
 }
 
 .action-btn:hover {
-  background: #243040;
+  background: var(--bg-tertiary, #FAFAFA);
 }
 
 .action-btn.view:hover {
-  color: #00BFFF;
-  border-color: #00BFFF;
+  color: var(--color-status-info, #007AFF);
+  border-color: var(--color-status-info, #007AFF);
 }
 
 .action-btn.delete:hover {
-  color: #FF5252;
-  border-color: #FF5252;
+  color: var(--color-status-error, #FF3B30);
+  border-color: var(--color-status-error, #FF3B30);
 }
 
 /* ============== UPLOAD MODAL ============== */
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.7);
+  background: var(--bg-overlay, rgba(0, 0, 0, 0.4));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -332,13 +332,14 @@
 }
 
 .upload-modal {
-  background: #0f1820;
-  border: 1px solid #1e2d3d;
+  background: var(--bg-card, #FFFFFF);
+  border: 1px solid var(--border-default, rgba(0, 0, 0, 0.08));
   border-radius: 16px;
   width: 100%;
   max-width: 520px;
   max-height: 90vh;
   overflow-y: auto;
+  box-shadow: var(--shadow-modal, 0 24px 80px rgba(0, 0, 0, 0.16));
 }
 
 .modal-header {
@@ -346,7 +347,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 20px 24px;
-  border-bottom: 1px solid #1e2d3d;
+  border-bottom: 1px solid var(--border-default, rgba(0, 0, 0, 0.08));
 }
 
 .modal-header h2 {
