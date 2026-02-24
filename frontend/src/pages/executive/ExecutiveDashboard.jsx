@@ -144,8 +144,8 @@ function ExecutiveDashboard() {
       <div className="executive-dashboard__header">
         <div className="executive-dashboard__title-group">
           <h1 className="executive-dashboard__title">
-            <Brain className="w-8 h-8 text-violet-500" />
-            Intelligence Stratégique
+            <Target className="w-8 h-8 text-amber-600" />
+            Stratégie & Risques
           </h1>
           <p className="executive-dashboard__subtitle">
             Contrôle stratégique • Analyse des risques • Simulation
