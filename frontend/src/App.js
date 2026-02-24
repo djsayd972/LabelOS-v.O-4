@@ -363,6 +363,11 @@ const Sidebar = () => {
           </NavLink>
         )}
         
+        {/* === SECTION SEPARATOR: Intelligence === */}
+        {(canAccessExecutive || canAccessAI) && (
+          <div className="nav-section-label">Intelligence</div>
+        )}
+        
         {/* Executive Dashboard - Strategic decision makers */}
         {canAccessExecutive && (
           <NavLink
