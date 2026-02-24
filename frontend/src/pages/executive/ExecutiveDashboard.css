@@ -145,6 +145,7 @@
   align-items: center;
   gap: 8px;
   font-size: 14px;
+  color: #e0e0e8;
 }
 
 .category-bar-header span:last-child {
@@ -154,11 +155,12 @@
 .category-score {
   font-weight: 700;
   font-size: 16px;
+  color: #ffffff;
 }
 
 .category-bar-track {
   height: 8px;
-  background: var(--muted);
+  background: #2a2a3a;
   border-radius: 4px;
   overflow: hidden;
 }
