@@ -281,6 +281,7 @@ const Sidebar = () => {
         </Link>
       </div>
       <nav className="sidebar-nav">
+        {/* === SECTION: Gestion Quotidienne === */}
         {navItems.map((item) => (
           <NavLink
             key={item.path}
@@ -293,6 +294,11 @@ const Sidebar = () => {
             <span>{t(item.labelKey)}</span>
           </NavLink>
         ))}
+        
+        {/* === SECTION SEPARATOR: Opérations === */}
+        {(canAccessPMS || canAccessDSPOps || canAccessVault) && (
+          <div className="nav-section-label">Opérations</div>
+        )}
         
         {/* PMS Dashboard - All roles */}
         {canAccessPMS && (
