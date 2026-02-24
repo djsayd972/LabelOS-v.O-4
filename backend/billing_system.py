@@ -10,22 +10,34 @@ from datetime import datetime, timezone, timedelta
 from enum import Enum
 import uuid
 import os
+import logging
 from dotenv import load_dotenv
 
 load_dotenv()
 
-from emergentintegrations.payments.stripe.checkout import (
-    StripeCheckout, 
-    CheckoutSessionResponse, 
-    CheckoutStatusResponse, 
-    CheckoutSessionRequest
-)
+# Conditional import for emergentintegrations
+try:
+    from emergentintegrations.payments.stripe.checkout import (
+        StripeCheckout, 
+        CheckoutSessionResponse, 
+        CheckoutStatusResponse, 
+        CheckoutSessionRequest
+    )
+    STRIPE_IMPORTS_AVAILABLE = True
+except ImportError:
+    logging.getLogger(__name__).warning("emergentintegrations not available - billing_system will use mock mode")
+    StripeCheckout = None
+    CheckoutSessionResponse = None
+    CheckoutStatusResponse = None
+    CheckoutSessionRequest = None
+    STRIPE_IMPORTS_AVAILABLE = False
 
 billing_router = APIRouter(prefix="/api/billing", tags=["billing"])
 webhook_router = APIRouter(tags=["webhooks"])
 security = HTTPBearer(auto_error=False)
 
 STRIPE_API_KEY = os.environ.get('STRIPE_API_KEY', 'sk_test_emergent')
+BILLING_SYSTEM_ENABLED = bool(STRIPE_API_KEY) and STRIPE_IMPORTS_AVAILABLE
 
 # ============== SUBSCRIPTION PLANS ==============
 
