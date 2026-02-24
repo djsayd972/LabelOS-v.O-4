@@ -128,6 +128,7 @@ from enterprise_access import create_enterprise_access_routes
 from demo_data.generator import create_demo_routes
 from communication import create_communication_routes
 from workflow_engine import create_workflow_routes
+from press_relations import create_press_routes
 from cockpit_assistants import create_cockpit_assistant_routes
 from cockpit_assistants_v2 import create_cockpit_v2_routes
 from ai_chat import create_ai_chat_routes
