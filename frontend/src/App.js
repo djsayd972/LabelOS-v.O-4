@@ -839,7 +839,7 @@ const ListPage = ({ title, icon: Icon, fetchFn, createFn, deleteFn, fields, enti
                 ))}
                 {/* Only add Status column if not already in first 4 fields */}
                 {!fields.slice(0, 4).some(f => f.name === 'status') && (
-                  <th>Status</th>
+                  <th>Statut</th>
                 )}
                 <th>Actions</th>
               </tr>
