@@ -65,10 +65,10 @@
   display: flex;
   gap: 8px;
   margin-bottom: 24px;
-  background: var(--card);
+  background: #16161f;
   padding: 4px;
   border-radius: 12px;
-  border: 1px solid var(--border);
+  border: 1px solid #2a2a3a;
 }
 
 .ai-cockpit__tab-content {
