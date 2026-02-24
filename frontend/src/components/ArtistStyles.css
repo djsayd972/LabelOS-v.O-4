@@ -14,7 +14,7 @@
   justify-content: center;
   min-height: 400px;
   gap: 16px;
-  color: #8b9cb3;
+  color: var(--text-secondary, #6E6E73);
 }
 
 .artist-header {
@@ -27,29 +27,29 @@
 .artist-welcome h1 {
   font-size: 28px;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--text-primary, #1D1D1F);
   margin: 0 0 8px;
 }
 
 .artist-welcome p {
   font-size: 15px;
-  color: #8b9cb3;
+  color: var(--text-secondary, #6E6E73);
   margin: 0;
 }
 
 .refresh-btn {
   padding: 10px;
-  background: #1a2332;
-  border: 1px solid #2a3a4a;
+  background: var(--bg-secondary, #FFFFFF);
+  border: 1px solid var(--border-default, rgba(0, 0, 0, 0.08));
   border-radius: 8px;
-  color: #8b9cb3;
+  color: var(--text-secondary, #6E6E73);
   cursor: pointer;
   transition: all 0.2s;
 }
 
 .refresh-btn:hover {
-  background: #243040;
-  color: #00E0C6;
+  background: var(--bg-tertiary, #FAFAFA);
+  color: var(--accent-gold, #B8973A);
 }
 
 .artist-error {
@@ -57,10 +57,10 @@
   align-items: center;
   gap: 8px;
   padding: 12px 16px;
-  background: rgba(255, 82, 82, 0.1);
-  border: 1px solid rgba(255, 82, 82, 0.3);
+  background: var(--color-status-error-bg, rgba(255, 59, 48, 0.1));
+  border: 1px solid var(--color-status-error, #FF3B30);
   border-radius: 8px;
-  color: #FF5252;
+  color: var(--color-status-error, #FF3B30);
   font-size: 14px;
   margin-bottom: 24px;
 }
