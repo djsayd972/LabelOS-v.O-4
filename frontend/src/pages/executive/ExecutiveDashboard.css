@@ -483,7 +483,7 @@
 .form-group label {
   font-size: 13px;
   font-weight: 500;
-  color: var(--muted-foreground);
+  color: #a0a0b0;
 }
 
 .form-row {
@@ -507,6 +507,7 @@
 .variable-input span {
   flex: 1;
   font-size: 13px;
+  color: #c0c0d0;
 }
 
 .variable-input input {
