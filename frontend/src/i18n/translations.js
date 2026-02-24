@@ -55,6 +55,10 @@ export const translations = {
       billing: "Billing",
       logout: "Logout",
       profile: "Profile",
+      executive: "Strategy & Risks",
+      aiAssistant: "AI Assistant",
+      intelligence: "Intelligence",
+      operations: "Operations",
     },
     
     // Dashboard
