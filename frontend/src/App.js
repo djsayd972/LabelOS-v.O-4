@@ -1360,11 +1360,13 @@ const AppWithAuth = () => {
     <BrowserRouter>
       <I18nProvider>
         <AuthProvider>
-          <WorkspaceModeProvider>
-            <AppRoutes />
-            <CookieBanner />
-            <GlobalAIChat />
-          </WorkspaceModeProvider>
+          <WebSocketProvider>
+            <WorkspaceModeProvider>
+              <AppRoutes />
+              <CookieBanner />
+              <GlobalAIChat />
+            </WorkspaceModeProvider>
+          </WebSocketProvider>
         </AuthProvider>
       </I18nProvider>
     </BrowserRouter>
