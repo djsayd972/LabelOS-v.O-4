@@ -131,6 +131,7 @@ const Header = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const { user, logout, isAuthenticated } = useAuth();
   const { t } = useI18n();
+  const { isConnected, connectionState, ConnectionState } = useWebSocket();
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -151,6 +152,20 @@ const Header = () => {
     return 'U';
   };
 
+  const getRealtimeStatus = () => {
+    switch (connectionState) {
+      case ConnectionState.CONNECTED:
+        return { color: '#10b981', text: 'Temps réel' };
+      case ConnectionState.CONNECTING:
+      case ConnectionState.RECONNECTING:
+        return { color: '#f59e0b', text: 'Connexion...' };
+      default:
+        return { color: '#6b7280', text: 'Hors ligne' };
+    }
+  };
+
+  const rtStatus = getRealtimeStatus();
+
   return (
     <header className="main-header" data-testid="header">
       <form onSubmit={handleSearch} className="search-container">
@@ -169,6 +184,12 @@ const Header = () => {
           <span className="db-dot"></span>
           <span>Database Online</span>
         </div>
+        {isAuthenticated && (
+          <div className="realtime-status" data-testid="realtime-status" title={rtStatus.text}>
+            <span className="realtime-dot" style={{ backgroundColor: rtStatus.color }}></span>
+            <span style={{ color: rtStatus.color }}>{rtStatus.text}</span>
+          </div>
+        )}
         <LanguageSwitcherCompact />
         <button className="header-btn" onClick={() => navigate('/billing')} data-testid="billing-btn" title={t('nav.billing')}>
           <CreditCard size={18} />
