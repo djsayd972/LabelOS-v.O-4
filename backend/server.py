@@ -374,6 +374,16 @@ class DashboardStats(BaseModel):
 
 # ============== HEALTH & VERSION ==============
 
+@app.get("/")
+async def app_root():
+    """Root endpoint - API welcome"""
+    return {
+        "service": "LabelOS API",
+        "status": "running",
+        "docs": "/docs",
+        "health": "/api/health"
+    }
+
 @api_router.get("/health")
 async def health_check():
     return {"status": "ok", "service": "LabelOS API", "timestamp": datetime.now(timezone.utc).isoformat()}
