@@ -1,0 +1,22 @@
+name: final-launch-gate
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'backend/**'
+      - 'frontend/**'
+      - 'ops/launch-gate/**'
+      - 'scripts/**'
+      - '.github/workflows/final-launch-gate.yml'
+jobs:
+  isolated-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject absent or changed frontend lockfile
+        run: test -f frontend/package-lock.json && git diff --exit-code -- frontend/package-lock.json
+      - name: Run isolated Mongo, MinIO, ClamAV, backend, frontend, and restore gates
+        run: ops/launch-gate/run.sh
+      - name: Repository hygiene
+        run: git diff --check && git status --short

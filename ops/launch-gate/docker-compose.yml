@@ -1,0 +1,66 @@
+services:
+  mongo:
+    image: mongo:7.0
+    command: ["mongod", "--bind_ip_all"]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  clamav:
+    image: clamav/clamav:1.4
+    healthcheck:
+      test: ["CMD", "clamdscan", "--ping", "1"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+  minio:
+    image: minio/minio:RELEASE.2025-04-22T22-12-26Z
+    command: server /data
+    environment:
+      MINIO_ROOT_USER: launchgate
+      MINIO_ROOT_PASSWORD: launchgate-test-only-password
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  minio-init:
+    image: minio/mc:RELEASE.2025-04-16T18-13-26Z
+    depends_on:
+      minio: {condition: service_healthy}
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >-
+        mc alias set gate http://minio:9000 launchgate launchgate-test-only-password &&
+        mc mb --ignore-existing gate/labelos-private &&
+        mc anonymous set none gate/labelos-private
+  backend-gate:
+    build:
+      context: ../..
+      dockerfile: ops/launch-gate/Dockerfile.backend
+    depends_on:
+      mongo: {condition: service_healthy}
+      clamav: {condition: service_healthy}
+      minio-init: {condition: service_completed_successfully}
+    environment:
+      APP_ENV: test
+      RUN_LAUNCH_INTEGRATION: "1"
+      MONGO_URL: mongodb://mongo:27017
+      DB_NAME: labelos_launch_gate
+      JWT_SECRET: launch-gate-only-secret-at-least-32-characters
+      CORS_ORIGINS: http://frontend.test
+      ENABLE_DEMO_MODE: "false"
+      CLAMAV_HOST: clamav
+      CLAMAV_PORT: "3310"
+      STORAGE_BUCKET: labelos-private
+      STORAGE_PREFIX: launch-gate
+      AWS_ACCESS_KEY_ID: launchgate
+      AWS_SECRET_ACCESS_KEY: launchgate-test-only-password
+      AWS_DEFAULT_REGION: us-east-1
+      AWS_ENDPOINT_URL_S3: http://minio:9000
+  frontend-gate:
+    image: node:20-bookworm
+    working_dir: /workspace/frontend
+    volumes: ["../..:/workspace"]
+    command: ["sh", "-c", "node --version && npm --version && npm ci && npm run build && CI=true npm test -- --watchAll=false --passWithNoTests && npm audit --omit=dev"]

@@ -28,8 +28,9 @@ services:
     environment:
       - MONGO_URL=mongodb://mongodb:27017
       - DB_NAME=labelos
-      - JWT_SECRET=${JWT_SECRET:-labelos-jwt-secret-change-in-production}
-      - STRIPE_API_KEY=${STRIPE_API_KEY:-sk_test_emergent}
+      - APP_ENV=development
+      - JWT_SECRET=${JWT_SECRET:-}
+      - STRIPE_API_KEY=${STRIPE_API_KEY:-}
       - CORS_ORIGINS=http://localhost:3000,http://localhost:8001
     ports:
       - "8001:8001"

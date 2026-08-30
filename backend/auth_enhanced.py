@@ -7,13 +7,13 @@ from typing import Optional, List
 from datetime import datetime, timezone, timedelta
 import bcrypt
 import jwt
-import os
+from jwt_config import get_jwt_secret
 import uuid
 import secrets
 import hashlib
 
 # JWT Configuration
-JWT_SECRET = os.environ.get('JWT_SECRET', 'labelos-secret-key-change-in-production')
+JWT_SECRET = get_jwt_secret()
 JWT_ALGORITHM = "HS256"
 JWT_EXPIRATION_HOURS = 24
 REFRESH_TOKEN_DAYS = 30
@@ -21,12 +21,8 @@ REFRESH_TOKEN_DAYS = 30
 auth_router = APIRouter(prefix="/api/auth", tags=["auth"])
 security = HTTPBearer(auto_error=False)
 
-# Import rate limiter from security module (Phase A)
-try:
-    from security import limiter, RATE_LIMITS
-    RATE_LIMITING_ENABLED = True
-except ImportError:
-    RATE_LIMITING_ENABLED = False
+from security import limiter, RATE_LIMITS
+RATE_LIMITING_ENABLED = True
 
 # ============== ENHANCED MODELS ==============
 class UserRegister(BaseModel):
@@ -240,10 +236,6 @@ def create_enhanced_auth_routes(db):
         if existing:
             raise HTTPException(status_code=400, detail="Email already registered")
         
-        # Check for super admin (first ever user)
-        total_users = await db.users.count_documents({})
-        is_super_admin = total_users == 0
-        
         # Create user WITHOUT workspace - they must subscribe first
         user_id = str(uuid.uuid4())
         verification_token = generate_verification_token()
@@ -253,7 +245,7 @@ def create_enhanced_auth_routes(db):
             "email": user_data.email.lower(),
             "name": user_data.name,
             "password": hash_password(user_data.password),
-            "role": "super_admin" if is_super_admin else "user",  # Default to 'user' not 'admin'
+            "role": "user",
             "user_type": "pending",  # Not yet assigned to workspace
             "tenant_id": None,  # No workspace yet - must subscribe
             "email_verified": False,
@@ -328,6 +320,8 @@ def create_enhanced_auth_routes(db):
         # Case-insensitive email lookup
         user = await db.users.find_one({"email": {"$regex": f"^{credentials.email}$", "$options": "i"}})
         if not user:
+            raise HTTPException(status_code=401, detail="Invalid credentials")
+        if user.get("disabled") or user.get("is_active") is False:
             raise HTTPException(status_code=401, detail="Invalid credentials")
         
         if not verify_password(credentials.password, user["password"]):
@@ -427,6 +421,8 @@ def create_enhanced_auth_routes(db):
         user = await db.users.find_one({"id": user_id})
         if not user:
             raise HTTPException(status_code=401, detail="User not found")
+        if user.get("disabled") or user.get("is_active") is False:
+            raise HTTPException(status_code=401, detail="Account unavailable")
         
         # Revoke old session and create new one
         await db.sessions.update_one({"session_id": old_session_id}, {"$set": {"revoked": True}})

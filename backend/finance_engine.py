@@ -16,6 +16,7 @@ from typing import Optional, Dict, List, Any
 from datetime import datetime, timezone, date
 from enum import Enum
 from decimal import Decimal
+from money import to_minor_units
 import uuid
 import logging
 
@@ -89,26 +90,26 @@ class BudgetCreate(BaseModel):
     project_id: Optional[str] = None
     artist_id: Optional[str] = None
     description: Optional[str] = None
-    total_amount: float = Field(..., gt=0)
+    total_amount: Decimal = Field(..., gt=0)
     currency: str = "EUR"
     start_date: str
     end_date: str
-    categories: Dict[str, float] = Field(default_factory=dict)  # Category allocations
+    categories: Dict[str, Decimal] = Field(default_factory=dict)
     alert_threshold: float = Field(default=0.8)  # Alert at 80% spent
 
 
 class BudgetUpdate(BaseModel):
     name: Optional[str] = None
     description: Optional[str] = None
-    total_amount: Optional[float] = None
-    categories: Optional[Dict[str, float]] = None
+    total_amount: Optional[Decimal] = None
+    categories: Optional[Dict[str, Decimal]] = None
     alert_threshold: Optional[float] = None
     status: Optional[str] = None
 
 
 class ExpenseCreate(BaseModel):
     description: str = Field(..., min_length=1, max_length=500)
-    amount: float = Field(..., gt=0)
+    amount: Decimal = Field(..., gt=0)
     currency: str = "EUR"
     category: str = ExpenseCategory.OTHER
     budget_id: Optional[str] = None
@@ -124,7 +125,7 @@ class ExpenseCreate(BaseModel):
 
 class ExpenseUpdate(BaseModel):
     description: Optional[str] = None
-    amount: Optional[float] = None
+    amount: Optional[Decimal] = None
     category: Optional[str] = None
     vendor: Optional[str] = None
     invoice_number: Optional[str] = None
@@ -134,7 +135,7 @@ class ExpenseUpdate(BaseModel):
 
 class RevenueCreate(BaseModel):
     description: str = Field(..., min_length=1, max_length=500)
-    amount: float = Field(..., gt=0)
+    amount: Decimal = Field(..., gt=0)
     currency: str = "EUR"
     source: str = RevenueSource.OTHER
     project_id: Optional[str] = None
@@ -148,7 +149,7 @@ class RevenueCreate(BaseModel):
 
 class RevenueUpdate(BaseModel):
     description: Optional[str] = None
-    amount: Optional[float] = None
+    amount: Optional[Decimal] = None
     source: Optional[str] = None
     status: Optional[str] = None
     payer: Optional[str] = None
@@ -296,11 +297,11 @@ def create_finance_routes(db, event_bus=None, audit_service=None):
                     "budget_id": budget["id"],
                     "status": {"$in": ["approved", "paid"]}
                 }},
-                {"$group": {"_id": None, "total": {"$sum": "$amount"}}}
+                {"$group": {"_id": None, "total": {"$sum": "$amount_minor"}}}
             ]).to_list(1)
             budget["spent_amount"] = spent[0]["total"] if spent else 0
-            budget["remaining_amount"] = budget["total_amount"] - budget["spent_amount"]
-            budget["utilization_percent"] = (budget["spent_amount"] / budget["total_amount"] * 100) if budget["total_amount"] > 0 else 0
+            budget["remaining_amount"] = budget["total_amount_minor"] - budget["spent_amount"]
+            budget["utilization_percent"] = (budget["spent_amount"] / budget["total_amount_minor"] * 100) if budget["total_amount_minor"] > 0 else 0
         
         return {
             "budgets": budgets,
@@ -337,11 +338,11 @@ def create_finance_routes(db, event_bus=None, audit_service=None):
             "description": data.description,
             "project_id": data.project_id,
             "artist_id": data.artist_id,
-            "total_amount": data.total_amount,
+            "total_amount_minor": to_minor_units(data.total_amount, data.currency),
             "currency": data.currency,
             "start_date": data.start_date,
             "end_date": data.end_date,
-            "categories": data.categories or {},
+            "categories_minor": {key: to_minor_units(value, data.currency) for key, value in data.categories.items()},
             "alert_threshold": data.alert_threshold,
             "status": BudgetStatus.ACTIVE,
             "created_by": user["id"],
@@ -355,7 +356,7 @@ def create_finance_routes(db, event_bus=None, audit_service=None):
         await emit_event(
             EventType.BUDGET_CREATED, tenant_id, user["id"],
             "budget", budget["id"],
-            {"name": budget["name"], "amount": budget["total_amount"]}
+            {"name": budget["name"], "amount_minor": budget["total_amount_minor"], "currency": budget["currency"]}
         )
         await log_audit(
             tenant_id, user["id"], user["email"], "budget.created",
@@ -390,11 +391,11 @@ def create_finance_routes(db, event_bus=None, audit_service=None):
         for exp in expenses:
             if exp["status"] in ["approved", "paid"]:
                 cat = exp.get("category", "other")
-                category_spending[cat] = category_spending.get(cat, 0) + exp["amount"]
+                category_spending[cat] = category_spending.get(cat, 0) + exp["amount_minor"]
         
         # Calculate totals
-        approved_total = sum(e["amount"] for e in expenses if e["status"] in ["approved", "paid"])
-        pending_total = sum(e["amount"] for e in expenses if e["status"] == "pending")
+        approved_total = sum(e["amount_minor"] for e in expenses if e["status"] in ["approved", "paid"])
+        pending_total = sum(e["amount_minor"] for e in expenses if e["status"] == "pending")
         
         return {
             "budget": budget,
@@ -403,11 +404,11 @@ def create_finance_routes(db, event_bus=None, audit_service=None):
             "totals": {
                 "approved": approved_total,
                 "pending": pending_total,
-                "remaining": budget["total_amount"] - approved_total,
-                "utilization_percent": (approved_total / budget["total_amount"] * 100) if budget["total_amount"] > 0 else 0
+                "remaining": budget["total_amount_minor"] - approved_total,
+                "utilization_percent": (approved_total / budget["total_amount_minor"] * 100) if budget["total_amount_minor"] > 0 else 0
             },
             "category_spending": category_spending,
-            "category_budgets": budget.get("categories", {})
+            "category_budgets": budget.get("categories_minor", {})
         }
     
     @finance_router.put("/budgets/{budget_id}")
@@ -431,6 +432,10 @@ def create_finance_routes(db, event_bus=None, audit_service=None):
             raise HTTPException(status_code=403, detail="Cannot modify locked budget")
         
         updates = {k: v for k, v in data.model_dump().items() if v is not None}
+        if "total_amount" in updates:
+            updates["total_amount_minor"] = to_minor_units(updates.pop("total_amount"), budget["currency"])
+        if "categories" in updates:
+            updates["categories_minor"] = {key: to_minor_units(value, budget["currency"]) for key, value in updates.pop("categories").items()}
         updates["updated_at"] = datetime.now(timezone.utc).isoformat()
         updates["updated_by"] = user["id"]
         
@@ -490,7 +495,7 @@ def create_finance_routes(db, event_bus=None, audit_service=None):
             {"$match": get_tenant_filter(user)},
             {"$group": {
                 "_id": "$status",
-                "total": {"$sum": "$amount"},
+                "total": {"$sum": "$amount_minor"},
                 "count": {"$sum": 1}
             }}
         ]
@@ -525,7 +530,7 @@ def create_finance_routes(db, event_bus=None, audit_service=None):
             "id": str(uuid.uuid4()),
             "tenant_id": tenant_id,
             "description": data.description,
-            "amount": data.amount,
+            "amount_minor": to_minor_units(data.amount, data.currency),
             "currency": data.currency,
             "category": data.category,
             "budget_id": data.budget_id,
@@ -553,7 +558,7 @@ def create_finance_routes(db, event_bus=None, audit_service=None):
         await emit_event(
             EventType.EXPENSE_CREATED, tenant_id, user["id"],
             "expense", expense["id"],
-            {"description": expense["description"], "amount": expense["amount"], "category": expense["category"]}
+            {"description": expense["description"], "amount_minor": expense["amount_minor"], "category": expense["category"]}
         )
         await log_audit(
             tenant_id, user["id"], user["email"], "expense.created",
@@ -609,6 +614,8 @@ def create_finance_routes(db, event_bus=None, audit_service=None):
             raise HTTPException(status_code=403, detail="Cannot modify approved/paid expense")
         
         updates = {k: v for k, v in data.model_dump().items() if v is not None}
+        if "amount" in updates:
+            updates["amount_minor"] = to_minor_units(updates.pop("amount"), expense["currency"])
         updates["updated_at"] = datetime.now(timezone.utc).isoformat()
         updates["updated_by"] = user["id"]
         
@@ -673,7 +680,7 @@ def create_finance_routes(db, event_bus=None, audit_service=None):
         await emit_event(
             event_type, tenant_id, user["id"],
             "expense", expense_id,
-            {"description": expense["description"], "amount": expense["amount"], "action": data.action}
+            {"description": expense["description"], "amount_minor": expense["amount_minor"], "action": data.action}
         )
         
         await log_audit(
@@ -772,7 +779,7 @@ def create_finance_routes(db, event_bus=None, audit_service=None):
             {"$match": get_tenant_filter(user)},
             {"$group": {
                 "_id": "$source",
-                "total": {"$sum": "$amount"},
+                "total": {"$sum": "$amount_minor"},
                 "count": {"$sum": 1}
             }}
         ]
@@ -805,7 +812,7 @@ def create_finance_routes(db, event_bus=None, audit_service=None):
             "id": str(uuid.uuid4()),
             "tenant_id": tenant_id,
             "description": data.description,
-            "amount": data.amount,
+            "amount_minor": to_minor_units(data.amount, data.currency),
             "currency": data.currency,
             "source": data.source,
             "project_id": data.project_id,
@@ -825,7 +832,7 @@ def create_finance_routes(db, event_bus=None, audit_service=None):
         await emit_event(
             EventType.REVENUE_RECORDED, tenant_id, user["id"],
             "revenue", revenue["id"],
-            {"description": revenue["description"], "amount": revenue["amount"], "source": revenue["source"]}
+            {"description": revenue["description"], "amount_minor": revenue["amount_minor"], "source": revenue["source"]}
         )
         await log_audit(
             tenant_id, user["id"], user["email"], "revenue.created",
@@ -854,6 +861,8 @@ def create_finance_routes(db, event_bus=None, audit_service=None):
         await check_period_locked(tenant_id, revenue["revenue_date"])
         
         updates = {k: v for k, v in data.model_dump().items() if v is not None}
+        if "amount" in updates:
+            updates["amount_minor"] = to_minor_units(updates.pop("amount"), revenue["currency"])
         updates["updated_at"] = datetime.now(timezone.utc).isoformat()
         updates["updated_by"] = user["id"]
         
@@ -888,29 +897,29 @@ def create_finance_routes(db, event_bus=None, audit_service=None):
             **tenant_filter,
             "status": {"$in": ["approved", "paid"]},
             "expense_date": {"$gte": start_date, "$lte": end_date}
-        }, {"_id": 0, "amount": 1, "expense_date": 1, "category": 1}).to_list(10000)
+        }, {"_id": 0, "amount_minor": 1, "expense_date": 1, "category": 1}).to_list(10000)
         
         # Get confirmed/received revenues in date range
         revenues = await db.finance_revenues.find({
             **tenant_filter,
             "status": {"$in": ["confirmed", "received"]},
             "revenue_date": {"$gte": start_date, "$lte": end_date}
-        }, {"_id": 0, "amount": 1, "revenue_date": 1, "source": 1}).to_list(10000)
+        }, {"_id": 0, "amount_minor": 1, "revenue_date": 1, "source": 1}).to_list(10000)
         
-        total_in = sum(r["amount"] for r in revenues)
-        total_out = sum(e["amount"] for e in expenses)
+        total_in = sum(r["amount_minor"] for r in revenues)
+        total_out = sum(e["amount_minor"] for e in expenses)
         net = total_in - total_out
         
         # Group by category/source
         expenses_by_category = {}
         for e in expenses:
             cat = e.get("category", "other")
-            expenses_by_category[cat] = expenses_by_category.get(cat, 0) + e["amount"]
+            expenses_by_category[cat] = expenses_by_category.get(cat, 0) + e["amount_minor"]
         
         revenues_by_source = {}
         for r in revenues:
             src = r.get("source", "other")
-            revenues_by_source[src] = revenues_by_source.get(src, 0) + r["amount"]
+            revenues_by_source[src] = revenues_by_source.get(src, 0) + r["amount_minor"]
         
         return {
             "period": {"start": start_date, "end": end_date},
@@ -953,7 +962,7 @@ def create_finance_routes(db, event_bus=None, audit_service=None):
             }},
             {"$group": {
                 "_id": "$category",
-                "total": {"$sum": "$amount"},
+                "total": {"$sum": "$amount_minor"},
                 "count": {"$sum": 1}
             }}
         ]
@@ -968,7 +977,7 @@ def create_finance_routes(db, event_bus=None, audit_service=None):
             }},
             {"$group": {
                 "_id": "$source",
-                "total": {"$sum": "$amount"},
+                "total": {"$sum": "$amount_minor"},
                 "count": {"$sum": 1}
             }}
         ]
@@ -1109,11 +1118,11 @@ def create_finance_routes(db, event_bus=None, audit_service=None):
         
         if format == "csv":
             # Return CSV-ready structure
-            headers = ["id", "date", "description", "amount", "currency", "category", 
+            headers = ["id", "date", "description", "amount_minor", "currency", "category",
                       "vendor", "invoice", "status", "budget_id", "project_id"]
             rows = [[
                 e.get("id"), e.get("expense_date"), e.get("description"),
-                e.get("amount"), e.get("currency"), e.get("category"),
+                e.get("amount_minor"), e.get("currency"), e.get("category"),
                 e.get("vendor"), e.get("invoice_number"), e.get("status"),
                 e.get("budget_id"), e.get("project_id")
             ] for e in expenses]
@@ -1138,11 +1147,11 @@ def create_finance_routes(db, event_bus=None, audit_service=None):
         }, {"_id": 0}).sort("revenue_date", 1).to_list(10000)
         
         if format == "csv":
-            headers = ["id", "date", "description", "amount", "currency", "source",
+            headers = ["id", "date", "description", "amount_minor", "currency", "source",
                       "payer", "reference", "status", "project_id", "artist_id"]
             rows = [[
                 r.get("id"), r.get("revenue_date"), r.get("description"),
-                r.get("amount"), r.get("currency"), r.get("source"),
+                r.get("amount_minor"), r.get("currency"), r.get("source"),
                 r.get("payer"), r.get("reference_number"), r.get("status"),
                 r.get("project_id"), r.get("artist_id")
             ] for r in revenues]
@@ -1167,11 +1176,11 @@ async def check_budget_alert(db, budget_id: str, tenant_id: str, user_id: str, e
             "budget_id": budget_id,
             "status": {"$in": ["approved", "paid"]}
         }},
-        {"$group": {"_id": None, "total": {"$sum": "$amount"}}}
+        {"$group": {"_id": None, "total": {"$sum": "$amount_minor"}}}
     ]).to_list(1)
     
     spent_amount = spent[0]["total"] if spent else 0
-    utilization = spent_amount / budget["total_amount"] if budget["total_amount"] > 0 else 0
+    utilization = spent_amount / budget["total_amount_minor"] if budget["total_amount_minor"] > 0 else 0
     
     # Check threshold
     threshold = budget.get("alert_threshold", 0.8)
@@ -1193,7 +1202,7 @@ async def check_budget_alert(db, budget_id: str, tenant_id: str, user_id: str, e
                 data={
                     "name": budget["name"],
                     "project_name": budget.get("project_id"),
-                    "total": budget["total_amount"],
+                    "total": budget["total_amount_minor"],
                     "spent": spent_amount,
                     "utilization_percent": utilization * 100
                 }

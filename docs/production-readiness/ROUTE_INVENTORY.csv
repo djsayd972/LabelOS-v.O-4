@@ -1,0 +1,339 @@
+method,declared_route,source,handler,launch_disposition,authentication,role_requirement,tenant_enforcement,ownership_enforcement
+DELETE,/api-keys/{key_id},backend/settings_api.py,revoke_api_key,authenticated,global bearer middleware + security,authenticated,no tenant-owned persistence identified,resource/owner filter
+DELETE,/artists/{artist_id},backend/server.py,delete_artist,tenant scoped,global bearer middleware + require_write_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+DELETE,/clear,backend/demo_data/generator.py,clear_demo_data,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+DELETE,/comments/{comment_id},backend/communication.py,delete_comment,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+DELETE,/conversations/{conversation_id},backend/ai_chat.py,delete_conversation,owner scoped,global bearer middleware + get_current_user_with_context,authenticated owner,authenticated user scope,resource/owner filter
+DELETE,/delete-account,backend/settings_api.py,delete_account,tenant scoped,global bearer middleware + security,authenticated/handler role check,tenant filter/context,resource/owner filter
+DELETE,/documents/{doc_id},backend/legal_vault.py,delete_document,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+DELETE,/planning/{event_id},backend/pms_core.py,delete_planning_event,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+DELETE,/projects/{project_id},backend/server.py,delete_project,tenant scoped,global bearer middleware + require_write_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+DELETE,/releases/{release_id},backend/dsp_ops.py,delete_release,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+DELETE,/releases/{release_id}/tracks/{track_id},backend/dsp_ops.py,delete_track,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+DELETE,/service-notes/{note_id},backend/communication_core.py,delete_service_note,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+DELETE,/sessions/{session_id},backend/auth_enhanced.py,revoke_session,owner scoped,global bearer middleware + security,authenticated owner,authenticated user scope,resource/owner filter
+DELETE,/tasks/{task_id},backend/pms_core.py,delete_task,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+DELETE,/team/invite/{invitation_id},backend/settings_api.py,cancel_invitation,tenant scoped,global bearer middleware + security,authenticated/handler role check,tenant filter/context,resource/owner filter
+DELETE,/team/{user_id},backend/settings_api.py,remove_team_member,tenant scoped,global bearer middleware + security,authenticated/handler role check,tenant filter/context,resource/owner filter
+DELETE,/users/{user_id},backend/admin_panel.py,admin_delete_user,platform-admin only,global bearer middleware + require_roles('super_admin'),platform-admin restricted,platform-global exception,resource/owner filter
+DELETE,/workflows/{workflow_id},backend/workflow_engine.py,delete_workflow,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+DELETE,/{invite_id},backend/invitations.py,cancel_invite,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+DELETE,/{user_id},backend/roles.py,delete_user,authenticated,global bearer middleware + require_admin(),authenticated,no tenant-owned persistence identified,resource/owner filter
+GET,,backend/certified_export.py,list_exports,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,,backend/workspace_membership.py,admin_list_memberships,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,not applicable to handler
+GET,/,backend/roles.py,list_users,owner scoped,global bearer middleware + require_admin(),authenticated owner,authenticated user scope,not applicable to handler
+GET,/,backend/server.py,root,public by design,public allowlist,public,no tenant resource,not applicable
+GET,/actions,backend/telemetry.py,get_action_stats,platform-admin only,global bearer middleware + require_admin,platform-admin restricted,platform-global exception,not applicable to handler
+GET,/activity,backend/admin_panel.py,get_recent_activity,platform-admin only,global bearer middleware + require_roles('super_admin'),platform-admin restricted,platform-global exception,not applicable to handler
+GET,/activity/my-feed,backend/communication.py,get_my_activity,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/activity/workspace,backend/communication.py,get_workspace_activity,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/activity/{entity_type}/{entity_id},backend/communication.py,get_entity_activity,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+GET,/admin/approvals,backend/entry_system.py,get_approvals_center,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+GET,/admin/errors,backend/production_readiness.py,get_recent_errors,authenticated,global bearer middleware + require_admin,authenticated,no tenant-owned persistence identified,not applicable to handler
+GET,/admin/pending-count,backend/entry_system.py,get_pending_count,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+GET,/admin/recovery/check,backend/production_readiness.py,check_recovery_needed,platform-admin only,global bearer middleware + require_admin,platform-admin restricted,platform-global exception,not applicable to handler
+GET,/admin/tasks,backend/production_readiness.py,get_background_tasks,authenticated,global bearer middleware + require_admin,authenticated,no tenant-owned persistence identified,not applicable to handler
+GET,/alerts,backend/pms_core.py,list_alerts,authenticated,global bearer middleware + get_current_user,authenticated,no tenant-owned persistence identified,not applicable to handler
+GET,/analytics/summary,backend/workflow_engine.py,get_analytics_summary,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/api-keys,backend/settings_api.py,list_api_keys,authenticated,global bearer middleware + security,authenticated,no tenant-owned persistence identified,not applicable to handler
+GET,/artist/permissions,backend/invitations.py,get_artist_permissions,authenticated,global bearer middleware + get_current_user,authenticated,no tenant-owned persistence identified,not applicable to handler
+GET,/artists,backend/server.py,get_artists,tenant scoped,global bearer middleware + get_current_user_required,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/artists/{artist_id},backend/server.py,get_artist,tenant scoped,global bearer middleware + get_current_user_required,authenticated/handler role check,tenant filter/context,resource/owner filter
+GET,/assistant,backend/cockpit_assistants_v2.py,get_cockpit_assistant,platform-admin only,global bearer middleware + get_current_user_with_membership,platform-admin restricted,platform-global exception,resource/owner filter
+GET,/assistant/today,backend/cockpit_assistants.py,get_assistant_today,platform-admin only,global bearer middleware + get_current_user_with_membership,platform-admin restricted,platform-global exception,resource/owner filter
+GET,/audit-logs,backend/security.py,get_audit_logs,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,not applicable to handler
+GET,/audit-logs,backend/security_enterprise.py,get_audit_logs,platform-admin only,global bearer middleware + require_admin,platform-admin restricted,platform-global exception,not applicable to handler
+GET,/audit-logs/actions,backend/security_enterprise.py,get_audit_actions,platform-admin only,global bearer middleware + require_admin,platform-admin restricted,platform-global exception,not applicable to handler
+GET,/budgets,backend/finance_engine.py,list_budgets,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/budgets/{budget_id},backend/finance_engine.py,get_budget,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+GET,/calendar,backend/pms_core.py,get_calendar_view,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+GET,/check-access,backend/billing_system.py,check_workspace_access,deprecated/unmounted,not reachable,not reachable,not reachable,not reachable
+GET,/check-limit/{resource},backend/workspace.py,check_resource_limit,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+GET,/checklist,backend/onboarding_system.py,get_checklist,authenticated,global bearer middleware,authenticated,no tenant-owned persistence identified,not applicable to handler
+GET,/checkout/status/{session_id},backend/billing.py,get_checkout_status,deprecated/unmounted,not reachable,not reachable,not reachable,not reachable
+GET,/checkout/status/{session_id},backend/billing_system.py,check_payment_status,deprecated/unmounted,not reachable,not reachable,not reachable,not reachable
+GET,/comments/{comment_id}/replies,backend/communication.py,get_comment_replies,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/comments/{entity_type}/{entity_id},backend/communication.py,get_comments,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+GET,/conversations,backend/ai_chat.py,get_conversations,tenant scoped,global bearer middleware + get_current_user_with_context,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/conversations/{conversation_id}/messages,backend/ai_chat.py,get_conversation_messages,owner scoped,global bearer middleware + get_current_user_with_context,authenticated owner,authenticated user scope,resource/owner filter
+GET,/current,backend/workspace.py,get_current_workspace,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+GET,/daily-closure,backend/cockpit_assistants_v2.py,get_daily_closure,platform-admin only,global bearer middleware + get_current_user_with_membership,platform-admin restricted,platform-global exception,not applicable to handler
+GET,/dashboard/stats,backend/server.py,get_dashboard_stats,tenant scoped,global bearer middleware + get_current_user_required,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/db/test,backend/server.py,test_db_connection,authenticated,global bearer middleware,authenticated,no tenant-owned persistence identified,resource/owner filter
+GET,/deleted/{entity_type},backend/security_enterprise.py,list_deleted_entities,tenant scoped,global bearer middleware + require_admin,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/demo/is-demo,backend/subscription_state.py,check_is_demo,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/department-missions/{department},backend/onboarding_system.py,get_department_missions,authenticated,global bearer middleware,authenticated,no tenant-owned persistence identified,not applicable to handler
+GET,/documents,backend/legal_vault.py,list_documents,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+GET,/documents,backend/server.py,get_documents,tenant scoped,global bearer middleware + get_current_user_required,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/documents/{doc_id},backend/legal_vault.py,get_document,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+GET,/documents/{doc_id}/download,backend/legal_vault.py,download_document,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+GET,/enterprise/audit/logs,backend/server.py,get_audit_logs,platform-admin only,global bearer middleware + get_current_user_required,platform-admin restricted,platform-global exception,resource/owner filter
+GET,/enterprise/audit/summary,backend/server.py,get_audit_summary,platform-admin only,global bearer middleware + get_current_user_required,platform-admin restricted,platform-global exception,not applicable to handler
+GET,/enterprise/audit/verify,backend/server.py,verify_audit_integrity,platform-admin only,global bearer middleware + get_current_user_required,platform-admin restricted,platform-global exception,not applicable to handler
+GET,/enterprise/events/metrics,backend/server.py,get_event_metrics,authenticated,global bearer middleware + get_current_user_required,authenticated,no tenant-owned persistence identified,not applicable to handler
+GET,/enterprise/events/recent,backend/server.py,get_recent_events,tenant scoped,global bearer middleware + get_current_user_required,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/enterprise/rbac/check,backend/server.py,check_permission,tenant scoped,global bearer middleware + get_current_user_required,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/enterprise/rbac/roles,backend/server.py,get_rbac_roles,tenant scoped,global bearer middleware,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/errors,backend/telemetry.py,get_error_stats,platform-admin only,global bearer middleware + require_admin,platform-admin restricted,platform-global exception,not applicable to handler
+GET,/events,backend/billing_service.py,list_events,platform-admin only,global bearer middleware + require_system_admin,platform-admin restricted,platform-global exception,not applicable to handler
+GET,/expenses,backend/finance_engine.py,list_expenses,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/expenses/{expense_id},backend/finance_engine.py,get_expense,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+GET,/export/expenses,backend/finance_engine.py,export_expenses,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/export/revenues,backend/finance_engine.py,export_revenues,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/external-contacts,backend/org_import.py,list_external_contacts,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/features/check/{feature},backend/billing_service.py,check_feature,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/feed,backend/communication_core.py,get_unified_feed,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+GET,/files/allowed-types,backend/security.py,get_allowed_file_types,authenticated,global bearer middleware,authenticated,no tenant-owned persistence identified,not applicable to handler
+GET,/first-day-guide,backend/onboarding_system.py,get_first_day_guide,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/flows/{flow_name},backend/telemetry.py,get_flow_stats,platform-admin only,global bearer middleware + require_admin,platform-admin restricted,platform-global exception,not applicable to handler
+GET,/health,backend/production_readiness.py,health_check,public by design,public allowlist,public,no tenant resource,not applicable
+GET,/health,backend/server.py,health_check,public by design,public allowlist,public,no tenant resource,not applicable
+GET,/health/live,backend/production_readiness.py,liveness,public by design,public allowlist,public,no tenant resource,not applicable
+GET,/health/ready,backend/production_readiness.py,readiness,public by design,public allowlist,public,no tenant resource,not applicable
+GET,/invoices,backend/billing_service.py,get_invoices,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/limits,backend/workspace.py,get_workspace_limits,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+GET,/limits/check/{resource},backend/billing_service.py,check_limit,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/me,backend/auth.py,get_me,deprecated/unmounted,not reachable,not reachable,not reachable,not reachable
+GET,/me,backend/auth_enhanced.py,get_me,tenant scoped,global bearer middleware + security,authenticated/handler role check,tenant filter/context,resource/owner filter
+GET,/members,backend/pms_core.py,get_workspace_members,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/membership-status,backend/entry_system.py,get_membership_status,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+GET,/memberships/my-requests,backend/entry_system.py,get_my_requests,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+GET,/my-status,backend/enterprise_access.py,get_my_status,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+GET,/my/memberships,backend/workspace_membership.py,get_my_memberships,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+GET,/notifications,backend/communication.py,get_notifications,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/notifications,backend/communication_core.py,list_notifications,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/notifications,backend/entry_system.py,get_notifications,owner scoped,global bearer middleware + get_current_user,authenticated owner,authenticated user scope,not applicable to handler
+GET,/notifications,backend/settings_api.py,get_notification_settings,owner scoped,global bearer middleware + security,authenticated owner,authenticated user scope,resource/owner filter
+GET,/notifications/count,backend/communication_core.py,get_notification_count,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/onboarding,backend/telemetry.py,get_onboarding_stats,platform-admin only,global bearer middleware + require_admin,platform-admin restricted,platform-global exception,not applicable to handler
+GET,/onboarding,backend/workspace.py,get_onboarding_status,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+GET,/partners,backend/server.py,get_partners,tenant scoped,global bearer middleware + get_current_user_required,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/password-policy,backend/security_enterprise.py,get_password_policy,owner scoped,global bearer middleware,authenticated owner,authenticated user scope,not applicable to handler
+GET,/pending,backend/invitations.py,get_pending_invites,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/pending,backend/workspace_membership.py,admin_list_pending,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,not applicable to handler
+GET,/periods,backend/finance_engine.py,list_periods,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/permissions,backend/security.py,get_my_permissions,owner scoped,global bearer middleware + get_current_user,authenticated owner,authenticated user scope,not applicable to handler
+GET,/permissions,backend/security_enterprise.py,get_my_permissions,owner scoped,global bearer middleware + get_current_user,authenticated owner,authenticated user scope,not applicable to handler
+GET,/permissions,backend/subscription_state.py,get_permissions,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/permissions/check/{module},backend/security_enterprise.py,check_module_permission,authenticated,global bearer middleware + get_current_user,authenticated,no tenant-owned persistence identified,not applicable to handler
+GET,/permissions/matrix,backend/security.py,get_permissions_matrix,authenticated,global bearer middleware + get_current_user,authenticated,no tenant-owned persistence identified,not applicable to handler
+GET,/planning,backend/pms_core.py,list_planning_events,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/plans,backend/billing.py,get_plans,deprecated/unmounted,not reachable,not reachable,not reachable,not reachable
+GET,/plans,backend/billing_service.py,get_plans,public by design,public allowlist,public,no tenant resource,not applicable
+GET,/plans,backend/billing_system.py,get_plans,deprecated/unmounted,not reachable,not reachable,not reachable,not reachable
+GET,/policy,backend/gdpr.py,get_data_retention_policy,authenticated,global bearer middleware,authenticated,no tenant-owned persistence identified,not applicable to handler
+GET,/presence,backend/communication_core.py,get_online_users,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/profile,backend/settings_api.py,get_profile,tenant scoped,global bearer middleware + security,authenticated/handler role check,tenant filter/context,resource/owner filter
+GET,/projects,backend/server.py,get_projects,tenant scoped,global bearer middleware + get_current_user_required,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/projects/{project_id},backend/server.py,get_project,tenant scoped,global bearer middleware + get_current_user_required,authenticated/handler role check,tenant filter/context,resource/owner filter
+GET,/releases,backend/dsp_ops.py,list_releases,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+GET,/releases/{release_id},backend/dsp_ops.py,get_release,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+GET,/releases/{release_id}/assets,backend/dsp_ops.py,list_release_assets,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+GET,/releases/{release_id}/exports,backend/dsp_ops.py,list_release_exports,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+GET,/releases/{release_id}/qc,backend/dsp_ops.py,get_release_qc,authenticated,global bearer middleware + get_current_user,authenticated,no tenant-owned persistence identified,resource/owner filter
+GET,/releases/{release_id}/tracks,backend/dsp_ops.py,list_tracks,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+GET,/reports/cashflow,backend/finance_engine.py,get_cashflow_report,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/reports/monthly,backend/finance_engine.py,get_monthly_summary,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+GET,/requests,backend/gdpr.py,get_my_gdpr_requests,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/revenues,backend/finance_engine.py,list_revenues,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/risks/deadlines,backend/workflow_engine.py,get_deadline_risks,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/role-matrix,backend/org_import.py,get_role_matrix,authenticated,global bearer middleware + get_current_user,authenticated,no tenant-owned persistence identified,not applicable to handler
+GET,/security,backend/settings_api.py,get_security_settings,owner scoped,global bearer middleware + security,authenticated owner,authenticated user scope,resource/owner filter
+GET,/service-notes,backend/communication_core.py,list_service_notes,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+GET,/sessions,backend/auth_enhanced.py,get_sessions,owner scoped,global bearer middleware + security,authenticated owner,authenticated user scope,not applicable to handler
+GET,/sessions,backend/security_enterprise.py,get_my_sessions,owner scoped,global bearer middleware + get_current_user,authenticated owner,authenticated user scope,not applicable to handler
+GET,/state,backend/subscription_state.py,get_subscription_state,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/stats,backend/admin_panel.py,get_platform_stats,platform-admin only,global bearer middleware + require_roles('super_admin'),platform-admin restricted,platform-global exception,not applicable to handler
+GET,/stats,backend/dsp_ops.py,get_dsp_ops_stats,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/stats,backend/legal_vault.py,get_vault_stats,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/stats,backend/pms_core.py,get_pms_stats,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/status,backend/billing_system.py,get_subscription_status,deprecated/unmounted,not reachable,not reachable,not reachable,not reachable
+GET,/status,backend/demo_data/generator.py,get_demo_status,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/status,backend/demo_system.py,demo_status,tenant scoped,global bearer middleware + get_current_user_optional,authenticated/handler role check,tenant filter/context,resource/owner filter
+GET,/status,backend/onboarding_system.py,get_onboarding_status,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/subscription,backend/billing.py,get_subscription,deprecated/unmounted,not reachable,not reachable,not reachable,not reachable
+GET,/subscription,backend/billing_service.py,get_subscription,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/subscriptions,backend/admin_panel.py,get_subscription_overview,authenticated,global bearer middleware + require_roles('super_admin'),authenticated,no tenant-owned persistence identified,not applicable to handler
+GET,/summary,backend/pms_core.py,get_pms_summary,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/tasks,backend/pms_core.py,list_tasks,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+GET,/tasks/{task_id},backend/pms_core.py,get_task,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+GET,/team,backend/settings_api.py,get_team_members,tenant scoped,global bearer middleware + security,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/team-matrix-summary,backend/org_import.py,get_team_matrix_summary,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/teams,backend/org_import.py,list_teams,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/teams/{team_id},backend/org_import.py,get_team,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+GET,/templates,backend/workflow_engine.py,list_workflow_templates,authenticated,global bearer middleware + get_current_user,authenticated,no tenant-owned persistence identified,not applicable to handler
+GET,/tenants,backend/admin_panel.py,list_tenants,tenant scoped,global bearer middleware + require_roles('super_admin'),authenticated/handler role check,tenant filter/context,resource/owner filter
+GET,/tenants/{tenant_id},backend/admin_panel.py,get_tenant_details,tenant scoped,global bearer middleware + require_roles('super_admin'),authenticated/handler role check,tenant filter/context,resource/owner filter
+GET,/user-profiles,backend/org_import.py,list_user_profiles,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/users,backend/admin_panel.py,list_all_users,tenant scoped,global bearer middleware + require_roles('super_admin'),authenticated/handler role check,tenant filter/context,resource/owner filter
+GET,/users/search,backend/communication_core.py,search_users_for_mention,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/valid-transitions,backend/subscription_state.py,get_valid_transitions,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/validate/{token},backend/invitations.py,validate_invite_token,tenant scoped,global bearer middleware,authenticated/handler role check,tenant filter/context,resource/owner filter
+GET,/version,backend/server.py,get_version,public by design,public allowlist,public,no tenant resource,not applicable
+GET,/workflows,backend/workflow_engine.py,list_workflows,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/workflows/{workflow_id},backend/workflow_engine.py,get_workflow,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+GET,/workflows/{workflow_id}/logs,backend/workflow_engine.py,get_workflow_logs,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/workspace-export,backend/security_enterprise.py,export_workspace,tenant scoped,global bearer middleware + require_system_admin,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/workspaces/lookup,backend/entry_system.py,lookup_workspace,tenant scoped,global bearer middleware,authenticated/handler role check,tenant filter/context,resource/owner filter
+GET,/workspaces/{workspace_id}/admin/pending-requests,backend/enterprise_access.py,list_pending_requests,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/workspaces/{workspace_id}/members,backend/enterprise_access.py,list_workspace_members,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/{export_id},backend/certified_export.py,get_export_status,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/{export_id}/download,backend/certified_export.py,download_export,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/{user_id},backend/roles.py,get_user,owner scoped,global bearer middleware + require_admin(),authenticated owner,authenticated user scope,resource/owner filter
+GET,/{workspace_id},backend/workspace_membership.py,get_workspace_info,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/{workspace_id}/members,backend/workspace_membership.py,list_members,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+GET,/{workspace_id}/mode,backend/workspace_mode.py,get_workspace_mode,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+GET,/{workspace_id}/mode/limits,backend/workspace_mode.py,get_workspace_limits,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+GET,/{workspace_id}/mode/ui-config,backend/workspace_mode.py,get_ui_config,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+GET,/{workspace_id}/subscription,backend/workspace_membership.py,get_workspace_subscription,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+PATCH,/alerts/{alert_id}/read,backend/pms_core.py,mark_alert_read,authenticated,global bearer middleware + get_current_user,authenticated,no tenant-owned persistence identified,resource/owner filter
+PATCH,/artists/{artist_id},backend/server.py,update_artist,tenant scoped,global bearer middleware + require_write_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+PATCH,/current,backend/workspace.py,update_workspace,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+PATCH,/documents/{doc_id},backend/legal_vault.py,update_document,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+PATCH,/notifications,backend/settings_api.py,update_notification_settings,owner scoped,global bearer middleware + security,authenticated owner,authenticated user scope,resource/owner filter
+PATCH,/planning/{event_id},backend/pms_core.py,update_planning_event,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+PATCH,/profile,backend/settings_api.py,update_profile,tenant scoped,global bearer middleware + security,authenticated/handler role check,tenant filter/context,resource/owner filter
+PATCH,/projects/{project_id},backend/server.py,update_project,tenant scoped,global bearer middleware + require_write_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+PATCH,/releases/{release_id},backend/dsp_ops.py,update_release,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+PATCH,/releases/{release_id}/status,backend/dsp_ops.py,update_release_status,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+PATCH,/releases/{release_id}/tracks/{track_id},backend/dsp_ops.py,update_track,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+PATCH,/security,backend/settings_api.py,update_security_settings,owner scoped,global bearer middleware + security,authenticated owner,authenticated user scope,resource/owner filter
+PATCH,/tasks/{task_id},backend/pms_core.py,update_task,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+PATCH,/team/{user_id}/role,backend/settings_api.py,update_member_role,tenant scoped,global bearer middleware + security,authenticated/handler role check,tenant filter/context,resource/owner filter
+PATCH,/tenants/{tenant_id},backend/admin_panel.py,update_tenant,tenant scoped,global bearer middleware + require_roles('super_admin'),authenticated/handler role check,tenant filter/context,resource/owner filter
+PATCH,/users/{user_id},backend/admin_panel.py,admin_update_user,platform-admin only,global bearer middleware + require_roles('super_admin'),platform-admin restricted,platform-global exception,resource/owner filter
+PATCH,/{user_id},backend/roles.py,update_user,owner scoped,global bearer middleware + require_admin(),authenticated owner,authenticated user scope,resource/owner filter
+POST,,backend/certified_export.py,create_export,tenant scoped,global bearer middleware + require_admin,authenticated/handler role check,tenant filter/context,not applicable to handler
+POST,/accept,backend/invitations.py,accept_invite,tenant scoped,global bearer middleware,authenticated/handler role check,tenant filter/context,resource/owner filter
+POST,/activate,backend/enterprise_access.py,activate_account,platform-admin only,global bearer middleware,platform-admin restricted,platform-global exception,resource/owner filter
+POST,/activate,backend/security_enterprise.py,activate_account,platform-admin only,global bearer middleware,platform-admin restricted,platform-global exception,resource/owner filter
+POST,/activate,backend/workspace_membership.py,activate_account,tenant scoped,global bearer middleware,authenticated/handler role check,tenant filter/context,resource/owner filter
+POST,/admin/approvals/{membership_id}/approve,backend/entry_system.py,approve_request,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+POST,/admin/approvals/{membership_id}/reject,backend/entry_system.py,reject_request,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+POST,/admin/cleanup/demos,backend/production_readiness.py,cleanup_demos,platform-admin only,global bearer middleware + require_admin,platform-admin restricted,platform-global exception,not applicable to handler
+POST,/admin/recovery/transactions,backend/production_readiness.py,recover_transactions,platform-admin only,global bearer middleware + require_admin,platform-admin restricted,platform-global exception,not applicable to handler
+POST,/alerts/mark-all-read,backend/pms_core.py,mark_all_alerts_read,authenticated,global bearer middleware + get_current_user,authenticated,no tenant-owned persistence identified,not applicable to handler
+POST,/alerts/refresh,backend/pms_core.py,refresh_alerts,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+POST,/analytics/event,backend/workflow_engine.py,log_analytics_event,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+POST,/api-keys,backend/settings_api.py,create_api_key,tenant scoped,global bearer middleware + security,authenticated/handler role check,tenant filter/context,not applicable to handler
+POST,/api/webhook/stripe,backend/billing.py,stripe_webhook,deprecated/unmounted,not reachable,not reachable,not reachable,not reachable
+POST,/api/webhook/stripe,backend/billing_system.py,handle_stripe_webhook,deprecated/unmounted,not reachable,not reachable,not reachable,not reachable
+POST,/api/webhook/stripe-v2,backend/billing_service.py,handle_stripe_webhook,integration/webhook,provider signature,integration only,event metadata resolved server-side,provider event ID
+POST,/artist,backend/invitations.py,invite_artist,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+POST,/artists,backend/server.py,create_artist,tenant scoped,global bearer middleware + require_write_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+POST,/budgets,backend/finance_engine.py,create_budget,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+POST,/cancel,backend/billing_service.py,cancel_subscription,tenant scoped,global bearer middleware + require_admin,authenticated/handler role check,tenant filter/context,not applicable to handler
+POST,/chat,backend/ai_chat.py,send_chat_message,tenant scoped,global bearer middleware + get_current_user_with_context,authenticated/handler role check,tenant filter/context,not applicable to handler
+POST,/checkout,backend/billing.py,create_checkout,deprecated/unmounted,not reachable,not reachable,not reachable,not reachable
+POST,/checkout/credits,backend/billing_system.py,create_credit_checkout,deprecated/unmounted,not reachable,not reachable,not reachable,not reachable
+POST,/checkout/subscription,backend/billing_system.py,create_subscription_checkout,deprecated/unmounted,not reachable,not reachable,not reachable,not reachable
+POST,/comments,backend/communication.py,create_comment,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+POST,/complete,backend/onboarding_system.py,complete_onboarding,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+POST,/create-workspace,backend/billing_system.py,create_workspace_after_payment,deprecated/unmounted,not reachable,not reachable,not reachable,not reachable
+POST,/delete-account,backend/gdpr.py,request_account_deletion,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+POST,/documents,backend/legal_vault.py,upload_document,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+POST,/documents,backend/server.py,create_document,tenant scoped,global bearer middleware + require_write_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+POST,/downgrade,backend/billing_service.py,downgrade_subscription,tenant scoped,global bearer middleware + require_admin,authenticated/handler role check,tenant filter/context,not applicable to handler
+POST,/exit,backend/demo_system.py,exit_demo,tenant scoped,global bearer middleware + get_current_user_optional,authenticated/handler role check,tenant filter/context,not applicable to handler
+POST,/expenses,backend/finance_engine.py,create_expense,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+POST,/expenses/{expense_id}/approve,backend/finance_engine.py,approve_expense,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+POST,/expenses/{expense_id}/receipt,backend/finance_engine.py,upload_receipt,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+POST,/export-account,backend/gdpr.py,request_data_export,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+POST,/export-data,backend/settings_api.py,request_data_export,tenant scoped,global bearer middleware + security,authenticated/handler role check,tenant filter/context,not applicable to handler
+POST,/files/validate,backend/security.py,validate_file_upload,authenticated,global bearer middleware + get_current_user,authenticated,no tenant-owned persistence identified,not applicable to handler
+POST,/generate,backend/demo_data/generator.py,generate_demo_data,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+POST,/handoffs,backend/cockpit_assistants_v2.py,create_handoff,platform-admin only,global bearer middleware + get_current_user_with_membership,platform-admin restricted,platform-global exception,resource/owner filter
+POST,/handoffs/{handoff_id}/accept,backend/cockpit_assistants_v2.py,accept_handoff,tenant scoped,global bearer middleware + get_current_user_with_membership,authenticated/handler role check,tenant filter/context,resource/owner filter
+POST,/init-indexes,backend/telemetry.py,init_indexes,authenticated,global bearer middleware + require_admin,authenticated,no tenant-owned persistence identified,not applicable to handler
+POST,/invoices/sync,backend/billing_service.py,sync_invoices,tenant scoped,global bearer middleware + require_admin,authenticated/handler role check,tenant filter/context,not applicable to handler
+POST,/login,backend/auth.py,login,deprecated/unmounted,not reachable,not reachable,not reachable,not reachable
+POST,/login,backend/auth_enhanced.py,login,public by design,public allowlist,public,no tenant resource,not applicable
+POST,/logout,backend/auth.py,logout,deprecated/unmounted,not reachable,not reachable,not reachable,not reachable
+POST,/logout,backend/auth_enhanced.py,logout,owner scoped,global bearer middleware + security,authenticated owner,authenticated user scope,resource/owner filter
+POST,/logout-all,backend/auth_enhanced.py,logout_all,owner scoped,global bearer middleware + security,authenticated owner,authenticated user scope,not applicable to handler
+POST,/mentions,backend/communication_core.py,create_mention,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+POST,/milestone,backend/onboarding_system.py,update_milestone,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+POST,/notifications,backend/communication_core.py,create_notification,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+POST,/notifications/mark-read,backend/communication_core.py,mark_notifications_read,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+POST,/notifications/mark-read,backend/entry_system.py,mark_notifications_read,owner scoped,global bearer middleware + get_current_user,authenticated owner,authenticated user scope,not applicable to handler
+POST,/notifications/read-all,backend/communication.py,mark_all_notifications_read,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+POST,/notifications/{notification_id}/read,backend/communication.py,mark_notification_read,owner scoped,global bearer middleware + get_current_user,authenticated owner,authenticated user scope,resource/owner filter
+POST,/onboarding/complete-step,backend/workspace.py,complete_onboarding_step,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+POST,/onboarding/seed-demo,backend/workspace.py,seed_demo_data,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+POST,/onboarding/skip,backend/workspace.py,skip_onboarding,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+POST,/partners,backend/server.py,create_partner,tenant scoped,global bearer middleware + require_write_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+POST,/password-reset,backend/auth_enhanced.py,request_password_reset,public by design,public allowlist,public,no tenant resource,not applicable
+POST,/password-reset/confirm,backend/auth_enhanced.py,confirm_password_reset,public by design,public allowlist,public,no tenant resource,not applicable
+POST,/password/change,backend/security_enterprise.py,change_password,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+POST,/password/reset-confirm,backend/security_enterprise.py,confirm_password_reset,public by design,public allowlist,public,no tenant resource,not applicable
+POST,/password/reset-request,backend/security_enterprise.py,request_password_reset,public by design,public allowlist,public,no tenant resource,not applicable
+POST,/periods/lock,backend/finance_engine.py,lock_period,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+POST,/permissions/check,backend/security.py,check_permission,authenticated,global bearer middleware + get_current_user,authenticated,no tenant-owned persistence identified,not applicable to handler
+POST,/planning,backend/pms_core.py,create_planning_event,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+POST,/portal,backend/billing_service.py,create_portal_session,tenant scoped,global bearer middleware + require_admin,authenticated/handler role check,tenant filter/context,not applicable to handler
+POST,/projects,backend/server.py,create_project,tenant scoped,global bearer middleware + require_write_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+POST,/reactivate,backend/billing_service.py,reactivate_subscription,tenant scoped,global bearer middleware + require_admin,authenticated/handler role check,tenant filter/context,not applicable to handler
+POST,/refresh,backend/auth_enhanced.py,refresh_token,public by design,public allowlist,public,no tenant resource,not applicable
+POST,/register,backend/auth.py,register,deprecated/unmounted,not reachable,not reachable,not reachable,not reachable
+POST,/register,backend/auth_enhanced.py,register,public by design,public allowlist,public,no tenant resource,not applicable
+POST,/releases,backend/dsp_ops.py,create_release,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+POST,/releases/{release_id}/assets,backend/dsp_ops.py,upload_release_asset,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+POST,/releases/{release_id}/export/jtv,backend/dsp_ops.py,export_jtv_package,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+POST,/releases/{release_id}/qc,backend/dsp_ops.py,run_release_qc,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+POST,/releases/{release_id}/tracks,backend/dsp_ops.py,create_track,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+POST,/releases/{release_id}/tracks/{track_id}/qc,backend/dsp_ops.py,run_track_qc,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+POST,/replay-webhook,backend/billing_service.py,replay_webhook,platform-admin only,global bearer middleware + require_system_admin,platform-admin restricted,platform-global exception,not applicable to handler
+POST,/request-access,backend/enterprise_access.py,request_workspace_access,platform-admin only,global bearer middleware,platform-admin restricted,platform-global exception,resource/owner filter
+POST,/resend-verification,backend/auth_enhanced.py,resend_verification,authenticated,global bearer middleware + security,authenticated,no tenant-owned persistence identified,resource/owner filter
+POST,/reset,backend/demo_system.py,reset_demo,tenant scoped,global bearer middleware + get_current_user_optional,authenticated/handler role check,tenant filter/context,not applicable to handler
+POST,/restore,backend/security_enterprise.py,restore_entity,tenant scoped,global bearer middleware + require_admin,authenticated/handler role check,tenant filter/context,resource/owner filter
+POST,/revenues,backend/finance_engine.py,create_revenue,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+POST,/service-notes,backend/communication_core.py,create_service_note,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+POST,/service-notes/{note_id}/acknowledge,backend/communication_core.py,acknowledge_service_note,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+POST,/sessions/logout-all,backend/security_enterprise.py,logout_all_sessions,owner scoped,global bearer middleware + get_current_user,authenticated owner,authenticated user scope,not applicable to handler
+POST,/skip,backend/onboarding_system.py,skip_onboarding,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+POST,/start,backend/demo_system.py,start_demo,public by design,public allowlist,public,no tenant resource,not applicable
+POST,/tasks,backend/pms_core.py,create_task,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+POST,/team,backend/invitations.py,invite_team_member,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+POST,/team/invite,backend/settings_api.py,invite_team_member,tenant scoped,global bearer middleware + security,authenticated/handler role check,tenant filter/context,resource/owner filter
+POST,/templates/{template_id}/create,backend/workflow_engine.py,create_from_template,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+POST,/transition,backend/subscription_state.py,transition_state,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+POST,/upgrade,backend/billing_service.py,upgrade_subscription,tenant scoped,global bearer middleware + require_admin,authenticated/handler role check,tenant filter/context,not applicable to handler
+POST,/users/{user_id}/change-role,backend/security_enterprise.py,change_user_role,platform-admin only,global bearer middleware + require_admin,platform-admin restricted,platform-global exception,resource/owner filter
+POST,/users/{user_id}/disable,backend/security_enterprise.py,disable_user,platform-admin only,global bearer middleware + require_admin,platform-admin restricted,platform-global exception,resource/owner filter
+POST,/users/{user_id}/enable,backend/security_enterprise.py,enable_user,platform-admin only,global bearer middleware + require_admin,platform-admin restricted,platform-global exception,resource/owner filter
+POST,/users/{user_id}/force-password-reset,backend/security_enterprise.py,force_password_reset,platform-admin only,global bearer middleware + require_admin,platform-admin restricted,platform-global exception,resource/owner filter
+POST,/users/{user_id}/revoke-sessions,backend/security_enterprise.py,revoke_user_sessions,platform-admin only,global bearer middleware + require_admin,platform-admin restricted,platform-global exception,resource/owner filter
+POST,/verify-email,backend/auth_enhanced.py,verify_email,public by design,public allowlist,public,no tenant resource,not applicable
+POST,/workflows,backend/workflow_engine.py,create_workflow,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+POST,/workflows/{workflow_id}/toggle,backend/workflow_engine.py,toggle_workflow,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+POST,/workspace-import,backend/security_enterprise.py,import_workspace,tenant scoped,global bearer middleware + require_system_admin,authenticated/handler role check,tenant filter/context,not applicable to handler
+POST,/workspaces/{workspace_id}/admin/approve-request/{request_id},backend/enterprise_access.py,approve_access_request,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+POST,/workspaces/{workspace_id}/admin/change-role/{membership_id},backend/enterprise_access.py,change_member_role,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+POST,/workspaces/{workspace_id}/admin/create-member,backend/enterprise_access.py,admin_create_member,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+POST,/workspaces/{workspace_id}/admin/reject-request/{request_id},backend/enterprise_access.py,reject_access_request,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+POST,/workspaces/{workspace_id}/admin/remove-member/{membership_id},backend/enterprise_access.py,remove_member,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+POST,/workspaces/{workspace_id}/admin/suspend-member/{membership_id},backend/enterprise_access.py,suspend_member,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+POST,/workspaces/{workspace_id}/admin/unsuspend-member/{membership_id},backend/enterprise_access.py,unsuspend_member,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+POST,/workspaces/{workspace_id}/import-org-matrix,backend/org_import.py,import_org_matrix,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+POST,/workspaces/{workspace_id}/join-request,backend/entry_system.py,create_join_request,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+POST,/{export_id}/verify,backend/certified_export.py,verify_export,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,not applicable to handler
+POST,/{invite_id}/resend,backend/invitations.py,resend_invite,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+POST,/{membership_id}/approve,backend/workspace_membership.py,admin_approve_membership,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+POST,/{membership_id}/archive,backend/workspace_membership.py,admin_archive_user,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+POST,/{membership_id}/change-role,backend/workspace_membership.py,admin_change_role,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+POST,/{membership_id}/reject,backend/workspace_membership.py,admin_reject_membership,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+POST,/{membership_id}/remove,backend/workspace_membership.py,admin_remove_membership,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+POST,/{membership_id}/reset-password,backend/workspace_membership.py,admin_reset_password,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+POST,/{membership_id}/suspend,backend/workspace_membership.py,admin_suspend_membership,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+POST,/{membership_id}/unsuspend,backend/workspace_membership.py,admin_unsuspend_membership,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+POST,/{workspace_id}/invite,backend/workspace_membership.py,invite_member,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+POST,/{workspace_id}/request-access,backend/workspace_membership.py,request_access,tenant scoped,global bearer middleware,authenticated/handler role check,tenant filter/context,resource/owner filter
+PUT,/budgets/{budget_id},backend/finance_engine.py,update_budget,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+PUT,/change-password,backend/auth.py,change_password,deprecated/unmounted,not reachable,not reachable,not reachable,not reachable
+PUT,/comments/{comment_id},backend/communication.py,update_comment,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+PUT,/expenses/{expense_id},backend/finance_engine.py,update_expense,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+PUT,/password,backend/auth_enhanced.py,change_password,owner scoped,global bearer middleware + security,authenticated owner,authenticated user scope,resource/owner filter
+PUT,/revenues/{revenue_id},backend/finance_engine.py,update_revenue,platform-admin only,global bearer middleware + get_current_user,platform-admin restricted,platform-global exception,resource/owner filter
+PUT,/service-notes/{note_id},backend/communication_core.py,update_service_note,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter
+PUT,/workflows/{workflow_id},backend/workflow_engine.py,update_workflow,tenant scoped,global bearer middleware + get_current_user,authenticated/handler role check,tenant filter/context,resource/owner filter

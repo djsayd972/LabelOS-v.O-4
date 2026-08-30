@@ -1,0 +1,12 @@
+FROM python:3.11-slim
+WORKDIR /workspace
+ARG MONGO_TOOLS_VERSION=100.10.0
+RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates && \
+    curl -fsSL "https://fastdl.mongodb.org/tools/db/mongodb-database-tools-debian12-x86_64-${MONGO_TOOLS_VERSION}.tgz" \
+      | tar -xz --strip-components=1 -C /usr/local/bin --wildcards '*/bin/mongodump' '*/bin/mongorestore' && \
+    rm -rf /var/lib/apt/lists/*
+COPY backend/requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt
+COPY . .
+ENV PYTHONPATH=/workspace/backend
+CMD ["pytest", "-q", "backend/tests"]

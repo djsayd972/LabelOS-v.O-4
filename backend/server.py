@@ -12,6 +12,8 @@ from pydantic import BaseModel, Field, ConfigDict
 from typing import List, Optional
 import uuid
 from datetime import datetime, timezone
+from database_indexes import ensure_database_indexes
+from app_config import configured_cors_origins, demo_mode_enabled
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -95,7 +97,6 @@ app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
 # ============== SAAS MODULES (Additive) ==============
 from auth_enhanced import create_enhanced_auth_routes, get_tenant_filter, decode_token
-from billing_system import create_billing_routes
 from admin_panel import create_admin_routes
 from settings_api import create_settings_routes
 from tenant import TenantService, check_tenant_limit
@@ -136,7 +137,6 @@ from production_readiness import (
 
 # Initialize SaaS routes with db
 auth_router = create_enhanced_auth_routes(db)
-billing_router, webhook_router = create_billing_routes(db)
 admin_router = create_admin_routes(db)
 settings_router = create_settings_routes(db)
 workspace_router = create_workspace_routes(db)
@@ -211,17 +211,33 @@ async def get_current_user_required(credentials: HTTPAuthorizationCredentials = 
         payload = decode_token(credentials.credentials)
         if payload.get("type") != "access":
             raise HTTPException(status_code=401, detail="Invalid token type")
+        session = await db.sessions.find_one({
+            "session_id": payload.get("session_id"),
+            "user_id": payload["sub"],
+            "revoked": False,
+        })
+        if not session:
+            raise HTTPException(status_code=401, detail="Session expired or revoked")
         user = await db.users.find_one({"id": payload["sub"]}, {"_id": 0, "password": 0})
         if not user:
             raise HTTPException(status_code=401, detail="User not found")
+        if user.get("disabled") or user.get("is_active") is False:
+            raise HTTPException(status_code=401, detail="Account unavailable")
         return user
     except HTTPException:
         raise
     except:
         raise HTTPException(status_code=401, detail="Invalid token")
 
+
+async def require_write_user(user: dict = Depends(get_current_user_required)):
+    """Enforce server-side write permission for the core CRUD API."""
+    if user.get("role", "viewer") not in {"user", "admin", "super_admin"}:
+        raise HTTPException(status_code=403, detail="Write permission required")
+    return user
+
 # Initialize Demo Data routes (now that auth helpers are defined)
-demo_router = create_demo_routes(db, get_current_user_required)
+demo_router = create_demo_routes(db, get_current_user_required) if demo_mode_enabled() else None
 
 # Initialize Communication routes (comments, activity, notifications)
 communication_router = create_communication_routes(db, get_current_user_required)
@@ -242,7 +258,7 @@ ai_chat_router = create_ai_chat_routes(db)
 entry_router = create_entry_routes(db)
 
 # Initialize Demo System routes (demo workspaces with pre-filled data)
-demo_system_router = create_demo_system_routes(db)
+demo_system_router = create_demo_system_routes(db) if demo_mode_enabled() else None
 
 # Initialize Communication Core routes (Phase 6: Notifications, Feed, Mentions, WebSocket)
 communication_core_router = create_communication_core_routes(db, event_bus)
@@ -532,7 +548,7 @@ async def get_artist(artist_id: str, user: dict = Depends(get_current_user_requi
     return artist
 
 @api_router.post("/artists", response_model=Artist)
-async def create_artist(input: ArtistBase, user: dict = Depends(get_current_user_required)):
+async def create_artist(input: ArtistBase, user: dict = Depends(require_write_user)):
     artist = Artist(**input.model_dump())
     doc = artist.model_dump()
     doc['created_at'] = doc['created_at'].isoformat()
@@ -543,7 +559,7 @@ async def create_artist(input: ArtistBase, user: dict = Depends(get_current_user
     return artist
 
 @api_router.patch("/artists/{artist_id}", response_model=Artist)
-async def update_artist(artist_id: str, input: ArtistBase, user: dict = Depends(get_current_user_required)):
+async def update_artist(artist_id: str, input: ArtistBase, user: dict = Depends(require_write_user)):
     query = get_tenant_filter(user)
     query["id"] = artist_id
     existing = await db.artists.find_one(query)
@@ -556,7 +572,7 @@ async def update_artist(artist_id: str, input: ArtistBase, user: dict = Depends(
     return await get_artist(artist_id, user)
 
 @api_router.delete("/artists/{artist_id}")
-async def delete_artist(artist_id: str, user: dict = Depends(get_current_user_required)):
+async def delete_artist(artist_id: str, user: dict = Depends(require_write_user)):
     query = get_tenant_filter(user)
     query["id"] = artist_id
     result = await db.artists.delete_one(query)
@@ -597,7 +613,7 @@ async def get_project(project_id: str, user: dict = Depends(get_current_user_req
     return project
 
 @api_router.post("/projects", response_model=Project)
-async def create_project(input: ProjectBase, user: dict = Depends(get_current_user_required)):
+async def create_project(input: ProjectBase, user: dict = Depends(require_write_user)):
     project = Project(**input.model_dump())
     doc = project.model_dump()
     doc['created_at'] = doc['created_at'].isoformat()
@@ -608,7 +624,7 @@ async def create_project(input: ProjectBase, user: dict = Depends(get_current_us
     return project
 
 @api_router.patch("/projects/{project_id}", response_model=Project)
-async def update_project(project_id: str, input: ProjectBase, user: dict = Depends(get_current_user_required)):
+async def update_project(project_id: str, input: ProjectBase, user: dict = Depends(require_write_user)):
     query = get_tenant_filter(user)
     query["id"] = project_id
     existing = await db.projects.find_one(query)
@@ -621,7 +637,7 @@ async def update_project(project_id: str, input: ProjectBase, user: dict = Depen
     return await get_project(project_id, user)
 
 @api_router.delete("/projects/{project_id}")
-async def delete_project(project_id: str, user: dict = Depends(get_current_user_required)):
+async def delete_project(project_id: str, user: dict = Depends(require_write_user)):
     query = get_tenant_filter(user)
     query["id"] = project_id
     result = await db.projects.delete_one(query)
@@ -649,7 +665,7 @@ async def get_partners(
     return partners
 
 @api_router.post("/partners", response_model=Partner)
-async def create_partner(input: PartnerBase, user: dict = Depends(get_current_user_required)):
+async def create_partner(input: PartnerBase, user: dict = Depends(require_write_user)):
     partner = Partner(**input.model_dump())
     doc = partner.model_dump()
     doc['created_at'] = doc['created_at'].isoformat()
@@ -679,7 +695,7 @@ async def get_documents(
     return documents
 
 @api_router.post("/documents", response_model=Document)
-async def create_document(input: DocumentBase, user: dict = Depends(get_current_user_required)):
+async def create_document(input: DocumentBase, user: dict = Depends(require_write_user)):
     document = Document(**input.model_dump())
     doc = document.model_dump()
     doc['created_at'] = doc['created_at'].isoformat()
@@ -706,8 +722,6 @@ app.include_router(api_router)
 
 # Include SaaS routers (Additive)
 app.include_router(auth_router)
-app.include_router(billing_router)
-app.include_router(webhook_router)
 app.include_router(admin_router)
 app.include_router(settings_router)
 app.include_router(workspace_router)
@@ -744,7 +758,8 @@ app.include_router(workspace_mode_router)
 app.include_router(enterprise_access_router)
 
 # Include Demo Data router (templates and sample data)
-app.include_router(demo_router)
+if demo_router:
+    app.include_router(demo_router)
 
 # Include Communication router (comments, activity, notifications)
 app.include_router(communication_router)
@@ -765,7 +780,8 @@ app.include_router(ai_chat_router)
 app.include_router(entry_router)
 
 # Include Demo System router (demo workspaces with pre-filled data)
-app.include_router(demo_system_router)
+if demo_system_router:
+    app.include_router(demo_system_router)
 
 # Include Finance Engine router (Phase 5: ERP-lite financial management)
 app.include_router(finance_engine_router)
@@ -799,10 +815,15 @@ app.add_middleware(ErrorBoundaryMiddleware, db=db)
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
-    allow_origins=os.environ.get('CORS_ORIGINS', '*').split(','),
+    allow_origins=configured_cors_origins(),
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+@app.on_event("startup")
+async def initialize_database_constraints():
+    await ensure_database_indexes(db)
+
 
 @app.on_event("shutdown")
 async def shutdown_db_client():
