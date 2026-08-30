@@ -12,13 +12,13 @@ from starlette.middleware.base import BaseHTTPMiddleware
 from typing import Optional, Set, Callable
 from datetime import datetime, timezone
 import jwt
-import os
+from jwt_config import get_jwt_secret
 import logging
 
 logger = logging.getLogger("labelos.tenant")
 
 # JWT Configuration (shared with auth)
-JWT_SECRET = os.environ.get('JWT_SECRET', 'labelos-secret-key-change-in-production')
+JWT_SECRET = get_jwt_secret()
 JWT_ALGORITHM = "HS256"
 
 # Routes that don't require tenant context

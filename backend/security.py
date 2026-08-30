@@ -13,11 +13,22 @@ from typing import Optional, List, Dict, Any, Callable
 from datetime import datetime, timezone
 from functools import wraps
 import hashlib
+import hmac
 import secrets
 import uuid
 import os
+from jwt_config import get_jwt_secret
+from app_config import is_production_like
+from storage import (
+    ClamAVScanner,
+    LocalPrivateStorage,
+    S3PrivateStorage,
+    ScanUnavailableError,
+    MalwareDetectedError,
+)
 import json
 import mimetypes
+import boto3
 
 security_router = APIRouter(prefix="/api/security", tags=["security"])
 security = HTTPBearer(auto_error=False)
@@ -434,7 +445,16 @@ class SecureFileHandler:
     def __init__(self, db, storage_path: str = "/app/storage"):
         self.db = db
         self.storage_path = storage_path
-        self._ensure_storage_dirs()
+        if is_production_like():
+            bucket = os.environ.get("STORAGE_BUCKET", "").strip()
+            if not bucket:
+                raise RuntimeError("STORAGE_BUCKET is required in production")
+            self.storage = S3PrivateStorage(bucket=bucket, client=boto3.client("s3"), prefix=os.environ.get("STORAGE_PREFIX", "labelos"))
+            self.scanner = ClamAVScanner(os.environ.get("CLAMAV_HOST", ""), int(os.environ.get("CLAMAV_PORT", "3310")))
+        else:
+            self.storage = LocalPrivateStorage(os.path.join(storage_path, "files"))
+            self.scanner = None
+            self._ensure_storage_dirs()
     
     def _ensure_storage_dirs(self):
         """Ensure storage directories exist"""
@@ -513,11 +533,11 @@ class SecureFileHandler:
         """
         # TODO: Integrate real virus scanner
         return {
-            "scanned": True,
-            "clean": True,
-            "scanner": "placeholder",
+            "scanned": False,
+            "clean": False,
+            "scanner": None,
             "timestamp": datetime.now(timezone.utc).isoformat(),
-            "note": "Real virus scanning should be integrated in production"
+            "note": "No malware scanner is configured"
         }
     
     async def save_file(
@@ -531,23 +551,23 @@ class SecureFileHandler:
         validation = await self.validate_file(file)
         if not validation.valid:
             raise HTTPException(status_code=400, detail=validation.error)
+        content = await file.read()
+        if self.scanner:
+            try:
+                scan_result = await self.scanner.scan(content)
+            except MalwareDetectedError:
+                raise HTTPException(status_code=422, detail="File rejected by malware scanner")
+            except ScanUnavailableError:
+                raise HTTPException(status_code=503, detail="Malware scanner unavailable")
+        else:
+            scan_result = None
         
         # Generate storage key
         file_id = str(uuid.uuid4())
         ext = os.path.splitext(validation.filename)[1]
         storage_key = f"{workspace_id}/{category}/{file_id}{ext}"
         
-        # Full path
-        full_path = os.path.join(self.storage_path, "files", storage_key)
-        os.makedirs(os.path.dirname(full_path), exist_ok=True)
-        
-        # Save file
-        content = await file.read()
-        with open(full_path, "wb") as f:
-            f.write(content)
-        
-        # Virus scan placeholder
-        scan_result = await self.virus_scan_placeholder(full_path)
+        storage_key = await self.storage.put(workspace_id, content, ext)
         
         return {
             "file_id": file_id,
@@ -556,7 +576,11 @@ class SecureFileHandler:
             "mime_type": validation.mime_type,
             "size": validation.size,
             "checksum": validation.checksum,
-            "scan_result": scan_result
+            "scan_result": {
+                "scanned": bool(scan_result),
+                "clean": bool(scan_result and scan_result.clean),
+                "scanner": scan_result.scanner if scan_result else None,
+            }
         }
     
     def generate_signed_url(
@@ -571,9 +595,9 @@ class SecureFileHandler:
         
         # Create signature
         data = f"{storage_key}:{workspace_id}:{user_id}:{expires_at}"
-        signature = hashlib.sha256(
-            f"{data}:{os.environ.get('JWT_SECRET', 'secret')}".encode()
-        ).hexdigest()[:32]
+        signature = hmac.new(
+            get_jwt_secret().encode(), data.encode(), hashlib.sha256
+        ).hexdigest()
         
         # Encode URL-safe
         import base64
@@ -596,11 +620,11 @@ class SecureFileHandler:
             
             # Verify signature
             data = f"{storage_key}:{workspace_id}:{user_id}:{expires_at}"
-            expected_sig = hashlib.sha256(
-                f"{data}:{os.environ.get('JWT_SECRET', 'secret')}".encode()
-            ).hexdigest()[:32]
+            expected_sig = hmac.new(
+                get_jwt_secret().encode(), data.encode(), hashlib.sha256
+            ).hexdigest()
             
-            if signature != expected_sig:
+            if not hmac.compare_digest(signature, expected_sig):
                 return None
             
             return storage_key
@@ -609,14 +633,17 @@ class SecureFileHandler:
     
     async def get_file_stream(self, storage_key: str):
         """Get file as stream for download"""
-        full_path = os.path.join(self.storage_path, "files", storage_key)
-        if not os.path.exists(full_path):
+        tenant_id = storage_key.partition("/")[0]
+        if not tenant_id:
+            raise HTTPException(status_code=400, detail="Invalid storage key")
+        try:
+            content = await self.storage.get(tenant_id, storage_key)
+        except FileNotFoundError:
             raise HTTPException(status_code=404, detail="File not found")
-        
+
         def iterfile():
-            with open(full_path, "rb") as f:
-                while chunk := f.read(8192):
-                    yield chunk
+            for offset in range(0, len(content), 8192):
+                yield content[offset:offset + 8192]
         
         return iterfile
 

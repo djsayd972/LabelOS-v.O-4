@@ -11,27 +11,26 @@ from datetime import datetime, timezone, timedelta
 from enum import Enum
 import uuid
 import hashlib
-import json
 import logging
 import os
+import stripe
+from webhook_idempotency import WebhookClaimStore
 
 logger = logging.getLogger("labelos.billing")
 
 # ============== STRIPE INTEGRATION ==============
 
-# Try to import stripe, fallback to mock for testing
-try:
-    import stripe
-    STRIPE_AVAILABLE = True
-except ImportError:
-    STRIPE_AVAILABLE = False
-    logger.warning("Stripe SDK not available, using mock mode")
-
-STRIPE_API_KEY = os.environ.get('STRIPE_API_KEY', 'sk_test_emergent')
+STRIPE_API_KEY = os.environ.get('STRIPE_API_KEY', '').strip()
 STRIPE_WEBHOOK_SECRET = os.environ.get('STRIPE_WEBHOOK_SECRET', '')
+stripe.api_key = STRIPE_API_KEY or None
 
-if STRIPE_AVAILABLE:
-    stripe.api_key = STRIPE_API_KEY
+
+def require_stripe_configuration(*, webhook: bool = False) -> None:
+    """Fail closed instead of simulating successful financial operations."""
+    if not STRIPE_API_KEY:
+        raise HTTPException(status_code=503, detail="Billing provider is not configured")
+    if webhook and not STRIPE_WEBHOOK_SECRET:
+        raise HTTPException(status_code=503, detail="Billing webhook verification is not configured")
 
 # ============== PLAN DEFINITIONS ==============
 
@@ -179,20 +178,13 @@ class BillingService:
         if existing and existing.get("stripe_customer_id"):
             return existing["stripe_customer_id"]
         
-        # Create new Stripe customer
-        if STRIPE_AVAILABLE:
-            customer = stripe.Customer.create(
-                email=user.get("email"),
-                name=user.get("name"),
-                metadata={
-                    "user_id": user.get("id"),
-                    "workspace_id": workspace_id
-                }
-            )
-            customer_id = customer.id
-        else:
-            # Mock for testing
-            customer_id = f"cus_mock_{uuid.uuid4().hex[:8]}"
+        require_stripe_configuration()
+        customer = stripe.Customer.create(
+            email=user.get("email"),
+            name=user.get("name"),
+            metadata={"user_id": user.get("id"), "workspace_id": workspace_id}
+        )
+        customer_id = customer.id
         
         # Cache in DB
         await self.db.stripe_customers.update_one(
@@ -284,8 +276,7 @@ class BillingService:
     
     async def sync_subscription_from_stripe(self, stripe_subscription_id: str) -> dict:
         """Sync subscription data from Stripe to DB cache"""
-        if not STRIPE_AVAILABLE:
-            return {"status": "mock", "message": "Stripe not available"}
+        require_stripe_configuration()
         
         sub = stripe.Subscription.retrieve(stripe_subscription_id)
         
@@ -389,13 +380,7 @@ class BillingService:
         if not sub_record or not sub_record.get("stripe_subscription_id"):
             raise HTTPException(status_code=400, detail="No active subscription to upgrade")
         
-        if not STRIPE_AVAILABLE:
-            # Mock for testing
-            return {
-                "status": "mock_upgraded",
-                "plan": target_plan,
-                "message": "Stripe not available, mock upgrade"
-            }
+        require_stripe_configuration()
         
         # Update subscription in Stripe with proration
         subscription = stripe.Subscription.retrieve(sub_record["stripe_subscription_id"])
@@ -451,12 +436,7 @@ class BillingService:
         if not sub_record or not sub_record.get("stripe_subscription_id"):
             raise HTTPException(status_code=400, detail="No active subscription to downgrade")
         
-        if not STRIPE_AVAILABLE:
-            return {
-                "status": "mock_scheduled",
-                "plan": target_plan,
-                "message": "Stripe not available, mock downgrade"
-            }
+        require_stripe_configuration()
         
         # Schedule downgrade at period end (no proration)
         subscription = stripe.Subscription.retrieve(sub_record["stripe_subscription_id"])
@@ -508,12 +488,7 @@ class BillingService:
         if not sub_record or not sub_record.get("stripe_subscription_id"):
             raise HTTPException(status_code=400, detail="No active subscription to cancel")
         
-        if not STRIPE_AVAILABLE:
-            return {
-                "status": "mock_cancelled",
-                "immediate": immediate,
-                "message": "Stripe not available"
-            }
+        require_stripe_configuration()
         
         if immediate:
             # Cancel immediately
@@ -556,8 +531,7 @@ class BillingService:
         if not sub_record or not sub_record.get("stripe_subscription_id"):
             raise HTTPException(status_code=400, detail="No subscription found")
         
-        if not STRIPE_AVAILABLE:
-            return {"status": "mock_reactivated"}
+        require_stripe_configuration()
         
         # Check if can be reactivated
         subscription = stripe.Subscription.retrieve(sub_record["stripe_subscription_id"])
@@ -603,8 +577,7 @@ class BillingService:
         if not customer_record or not customer_record.get("stripe_customer_id"):
             return 0
         
-        if not STRIPE_AVAILABLE:
-            return 0
+        require_stripe_configuration()
         
         invoices = stripe.Invoice.list(
             customer=customer_record["stripe_customer_id"],
@@ -651,8 +624,7 @@ class BillingService:
         if not customer_record or not customer_record.get("stripe_customer_id"):
             raise HTTPException(status_code=400, detail="No billing customer found")
         
-        if not STRIPE_AVAILABLE:
-            return f"https://billing.stripe.com/mock/{customer_record['stripe_customer_id']}"
+        require_stripe_configuration()
         
         session = stripe.billing_portal.Session.create(
             customer=customer_record["stripe_customer_id"],
@@ -778,55 +750,33 @@ class StripeWebhookHandler:
     def __init__(self, db, billing_service: BillingService):
         self.db = db
         self.billing = billing_service
+        self.claims = WebhookClaimStore(db.stripe_events)
     
     async def process_event(self, payload: bytes, signature: str) -> dict:
         """Process incoming Stripe webhook event"""
         # Verify signature
-        if STRIPE_AVAILABLE and STRIPE_WEBHOOK_SECRET:
-            try:
-                event = stripe.Webhook.construct_event(
-                    payload, signature, STRIPE_WEBHOOK_SECRET
-                )
-            except stripe.error.SignatureVerificationError:
-                logger.warning("Invalid webhook signature")
-                raise HTTPException(status_code=400, detail="Invalid signature")
-        else:
-            # Parse without verification (dev/test mode)
-            event = json.loads(payload)
+        require_stripe_configuration(webhook=True)
+        try:
+            event = stripe.Webhook.construct_event(payload, signature, STRIPE_WEBHOOK_SECRET)
+        except (ValueError, stripe.error.SignatureVerificationError):
+            logger.warning("Invalid webhook signature")
+            raise HTTPException(status_code=400, detail="Invalid signature")
         
         event_id = event.get("id", str(uuid.uuid4()))
         event_type = event.get("type", "unknown")
         
-        # Check idempotency
-        existing = await self.db.stripe_events.find_one({"stripe_event_id": event_id})
-        if existing:
-            logger.info(f"Event {event_id} already processed, skipping")
-            return {
-                "status": "already_processed",
-                "event_id": event_id,
-                "processed_at": existing.get("processed_at")
-            }
+        payload_hash = hashlib.sha256(payload).hexdigest()
+        claim = await self.claims.claim(event_id, payload_hash)
+        if claim != "claimed":
+            return {"status": claim, "event_id": event_id}
         
-        # Process event
-        actions_taken = []
         try:
             actions_taken = await self._handle_event(event_type, event.get("data", {}).get("object", {}))
-        except Exception as e:
-            logger.error(f"Error processing event {event_id}: {e}")
-            actions_taken = [f"error:{str(e)}"]
-        
-        # Log event (immutable)
-        await self.db.stripe_events.insert_one({
-            "id": str(uuid.uuid4()),
-            "stripe_event_id": event_id,
-            "event_type": event_type,
-            "payload_hash": hashlib.sha256(payload).hexdigest(),
-            "processed": True,
-            "processed_at": datetime.now(timezone.utc).isoformat(),
-            "actions_taken": actions_taken,
-            "created_at": datetime.now(timezone.utc).isoformat(),
-            "immutable": True
-        })
+        except Exception:
+            logger.exception("Stripe event processing failed", extra={"stripe_event_id": event_id})
+            await self.claims.fail(event_id, "processing_error")
+            raise HTTPException(status_code=500, detail="Webhook processing failed")
+        await self.claims.complete(event_id, actions_taken)
         
         return {
             "status": "processed",
@@ -1126,8 +1076,7 @@ class StripeWebhookHandler:
             }
         
         # Fetch event from Stripe
-        if not STRIPE_AVAILABLE:
-            raise HTTPException(status_code=503, detail="Stripe not available")
+        require_stripe_configuration()
         
         event = stripe.Event.retrieve(event_id)
         
@@ -1173,12 +1122,25 @@ def create_billing_routes_v2(db):
         user = await db.users.find_one({"id": payload["sub"]}, {"_id": 0, "password": 0})
         if not user:
             raise HTTPException(status_code=401, detail="User not found")
+        session = await db.sessions.find_one({
+            "session_id": payload.get("session_id"),
+            "user_id": payload["sub"],
+            "revoked": False,
+        })
+        if not session or user.get("disabled") or user.get("is_active") is False:
+            raise HTTPException(status_code=401, detail="Session or account unavailable")
         return user
     
     async def require_admin(user: dict = Depends(get_current_user)):
         role = user.get("system_role") or user.get("role")
         if role not in ["SYSTEM_ADMIN", "LABEL_ADMIN", "super_admin", "admin"]:
             raise HTTPException(status_code=403, detail="Admin required")
+        return user
+
+    async def require_system_admin(user: dict = Depends(get_current_user)):
+        role = user.get("system_role") or user.get("role")
+        if role not in ["SYSTEM_ADMIN", "super_admin"]:
+            raise HTTPException(status_code=403, detail="Platform admin required")
         return user
     
     # ============== SUBSCRIPTION ENDPOINTS ==============
@@ -1342,7 +1304,7 @@ def create_billing_routes_v2(db):
     async def replay_webhook(
         event_id: str,
         force: bool = False,
-        user: dict = Depends(require_admin)
+        user: dict = Depends(require_system_admin)
     ):
         """Replay a webhook event (admin only)"""
         return await webhook_handler.replay_event(event_id, force)
@@ -1350,11 +1312,9 @@ def create_billing_routes_v2(db):
     @admin_router.get("/events")
     async def list_events(
         limit: int = 50,
-        user: dict = Depends(require_admin)
+        user: dict = Depends(require_system_admin)
     ):
         """List processed Stripe events"""
-        tenant_id = user.get("tenant_id")
-        
         events = await db.stripe_events.find(
             {},
             {"_id": 0}

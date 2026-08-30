@@ -25,7 +25,7 @@ billing_router = APIRouter(prefix="/api/billing", tags=["billing"])
 webhook_router = APIRouter(tags=["webhooks"])
 security = HTTPBearer(auto_error=False)
 
-STRIPE_API_KEY = os.environ.get('STRIPE_API_KEY', 'sk_test_emergent')
+STRIPE_API_KEY = os.environ.get('STRIPE_API_KEY', '').strip()
 
 # ============== SUBSCRIPTION PLANS ==============
 

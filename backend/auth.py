@@ -6,11 +6,11 @@ from typing import Optional
 from datetime import datetime, timezone, timedelta
 import bcrypt
 import jwt
-import os
+from jwt_config import get_jwt_secret
 import uuid
 
 # JWT Configuration
-JWT_SECRET = os.environ.get('JWT_SECRET', 'labelos-secret-key-change-in-production')
+JWT_SECRET = get_jwt_secret()
 JWT_ALGORITHM = "HS256"
 JWT_EXPIRATION_HOURS = 24
 
